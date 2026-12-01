@@ -1,0 +1,31 @@
+# Project metadata and pytest settings.
+# Install for development with:  pip install -e ".[claude,dev]"
+# (or keep using `pip install -r requirements.txt`; the pins are the same).
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hia"
+version = "0.1.0"
+description = "Hindi interview agents: a LangGraph multi-agent capstone skeleton (all data fictional)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["langgraph>=1.2,<2"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.14,<3"]
+openai = ["openai>=1.40"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+hia = "hia.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]   # so a bare `pytest` (not only `python -m pytest`) can import hia
+filterwarnings = ["ignore::DeprecationWarning:langsmith.*"]

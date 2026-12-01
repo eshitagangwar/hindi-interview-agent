@@ -1,0 +1,34 @@
+{
+  "circular_id": "KP-VP-2024-02",
+  "source": "FICTIONAL",
+  "doc_type": "circular",
+  "scheme": "vriddha_pension",
+  "jurisdiction": "Kalpanik Pradesh",
+  "title_hi": "वृद्धावस्था पेंशन योजना — दिशानिर्देश",
+  "title_en": "Old-Age Pension Scheme — guidelines",
+  "publication_date": "2024-06-10",
+  "effective_date": "2024-07-01",
+  "supersedes": null,
+  "pages": [
+    {
+      "page": 1,
+      "passages": [
+        {
+          "pid": "VP24-p1",
+          "text_hi": "वृद्धावस्था पेंशन हेतु आवेदक की न्यूनतम आयु 60 वर्ष होनी चाहिए।",
+          "text_en": "For the old-age pension, the applicant's minimum age must be 60 years."
+        },
+        {
+          "pid": "VP24-p2",
+          "text_hi": "पात्र लाभार्थी को ₹1,000 प्रति माह पेंशन दी जाएगी।",
+          "text_en": "An eligible beneficiary will receive a pension of ₹1,000 per month."
+        },
+        {
+          "pid": "VP24-p3",
+          "text_hi": "पेंशन हेतु आवश्यक दस्तावेज: आधार कार्ड, आयु प्रमाण पत्र, बैंक पासबुक।",
+          "text_en": "Documents required for the pension: Aadhaar card, age certificate, bank passbook."
+        }
+      ]
+    }
+  ]
+}

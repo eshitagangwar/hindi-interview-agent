@@ -1,0 +1,1842 @@
+{
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Framework for Implementation of Pradhan Mantri Awaas Yojana-Gramin (PMAY-G) (2022)",
+   "issuer": "Ministry of Rural Development, Govt of India",
+   "url": "https://pmayg.nic.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf",
+   "language": "en",
+   "doc_type": "guidelines",
+   "date": "2022",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot http://web.archive.org/web/20241101194604/https://pmayg.nic.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf (pmayg.nic.in did not resolve from the research host)"
+  },
+  {
+   "id": "S2",
+   "title": "PMAY-G Framework for Implementation, Hindi edition",
+   "issuer": "Ministry of Rural Development, Govt of India",
+   "url": "https://pmayg.nic.in/netiayHome/Uploaded/Guidelines-Hindi_book_final.pdf",
+   "language": "hi",
+   "doc_type": "guidelines",
+   "date": "unclear (probably 2022)",
+   "fetched_ok": false,
+   "note": "Downloaded from Wayback snapshot 20250404045724, but it is a scanned image PDF and could not be text-extracted or rendered. No facts are taken from it."
+  },
+  {
+   "id": "S3",
+   "title": "Cabinet approves implementation of the Pradhan Mantri Awaas Yojana – Gramin (PMAY-G) during FY 2024-25 to 2028-29",
+   "issuer": "Press Information Bureau (PIB Delhi), Cabinet",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2043919",
+   "language": "en",
+   "doc_type": "press_release",
+   "date": "2024-08-09",
+   "fetched_ok": true
+  },
+  {
+   "id": "S4",
+   "title": "केंद्रीय मंत्रिमंडल ने वित्त वर्ष 2024-25 से 2028-29 तक की अवधि के लिए प्रधानमंत्री आवास योजना– ग्रामीण (पीएमएवाई-जी) के कार्यान्वयन को मंजूरी दी",
+   "issuer": "पत्र सूचना कार्यालय (PIB Delhi)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2043986",
+   "language": "hi",
+   "doc_type": "press_release",
+   "date": "2024-08-09",
+   "fetched_ok": true
+  },
+  {
+   "id": "S5",
+   "title": "National Social Assistance Programme (NSAP) Guidelines, October 2014",
+   "issuer": "Ministry of Rural Development, Govt of India",
+   "url": "https://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf",
+   "language": "en",
+   "doc_type": "guidelines",
+   "date": "2014-10 (the NSAP site lists it as 31/10/2014)",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot http://web.archive.org/web/20241202123047/https://nsap.nic.in/Guidelines/nsap_guidelines_oct2014.pdf"
+  },
+  {
+   "id": "S6",
+   "title": "NSAP – Frequently Asked Questions",
+   "issuer": "Ministry of Rural Development (nsap.nic.in)",
+   "url": "https://nsap.nic.in/circular.do?method=faq",
+   "language": "en",
+   "doc_type": "FAQ",
+   "date": "undated (snapshot 2025-04-02); its content predates the 2011/2012 revisions",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot 20250402080311. Several figures on this page are older than the 2011, 2012 and 2014 documents."
+  },
+  {
+   "id": "S7",
+   "title": "कार्यालय ज्ञापन सं. जे-11015/1/2011-एनएसएपी: इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना (आईजीएनओएपीएस) के अंतर्गत केन्द्रीय सहायता के लिए पात्रता मानदंड में परिवर्तन",
+   "issuer": "भारत सरकार, ग्रामीण विकास मंत्रालय",
+   "url": "https://nsap.nic.in/Guidelines/Hindi_ignoaps.pdf",
+   "language": "hi",
+   "doc_type": "office_memorandum/circular",
+   "date": "2011-06-30",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot 20190727192819. This is a scanned image. The Hindi quotes were transcribed visually from the page image."
+  },
+  {
+   "id": "S8",
+   "title": "Office Memorandum No. J-11015/1/2012-NSAP: Guidelines for Central assistance under IGNOAPS",
+   "issuer": "Ministry of Rural Development, Govt of India",
+   "url": "https://nsap.nic.in/Guidelines/aps.pdf",
+   "language": "en",
+   "doc_type": "office_memorandum/circular",
+   "date": "2012-11-08",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot 20241208004439. This is a scanned image, transcribed visually."
+  },
+  {
+   "id": "S9",
+   "title": "Mahatma Gandhi NREGA Operational Guidelines 2013 (4th Edition)",
+   "issuer": "Ministry of Rural Development, Govt of India",
+   "url": "https://nrega.nic.in/Circular_Archive/archive/Operational_guidelines_4thEdition_eng_2013.pdf",
+   "language": "en",
+   "doc_type": "operational_guidelines",
+   "date": "2013",
+   "fetched_ok": true,
+   "note": "fetched via Wayback Machine snapshot 20230603193023 (the live URL now returns 404; nrega.nic.in redirects to nrega.dord.gov.in, which returned HTTP 401)"
+  },
+  {
+   "id": "S10",
+   "title": "MGNREGA 2005 with amendments 2005–2018 (compilation)",
+   "issuer": "Ministry of Rural Development",
+   "url": "https://nrega.nic.in/amendments_2005_2018.pdf",
+   "language": "en",
+   "doc_type": "act",
+   "date": "2018",
+   "fetched_ok": false,
+   "note": "The Wayback copy is truncated (17.4 MB of about 21 MB) and could not be parsed. No facts are taken from it."
+  }
+ ],
+ "facts": [
+  {
+   "id": "F01",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "value": 120000,
+   "unit": "INR per house",
+   "condition": "plain areas",
+   "quote_original": "5.1.1 Under PMAY-G, the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house.",
+   "quote_en": "5.1.1 Under PMAY-G, the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.1.1, PDF p.34 (printed p.18)",
+   "effective_date": "FFI 2022 (rate in force since PMAY-G launch, April 2016)",
+   "status": "current"
+  },
+  {
+   "id": "F02",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "value": 130000,
+   "unit": "INR per house",
+   "condition": "Hill States (Himachal Pradesh, Uttarakhand, UTs of J&K and Ladakh), North-Eastern States, Difficult Areas, IAP districts",
+   "quote_original": "5.1.1 Under PMAY-G, the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house. ... b) Hill States/UTs: The States of Himachal Pradesh and Uttarakhand and Union Territories of Jammu and Kashmir & Ladakh are included in this category.",
+   "quote_en": "5.1.1 Under PMAY-G, the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house. ... b) Hill States/UTs: The States of Himachal Pradesh and Uttarakhand and Union Territories of Jammu and Kashmir & Ladakh are included in this category.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.1.1 and 5.1.1(b), PDF p.34 (printed p.18)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F03",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "value": "120000 (plain) / 130000 (NER/Hill States)",
+   "unit": "INR per house",
+   "condition": "FY 2024-25 to 2028-29 phase",
+   "quote_original": "Unit cost of assistance to beneficiaries to continue at existing rates of Rs.1.20 lakh in plain areas and Rs.1.30 lakh in North Eastern Region/ Hill States.",
+   "quote_en": "Unit cost of assistance to beneficiaries to continue at existing rates of Rs.1.20 lakh in plain areas and Rs.1.30 lakh in North Eastern Region/ Hill States.",
+   "source_id": "S3",
+   "location": "Details bullet 5",
+   "effective_date": "2024-04 to 2029-03 (Cabinet approval 09 Aug 2024)",
+   "status": "current"
+  },
+  {
+   "id": "F04",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "value": "120000 (मैदानी) / 130000 (पूर्वोत्तर/पहाड़ी)",
+   "unit": "INR per house",
+   "condition": "FY 2024-25 to 2028-29",
+   "quote_original": "लाभार्थियों को सहायता की प्रति इकाई (आवास) लागत मैदानी क्षेत्रों में 1.20 लाख रुपये और पूर्वोत्तर क्षेत्र/पहाड़ी राज्यों में 1.30 लाख रुपये की मौजूदा दरों पर जारी रहेगी।",
+   "quote_en": "Unit cost of assistance to beneficiaries to continue at existing rates of Rs.1.20 lakh in plain areas and Rs.1.30 lakh in North Eastern Region/ Hill States.",
+   "source_id": "S4",
+   "location": "विवरण bullet 5",
+   "effective_date": "2024-08-09 (approval)",
+   "status": "current"
+  },
+  {
+   "id": "F05",
+   "scheme": "PMAY-G (predecessor IAY)",
+   "topic": "assistance_amount",
+   "value": 70000,
+   "unit": "INR per house",
+   "condition": "plains, under Indira Awaas Yojana before PMAY-G",
+   "quote_original": "c. Enhancement of unit assistance from Rs. 70,000 to Rs. 1.20 lakh in the plains and from Rs 75,000 to Rs.1.30 lakh in HillStates/UTs[1], North Eastern States, difficult areas and Integrated Action Plan (IAP)districts[2].",
+   "quote_en": "c. Enhancement of unit assistance from Rs. 70,000 to Rs. 1.20 lakh in the plains and from Rs 75,000 to Rs.1.30 lakh in HillStates/UTs[1], North Eastern States, difficult areas and Integrated Action Plan (IAP)districts[2].",
+   "source_id": "S1",
+   "location": "Ch.2, para 2.2(c), PDF p.19 (printed p.3); [1],[2] are footnote markers in the original",
+   "effective_date": "before April 2016 (IAY)",
+   "status": "superseded"
+  },
+  {
+   "id": "F06",
+   "scheme": "PMAY-G (predecessor IAY)",
+   "topic": "assistance_amount",
+   "value": 75000,
+   "unit": "INR per house",
+   "condition": "hill states/NE/difficult/IAP areas, under IAY before PMAY-G",
+   "quote_original": "c. Enhancement of unit assistance from Rs. 70,000 to Rs. 1.20 lakh in the plains and from Rs 75,000 to Rs.1.30 lakh in HillStates/UTs[1], North Eastern States, difficult areas and Integrated Action Plan (IAP)districts[2].",
+   "quote_en": "c. Enhancement of unit assistance from Rs. 70,000 to Rs. 1.20 lakh in the plains and from Rs 75,000 to Rs.1.30 lakh in HillStates/UTs[1], North Eastern States, difficult areas and Integrated Action Plan (IAP)districts[2].",
+   "source_id": "S1",
+   "location": "Ch.2, para 2.2(c), PDF p.19 (printed p.3); [1],[2] are footnote markers in the original",
+   "effective_date": "before April 2016 (IAY)",
+   "status": "superseded"
+  },
+  {
+   "id": "F07",
+   "scheme": "PMAY-G",
+   "topic": "minimum_house_size",
+   "value": 25,
+   "unit": "square metres",
+   "condition": "includes a dedicated area for hygienic cooking",
+   "quote_original": "5.1.4 The minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking.",
+   "quote_en": "5.1.4 The minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.1.4, PDF p.35 (printed p.19)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F08",
+   "scheme": "PMAY-G (predecessor IAY)",
+   "topic": "minimum_house_size",
+   "value": 20,
+   "unit": "square metres",
+   "condition": "under IAY",
+   "quote_original": "b. The minimum unit (house) size enhanced from 20 sq. mt. (under IAY) to 25 sq. mt, including a dedicated area for hygienic cooking.",
+   "quote_en": "b. The minimum unit (house) size enhanced from 20 sq. mt. (under IAY) to 25 sq. mt, including a dedicated area for hygienic cooking.",
+   "source_id": "S1",
+   "location": "Ch.2, para 2.2(b), PDF p.19 (printed p.3)",
+   "effective_date": "before April 2016 (IAY)",
+   "status": "superseded"
+  },
+  {
+   "id": "F09",
+   "scheme": "PMAY-G",
+   "topic": "mgnregs_convergence_persondays",
+   "value": "90 (plain) / 95 (Hill states, difficult areas, NE States, IAP districts)",
+   "unit": "persondays of unskilled wage employment",
+   "condition": "over and above unit assistance",
+   "quote_original": "b) It is mandatory to provide support of 90 persondays (95 persondays in Hill states, difficult areas and North Eastern States and IAP districts) unskilled wage employment at the current rates to a PMAY-G beneficiary for construction of his / her house in convergence with MGNREGA",
+   "quote_en": "b) It is mandatory to provide support of 90 persondays (95 persondays in Hill states, difficult areas and North Eastern States and IAP districts) unskilled wage employment at the current rates to a PMAY-G beneficiary for construction of his / her house in convergence with MGNREGA",
+   "source_id": "S1",
+   "location": "Ch.8 Convergence, item (b), PDF p.55 (printed p.39); also para 5.1.2",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F10",
+   "scheme": "PMAY-G",
+   "topic": "toilet_assistance",
+   "value": 12000,
+   "unit": "INR",
+   "condition": "through SBM-G, MGNREGS or other dedicated source",
+   "quote_original": "5.1.3 Houses sanctioned under PMAY-G are also eligible to receive assistance of Rs. 12,000/- for the construction of a toilet from the Swachh Bharat Mission (G), MGNREGS or any other dedicated source of financing.",
+   "quote_en": "5.1.3 Houses sanctioned under PMAY-G are also eligible to receive assistance of Rs. 12,000/- for the construction of a toilet from the Swachh Bharat Mission (G), MGNREGS or any other dedicated source of financing.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.1.3, PDF p.35 (printed p.19)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F11",
+   "scheme": "PMAY-G",
+   "topic": "instalments_minimum",
+   "value": 3,
+   "unit": "instalments",
+   "condition": "State decides the number and amount; first instalment at sanction, 2nd mapped to Foundation/Plinth, 3rd to Windowsill/Lintel/Roof cast (paras 5.7.2-5.7.3)",
+   "quote_original": "5.7.1 The States/UTs shall, in the beginning of the financial year, decide the total number of instalments and the amount in each instalment to be paid to the beneficiary for house construction. There shall be a minimum of 3 instalments.",
+   "quote_en": "5.7.1 The States/UTs shall, in the beginning of the financial year, decide the total number of instalments and the amount in each instalment to be paid to the beneficiary for house construction. There shall be a minimum of 3 instalments.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.7.1, PDF p.38 (printed p.22)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F12",
+   "scheme": "PMAY-G",
+   "topic": "first_instalment_timeline",
+   "value": 7,
+   "unit": "working days from the sanction order",
+   "condition": "electronic transfer to the registered bank/post office account",
+   "quote_original": "5.4.1 The first instalment shall be released to the beneficiary electronically to the registered bank / post office account of the beneficiary within a week (7 working days) from the date of issue of sanction order.",
+   "quote_en": "5.4.1 The first instalment shall be released to the beneficiary electronically to the registered bank / post office account of the beneficiary within a week (7 working days) from the date of issue of sanction order.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.4.1, PDF p.37 (printed p.21)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F13",
+   "scheme": "PMAY-G",
+   "topic": "completion_time_limit",
+   "value": 12,
+   "unit": "months from the date of sanction",
+   "condition": null,
+   "quote_original": "5.6.2 The construction of house should be completed within 12 months from the date of sanction.",
+   "quote_en": "5.6.2 The construction of house should be completed within 12 months from the date of sanction.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.6.2, PDF p.38 (printed p.22)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F14",
+   "scheme": "PMAY-G",
+   "topic": "required_documents",
+   "value": "mandatory: bank account details, nominee name, MGNREGS Job Card number; also seeded: Aadhaar number (with consent), mobile number (where available)",
+   "unit": "list",
+   "condition": "registration of a beneficiary from the Annual Select List on AwaasSoft",
+   "quote_original": "5.3.1 ... During the registration, the details of bank account, name of the nominee, MGNREGS Job Card number have to be mandatorily entered. In addition, the mobile numbers wherever available, and Aadhar number, with the consent of the beneficiary, shall also be seeded on AwaasSoft.",
+   "quote_en": "5.3.1 ... During the registration, the details of bank account, name of the nominee, MGNREGS Job Card number have to be mandatorily entered. In addition, the mobile numbers wherever available, and Aadhar number, with the consent of the beneficiary, shall also be seeded on AwaasSoft.",
+   "source_id": "S1",
+   "location": "Ch.5, para 5.3.1, PDF p.36 (printed p.20)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F15",
+   "scheme": "PMAY-G",
+   "topic": "exclusion_criteria",
+   "value": "13 automatic-exclusion parameters (including income above Rs 10,000/month, KCC limit of Rs 50,000 or more, refrigerator, landline, motorised vehicle, government employee, income tax/professional tax payer, land thresholds)",
+   "unit": "list",
+   "condition": "applied after Step 1, which filters out pucca houses and houses with more than 2 rooms",
+   "quote_original": "Step 2: Automatic Exclusion– From the remaining set of households, all households fulfilling any one of the 13 parameters listed below are automatically excluded: - 1. Motorised two/three/four-wheeler/ fishing boat 2. Mechanised three/ four-wheeler agricultural equipment 3. Kisan Credit Card with credit limit of Rs.50,000 or above 4. Household with any member as a Government employee 5. Households with non-agricultural enterprises registered with the Government 6. Any member of the family earning more than Rs.10,000 per month 7. Paying income tax 8. Paying professional tax 9. Own a refrigerator 10. Own landline phone 11. Own 2.5 acres or more of irrigated land with at least one irrigation equipment 12. 5 acres or more of irrigated land for two or more crop seasons 13. Owning at least 7.5 acres of land or more with at least one irrigation equipment",
+   "quote_en": "Step 2: Automatic Exclusion– From the remaining set of households, all households fulfilling any one of the 13 parameters listed below are automatically excluded: - 1. Motorised two/three/four-wheeler/ fishing boat 2. Mechanised three/ four-wheeler agricultural equipment 3. Kisan Credit Card with credit limit of Rs.50,000 or above 4. Household with any member as a Government employee 5. Households with non-agricultural enterprises registered with the Government 6. Any member of the family earning more than Rs.10,000 per month 7. Paying income tax 8. Paying professional tax 9. Own a refrigerator 10. Own landline phone 11. Own 2.5 acres or more of irrigated land with at least one irrigation equipment 12. 5 acres or more of irrigated land for two or more crop seasons 13. Owning at least 7.5 acres of land or more with at least one irrigation equipment",
+   "source_id": "S1",
+   "location": "Annexure-I, PDF p.95 (printed p.79)",
+   "effective_date": "FFI 2022",
+   "status": "unclear"
+  },
+  {
+   "id": "F16",
+   "scheme": "PMAY-G",
+   "topic": "automatic_inclusion_criteria",
+   "value": "5 criteria: households without shelter; destitute/living on alms; manual scavengers; Primitive Tribal Groups; legally released bonded labourers",
+   "unit": "list",
+   "condition": "these households get highest priority within their priority group (para 4.2.2)",
+   "quote_original": "CRITERIA FOR AUTOMATIC INCLUSION 1. Households without shelter 2. Destitute / living on alms 3. Manual scavengers 4. Primitive Tribal Groups 5. Legally released bonded labourer",
+   "quote_en": "CRITERIA FOR AUTOMATIC INCLUSION 1. Households without shelter 2. Destitute / living on alms 3. Manual scavengers 4. Primitive Tribal Groups 5. Legally released bonded labourer",
+   "source_id": "S1",
+   "location": "Annexure-I, PDF p.95 (printed p.79)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F17",
+   "scheme": "PMAY-G",
+   "topic": "cost_sharing",
+   "value": "60:40 (Centre:State); 90:10 for NER States, HP, Uttarakhand, J&K; 100% central for other UTs",
+   "unit": "ratio",
+   "condition": null,
+   "quote_original": "3.1.1 ... The cost under PMAY-G is shared between Centre and the States in the ratio of 60:40. In the case of North-Eastern Region (NER) States, two Hill States viz., Himachal Pradesh and Uttarakhand and Union Territory of Jammu & Kashmir, the sharing pattern is in the ratio of 90:10. Centre provides 100% share in respect of other Union Territories (UTs).",
+   "quote_en": "3.1.1 ... The cost under PMAY-G is shared between Centre and the States in the ratio of 60:40. In the case of North-Eastern Region (NER) States, two Hill States viz., Himachal Pradesh and Uttarakhand and Union Territory of Jammu & Kashmir, the sharing pattern is in the ratio of 90:10. Centre provides 100% share in respect of other Union Territories (UTs).",
+   "source_id": "S1",
+   "location": "Ch.3, para 3.1.1, PDF p.22 (printed p.6)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F18",
+   "scheme": "PMAY-G",
+   "topic": "loan_facilitation",
+   "value": 70000,
+   "unit": "INR (maximum loan facilitated)",
+   "condition": "optional, at the beneficiary's choice",
+   "quote_original": "i. If the beneficiary so chooses, he/she will be facilitated to avail loan of up to Rs.70,000/- from Financial Institutions.",
+   "quote_en": "i. If the beneficiary so chooses, he/she will be facilitated to avail loan of up to Rs.70,000/- from Financial Institutions.",
+   "source_id": "S1",
+   "location": "Ch.2, para 2.2(i), PDF p.20 (printed p.4)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "F19",
+   "scheme": "PMAY-G",
+   "topic": "target_houses",
+   "value": "2 crore (20 million) additional houses",
+   "unit": "houses",
+   "condition": "April 2024 to March 2029",
+   "quote_original": "Continuation of the Pradhan Mantri Awaas Yojana–Gramin (PMAY-G) for saturating the Awaas+ (2018) list (after updation) and balance eligible households in Socio Economic Caste Census (SECC) 2011 Permanent Wait List (PWL) by providing assistance within overall ceiling of 2 crore pucca houses with basic amenities from April, 2024 to March, 2029.",
+   "quote_en": "Continuation of the Pradhan Mantri Awaas Yojana–Gramin (PMAY-G) for saturating the Awaas+ (2018) list (after updation) and balance eligible households in Socio Economic Caste Census (SECC) 2011 Permanent Wait List (PWL) by providing assistance within overall ceiling of 2 crore pucca houses with basic amenities from April, 2024 to March, 2029.",
+   "source_id": "S3",
+   "location": "Details bullet 1",
+   "effective_date": "2024-04-01 to 2029-03-31",
+   "status": "current"
+  },
+  {
+   "id": "F20",
+   "scheme": "PMAY-G",
+   "topic": "target_houses",
+   "value": "2.95 crore houses by March 2024 (first phase 2016-17 to 2023-24)",
+   "unit": "houses",
+   "condition": null,
+   "quote_original": "To achieve the objective of “Housing for All” by 2024 PMAY-G aims at construction of 2.95 crore houses.",
+   "quote_en": "To achieve the objective of “Housing for All” by 2024 PMAY-G aims at construction of 2.95 crore houses.",
+   "source_id": "S1",
+   "location": "Ch.3, para 3.1.1, PDF p.22 (printed p.6)",
+   "effective_date": "2016-17 to 2023-24",
+   "status": "superseded"
+  },
+  {
+   "id": "F21",
+   "scheme": "PMAY-G",
+   "topic": "exclusion_criteria",
+   "value": "the exclusion criteria are being modified for the 2024-29 Awaas+ update (the modified criteria are not stated in this release)",
+   "unit": "statement",
+   "condition": null,
+   "quote_original": "Updating Awaas+ list for identifying eligible rural households using modified exclusion criteria.",
+   "quote_en": "Updating Awaas+ list for identifying eligible rural households using modified exclusion criteria.",
+   "source_id": "S3",
+   "location": "Details bullet 4",
+   "effective_date": "2024-08-09",
+   "status": "current"
+  },
+  {
+   "id": "F22",
+   "scheme": "PMAY-G",
+   "topic": "eligibility",
+   "value": "houseless households, and households living in 0, 1 or 2 rooms with kutcha wall and kutcha roof (SECC 2011), subject to exclusion; more beneficiaries may come from the Awaas+ list",
+   "unit": "criteria",
+   "condition": null,
+   "quote_original": "4.1.1 The universe of eligible beneficiaries under PMAY-G will include all the houseless and households living in zero, one or two room with kutcha wall and kutcha roof (kutcha houses) as per SECC data subject to the exclusion process described in Annexure-I. Additional beneficiaries may be drawn from Awaas+ List.",
+   "quote_en": "4.1.1 The universe of eligible beneficiaries under PMAY-G will include all the houseless and households living in zero, one or two room with kutcha wall and kutcha roof (kutcha houses) as per SECC data subject to the exclusion process described in Annexure-I. Additional beneficiaries may be drawn from Awaas+ List.",
+   "source_id": "S1",
+   "location": "Ch.4, para 4.1.1, PDF p.28 (printed p.12)",
+   "effective_date": "FFI 2022",
+   "status": "current"
+  },
+  {
+   "id": "N01",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "eligibility_age",
+   "value": 60,
+   "unit": "years (minimum)",
+   "condition": "BPL",
+   "quote_original": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "quote_en": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014 (age 60 effective 01.04.2011 per S7)",
+   "status": "current"
+  },
+  {
+   "id": "N02",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "value": 200,
+   "unit": "INR per month (central assistance)",
+   "condition": "age 60-79",
+   "quote_original": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "quote_en": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N03",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "value": 500,
+   "unit": "INR per month (central assistance)",
+   "condition": "age 80 and above",
+   "quote_original": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "quote_en": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014 (effective 01.04.2011 per S7)",
+   "status": "current"
+  },
+  {
+   "id": "N04",
+   "scheme": "NSAP (all sub-schemes)",
+   "topic": "eligibility_bpl",
+   "value": "applicant must belong to the Below Poverty Line (BPL) category",
+   "unit": "condition",
+   "condition": null,
+   "quote_original": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "quote_en": "The assistance under the sub-schemes of NSAP are applicable for persons belonging to Below Poverty Line (BPL) category. ... Indira Gandhi National Old Age Pension Scheme (IGNOAPS): The eligible age for IGNOAPS is 60 years. The pension is Rs.200 p.m. for persons between 60 years and 79 years. For persons who are 80 years and above the pension is Rs.500/- per month.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N05",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "eligibility_age",
+   "value": 65,
+   "unit": "years (minimum)",
+   "condition": "rule under the 24 Sep 2007 IGNOAPS guidelines, before 01.04.2011",
+   "quote_original": "भारत सरकार ने मौजूदा आईजीएनओएपीएस के अंतर्गत उम्र सीमा को 65 वर्ष से कम कर 60 वर्ष और 80 वर्ष अथवा इससे अधिक उम्र के लाभार्थियों के लिए सहायता को 200 रु. से बढ़ाकर 500 रु. करने का निर्णय लिया है। संशोधित मानक दिनांक 01.04.2011 से लागू होंगे।",
+   "quote_en": "The Government of India has decided to reduce the age limit under the existing IGNOAPS from 65 years to 60 years, and to increase the assistance for beneficiaries aged 80 years or above from Rs. 200 to Rs. 500. The revised norms will apply from 01.04.2011.",
+   "source_id": "S7",
+   "location": "OM para 2 (single page)",
+   "effective_date": "24.09.2007 to 31.03.2011",
+   "status": "superseded"
+  },
+  {
+   "id": "N06",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "value": 200,
+   "unit": "INR per month",
+   "condition": "age 80+, before 01.04.2011 (raised to Rs 500)",
+   "quote_original": "भारत सरकार ने मौजूदा आईजीएनओएपीएस के अंतर्गत उम्र सीमा को 65 वर्ष से कम कर 60 वर्ष और 80 वर्ष अथवा इससे अधिक उम्र के लाभार्थियों के लिए सहायता को 200 रु. से बढ़ाकर 500 रु. करने का निर्णय लिया है। संशोधित मानक दिनांक 01.04.2011 से लागू होंगे।",
+   "quote_en": "The Government of India has decided to reduce the age limit under the existing IGNOAPS from 65 years to 60 years, and to increase the assistance for beneficiaries aged 80 years or above from Rs. 200 to Rs. 500. The revised norms will apply from 01.04.2011.",
+   "source_id": "S7",
+   "location": "OM para 2 (single page)",
+   "effective_date": "until 31.03.2011",
+   "status": "superseded"
+  },
+  {
+   "id": "N07",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "value": "200 (60-79) / 500 (80+)",
+   "unit": "INR per month (central assistance)",
+   "condition": "from 01.04.2011",
+   "quote_original": "(i) 60-79 वर्ष आयु वर्ग में लाभार्थियों के लिए आईजीएनओएपीएस के अंतर्गत केन्द्रीय सहायता प्रति लाभार्थी प्रति माह 200 रु. की दर से दी जाएगी। (ii) 80 वर्ष अथवा इससे अधिक उम्र के लाभार्थियों के लिए आईजीएनओएपीएस के अंतर्गत केन्द्रीय सहायता प्रति लाभार्थी प्रति माह 500 रु. की दर से दी जाएगी।",
+   "quote_en": "(i) Central assistance under IGNOAPS will be given at Rs. 200 per beneficiary per month for beneficiaries aged 60-79. (ii) Central assistance under IGNOAPS will be given at Rs. 500 per beneficiary per month for beneficiaries aged 80 years or above.",
+   "source_id": "S7",
+   "location": "OM section II 'पेंशन की राशि' (single page)",
+   "effective_date": "2011-04-01",
+   "status": "current"
+  },
+  {
+   "id": "N08",
+   "scheme": "NSAP-IGNOAPS / IGNWPS / IGNDPS",
+   "topic": "eligibility_overlap",
+   "value": "BPL widows and BPL persons with severe/multiple disabilities aged 60-79 are excluded from IGNOAPS (they are covered by IGNWPS/IGNDPS); IGNWPS/IGNDPS pension raised from Rs 200 to Rs 300 and upper age limit raised from 59 to 79",
+   "unit": "rule",
+   "condition": "from 1.10.2012",
+   "quote_original": "As a result of decision of the Government of India to increase in rate of pension from Rs. 200/- to Rs. 300/- and to revise the upper age limit from 59 to 79 under the ongoing Indira Gandhi Widow Pension Scheme (IGNWPS) and Indira Gandhi Disability Pension Scheme (IGNDPS), it has been decided to modify the eligibility criteria for old age pension under IGNOAPS with effect from 1.10.2012. ... i) The age of the applicant (male or female), shall be 60 years or higher (excluding BPL widows and BPL persons with severe and multiple disabilities in the age group of 60-79 years).",
+   "quote_en": "As a result of decision of the Government of India to increase in rate of pension from Rs. 200/- to Rs. 300/- and to revise the upper age limit from 59 to 79 under the ongoing Indira Gandhi Widow Pension Scheme (IGNWPS) and Indira Gandhi Disability Pension Scheme (IGNDPS), it has been decided to modify the eligibility criteria for old age pension under IGNOAPS with effect from 1.10.2012. ... i) The age of the applicant (male or female), shall be 60 years or higher (excluding BPL widows and BPL persons with severe and multiple disabilities in the age group of 60-79 years).",
+   "source_id": "S8",
+   "location": "OM paras 2 and I(i), p.1",
+   "effective_date": "2012-10-01",
+   "status": "current"
+  },
+  {
+   "id": "N09",
+   "scheme": "NSAP-IGNWPS",
+   "topic": "pension_amount",
+   "value": "300 (from age 40) / 500 (from age 80)",
+   "unit": "INR per month",
+   "condition": "BPL widows",
+   "quote_original": "Indira Gandhi National Widow Pension Scheme (IGNWPS): The eligible age is 40 years and the pension is Rs.300 per month. After attaining the age of 80 years, the beneficiary will get Rs.500/- per month.",
+   "quote_en": "Indira Gandhi National Widow Pension Scheme (IGNWPS): The eligible age is 40 years and the pension is Rs.300 per month. After attaining the age of 80 years, the beneficiary will get Rs.500/- per month.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N10",
+   "scheme": "NSAP-IGNWPS",
+   "topic": "pension_amount",
+   "value": "200 per month; age 40-59",
+   "unit": "INR per month",
+   "condition": "rule before 1.10.2012 (still shown on the NSAP FAQ page)",
+   "quote_original": "Question 17: What is the eligibility for getting pension under IGNWPS? Answer: ... The applicant must be a widow in the age group of 40-59 years. ... Question 18: ... The central contribution of pension under the Indira Gandhi National Widow Pension Scheme (IGNWPS) is Rs. 200/- per month per beneficiary",
+   "quote_en": "Question 17: What is the eligibility for getting pension under IGNWPS? Answer: ... The applicant must be a widow in the age group of 40-59 years. ... Question 18: ... The central contribution of pension under the Indira Gandhi National Widow Pension Scheme (IGNWPS) is Rs. 200/- per month per beneficiary",
+   "source_id": "S6",
+   "location": "FAQ Q17-Q18",
+   "effective_date": "before 2012-10-01",
+   "status": "superseded"
+  },
+  {
+   "id": "N11",
+   "scheme": "NSAP-IGNDPS",
+   "topic": "pension_amount",
+   "value": "300 (age 18+, 80% disability) / 500 (from age 80)",
+   "unit": "INR per month",
+   "condition": "BPL; disability level 80%",
+   "quote_original": "Indira Gandhi National Disability Pension Scheme (IGNDPS): The eligible age for the pensioner is 18 years and above and the disability level has to be 80%. The amount is Rs.300 per month and after attaining the age of 80 years, the beneficiary will get Rs.500/- per month. Dwarfs will also be an eligible category for this pension.",
+   "quote_en": "Indira Gandhi National Disability Pension Scheme (IGNDPS): The eligible age for the pensioner is 18 years and above and the disability level has to be 80%. The amount is Rs.300 per month and after attaining the age of 80 years, the beneficiary will get Rs.500/- per month. Dwarfs will also be an eligible category for this pension.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.12 (printed p.6)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N12",
+   "scheme": "NSAP-NFBS",
+   "topic": "assistance_amount",
+   "value": 20000,
+   "unit": "INR lump sum",
+   "condition": "death of the breadwinner aged more than 18 and less than 60; BPL household",
+   "quote_original": "National Family Benefit Scheme (NFBS): Rs. 20000/- will be given as a lumpsum assistance to the bereaved household in the event of death of the bread-winner. ... The death of such a bread-winner should have occurred whilst he/she is more than 18 years of age and less than 60 years of age.",
+   "quote_en": "National Family Benefit Scheme (NFBS): Rs. 20000/- will be given as a lumpsum assistance to the bereaved household in the event of death of the bread-winner. ... The death of such a bread-winner should have occurred whilst he/she is more than 18 years of age and less than 60 years of age.",
+   "source_id": "S5",
+   "location": "Ch.2, para 2.3, PDF p.13 (printed p.7)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N13",
+   "scheme": "NSAP-NFBS",
+   "topic": "assistance_amount",
+   "value": 10000,
+   "unit": "INR lump sum",
+   "condition": "breadwinner aged 18-65 (older rule shown on the FAQ page)",
+   "quote_original": "The death of such a primary breadwinner should have occurred while he or she is more than 18 yrs. of age and less than 65 yrs. of age. ... The amount of central assistance under the above scheme is Rs. 10000/- in case of death of primary breadwinner due to natural or accidental causes.",
+   "quote_en": "The death of such a primary breadwinner should have occurred while he or she is more than 18 yrs. of age and less than 65 yrs. of age. ... The amount of central assistance under the above scheme is Rs. 10000/- in case of death of primary breadwinner due to natural or accidental causes.",
+   "source_id": "S6",
+   "location": "FAQ Q24",
+   "effective_date": "older rule (date not stated)",
+   "status": "superseded"
+  },
+  {
+   "id": "N14",
+   "scheme": "NSAP (all sub-schemes)",
+   "topic": "required_documents",
+   "value": "proof of age: birth certificate or school certificate; failing these, ration card and EPIC (voter ID); failing any valid document, an age certificate from a Medical Officer of a government hospital",
+   "unit": "list",
+   "condition": "identification of new beneficiaries",
+   "quote_original": "For age, the birth certificate or school certificate may be relied on. In their absence ration card and EPIC may be considered. If there is no valid document, any Medical Officer of any government hospital may be authorized to issue the age certificate.",
+   "quote_en": "For age, the birth certificate or school certificate may be relied on. In their absence ration card and EPIC may be considered. If there is no valid document, any Medical Officer of any government hospital may be authorized to issue the age certificate.",
+   "source_id": "S5",
+   "location": "Ch.3, para 3.1.3, PDF p.16 (printed p.10)",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N15",
+   "scheme": "NSAP (all sub-schemes)",
+   "topic": "sanction_timeline",
+   "value": "sanction 10 days; first appeal 15 days; second appeal 15 days",
+   "unit": "days",
+   "condition": null,
+   "quote_original": "3.5 Timeline for different processes relating to schemes of NSAP : ... Sanction of Pension 10 days | Time period for disposal of Appeals (if pension is not sanctioned) | 15 days | Time period for disposal of second Appeal 15 days",
+   "quote_en": "3.5 Timeline for different processes relating to schemes of NSAP : ... Sanction of Pension 10 days | Time period for disposal of Appeals (if pension is not sanctioned) | 15 days | Time period for disposal of second Appeal 15 days",
+   "source_id": "S5",
+   "location": "Ch.3, para 3.5 table, PDF p.18 (printed p.12); table cells are separated by |",
+   "effective_date": "Guidelines Oct 2014",
+   "status": "current"
+  },
+  {
+   "id": "N16",
+   "scheme": "NSAP-NOAPS (predecessor)",
+   "topic": "eligibility_age",
+   "value": 65,
+   "unit": "years (minimum), and the applicant had to be destitute",
+   "condition": "old NOAPS rule",
+   "quote_original": "Question 14: How is IGNOAPS different from the earlier National Old Age Pension Scheme (NOAPS)? Answer: Under NOAPS, old age pension were granted to a person who is 65 years old or higher and who is destitute in the sense of having little or no means of regular income. Pension under IGNOAPS is now granted to a person who is 60 years or above and belongs to a household below the poverty line instead of only to destitute.",
+   "quote_en": "Question 14: How is IGNOAPS different from the earlier National Old Age Pension Scheme (NOAPS)? Answer: Under NOAPS, old age pension were granted to a person who is 65 years old or higher and who is destitute in the sense of having little or no means of regular income. Pension under IGNOAPS is now granted to a person who is 60 years or above and belongs to a household below the poverty line instead of only to destitute.",
+   "source_id": "S6",
+   "location": "FAQ Q14",
+   "effective_date": "before IGNOAPS (renamed and launched 19 Nov 2007 per FAQ Q15)",
+   "status": "superseded"
+  },
+  {
+   "id": "N17",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount_total",
+   "value": "Rs 200-1000 per month in total, depending on the State's top-up (as stated on the FAQ page)",
+   "unit": "INR per month",
+   "condition": "the central share is fixed; States add their own amount",
+   "quote_original": "The central contribution of pension under the Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is Rs. 200/- per month per beneficiary up to 79 years and Rs.500/- per month per beneficiary from 80 year onwards and the State Governments may contribute over and above to this amount. At present old age beneficiaries are getting anywhere between Rs. 200/- to Rs. 1000/- depending on the State Contribution.",
+   "quote_en": "The central contribution of pension under the Indira Gandhi National Old Age Pension Scheme (IGNOAPS) is Rs. 200/- per month per beneficiary up to 79 years and Rs.500/- per month per beneficiary from 80 year onwards and the State Governments may contribute over and above to this amount. At present old age beneficiaries are getting anywhere between Rs. 200/- to Rs. 1000/- depending on the State Contribution.",
+   "source_id": "S6",
+   "location": "FAQ Q16",
+   "effective_date": "undated",
+   "status": "unclear"
+  },
+  {
+   "id": "M01",
+   "scheme": "MGNREGA",
+   "topic": "guaranteed_days",
+   "value": 100,
+   "unit": "days per household per financial year (minimum)",
+   "condition": "rural household whose adult members volunteer for unskilled manual work",
+   "quote_original": "1.1 MANDATE The mandate of the Act is to provide at least 100 days of guaranteed wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+   "quote_en": "1.1 MANDATE The mandate of the Act is to provide at least 100 days of guaranteed wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.",
+   "source_id": "S9",
+   "location": "Ch.1, para 1.1, PDF p.11 (printed p.3)",
+   "effective_date": "OG 2013 (the Act was notified 7 Sep 2005)",
+   "status": "current"
+  },
+  {
+   "id": "M02",
+   "scheme": "MGNREGA",
+   "topic": "guaranteed_days_sharing",
+   "value": "the 100 days can be shared among the adult members of a household",
+   "unit": "rule",
+   "condition": null,
+   "quote_original": "iii) The work entitlement of 100 days per household per year may be shared between different adult members of the same household.",
+   "quote_en": "iii) The work entitlement of 100 days per household per year may be shared between different adult members of the same household.",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.4(iii), PDF p.30 (printed p.22)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M03",
+   "scheme": "MGNREGA",
+   "topic": "application_window_days",
+   "value": 15,
+   "unit": "days from application (or from the date work is sought for an advance application, whichever is later)",
+   "condition": null,
+   "quote_original": "v) Getting work within fifteen days of application or from the date when work is sought in the case of an advance application, whichever is later",
+   "quote_en": "v) Getting work within fifteen days of application or from the date when work is sought in the case of an advance application, whichever is later",
+   "source_id": "S9",
+   "location": "Ch.2, para 2.1.1(v), PDF p.13 (printed p.5)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M04",
+   "scheme": "MGNREGA",
+   "topic": "unemployment_allowance",
+   "value": "at least 1/4 of the wage rate for the first 30 days; at least 1/2 of the wage rate for the rest of the financial year",
+   "unit": "fraction of wage rate, daily",
+   "condition": "work not provided within 15 days",
+   "quote_original": "3.5 UNEMPLOYMENT ALLOWANCE i) If an applicant is not provided employment within fifteen days of receipt of his/her application seeking employment, he/she shall be entitled to a daily unemployment allowance. ... ii) The unemployment allowance will be paid as per Section 7 of the Act. The allowance will not be less than one-fourth of the wage rate for the first thirty days and not less than one-half of the wage rate for the remaining period of the financial year.",
+   "quote_en": "3.5 UNEMPLOYMENT ALLOWANCE i) If an applicant is not provided employment within fifteen days of receipt of his/her application seeking employment, he/she shall be entitled to a daily unemployment allowance. ... ii) The unemployment allowance will be paid as per Section 7 of the Act. The allowance will not be less than one-fourth of the wage rate for the first thirty days and not less than one-half of the wage rate for the remaining period of the financial year.",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.5(i)-(ii), PDF p.31 (printed p.23)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M05",
+   "scheme": "MGNREGA",
+   "topic": "unemployment_allowance_payment_days",
+   "value": 15,
+   "unit": "days from when the allowance becomes due",
+   "condition": null,
+   "quote_original": "b. Payment to be made no later than 15 days from when it becomes due or else the recipients shall be entitled to compensation based on the same principles as wage compensation under the Payment of Wages Act, 1936.",
+   "quote_en": "b. Payment to be made no later than 15 days from when it becomes due or else the recipients shall be entitled to compensation based on the same principles as wage compensation under the Payment of Wages Act, 1936.",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.5, PDF p.32 (printed p.24)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M06",
+   "scheme": "MGNREGA",
+   "topic": "wage_payment_days",
+   "value": "weekly, and in any case within a fortnight (15 days) of the date of work",
+   "unit": "time limit",
+   "condition": "Section 3(3) of the Act (OG para 8.3.1)",
+   "quote_original": "ix) Disbursement of wages will be made on a weekly basis or in any case not later than a fortnight after the date on which such work was done.",
+   "quote_en": "ix) Disbursement of wages will be made on a weekly basis or in any case not later than a fortnight after the date on which such work was done.",
+   "source_id": "S9",
+   "location": "Ch.2, para 2.1.1(ix), PDF p.13 (printed p.5); para 8.3.1, PDF p.79 (printed p.71)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M07",
+   "scheme": "MGNREGA",
+   "topic": "delay_compensation",
+   "value": "compensation per the Payment of Wages Act if wages are paid more than 15 days after the work",
+   "unit": "rule",
+   "condition": null,
+   "quote_original": "iii) In case wages are paid beyond 15 days of work done, compensation as calculated under provisions of Payment of Wages Act, shall be paid along with wages without the worker having to file a claim for compensation.",
+   "quote_en": "iii) In case wages are paid beyond 15 days of work done, compensation as calculated under provisions of Payment of Wages Act, shall be paid along with wages without the worker having to file a claim for compensation.",
+   "source_id": "S9",
+   "location": "Ch.8, PDF p.84 (printed p.76)",
+   "effective_date": "OG 2013",
+   "status": "unclear"
+  },
+  {
+   "id": "M08",
+   "scheme": "MGNREGA",
+   "topic": "distance_allowance",
+   "value": 10,
+   "unit": "percent of the wage rate as extra wages",
+   "condition": "worksite more than 5 km from residence",
+   "quote_original": "vii) Right to get 10% extra wage in case of employment provided beyond 5 km of radius.",
+   "quote_en": "vii) Right to get 10% extra wage in case of employment provided beyond 5 km of radius.",
+   "source_id": "S9",
+   "location": "Ch.2, para 2.1.1(vii), PDF p.13 (printed p.5); para 3.4(iv), PDF p.30",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M09",
+   "scheme": "MGNREGA",
+   "topic": "job_card_issue_days",
+   "value": 15,
+   "unit": "days (a fortnight) from the application",
+   "condition": "after verification by the GP",
+   "quote_original": "i) If a household is found to be eligible for registration, the GP will, within a fortnight of the application, issue a JC to the household.",
+   "quote_en": "i) If a household is found to be eligible for registration, the GP will, within a fortnight of the application, issue a JC to the household.",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.1.5(i), PDF p.24 (printed p.16)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M10",
+   "scheme": "MGNREGA",
+   "topic": "minimum_work_application_days",
+   "value": 14,
+   "unit": "days of continuous work",
+   "condition": null,
+   "quote_original": "ii) As per Schedule II para 7 of the Act, applications for work must be for at least fourteen days of continuous work.",
+   "quote_en": "ii) As per Schedule II para 7 of the Act, applications for work must be for at least fourteen days of continuous work.",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.2(ii), PDF p.27 (printed p.19)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M11",
+   "scheme": "MGNREGA",
+   "topic": "required_documents",
+   "value": "the registration application (plain paper accepted, to the GP) gives adult members' names, age, sex, SC/ST status, RSBY number, Aadhaar number, BPL status and bank/post office account number if any; 'adult' means someone who has completed 18 years",
+   "unit": "list",
+   "condition": null,
+   "quote_original": "iv) Application for registration should contain names of those adult members of the household who are willing to do unskilled manual work (“adult “means a person who has completed 18 years of age), particulars such as age, sex, SC/ST status, Rashtriya Swastha Bima Yojana (RSBY) number, Aadhar number, Below Poverty Line (BPL) status and bank/post office account number (if s/he has opened one).",
+   "quote_en": "iv) Application for registration should contain names of those adult members of the household who are willing to do unskilled manual work (“adult “means a person who has completed 18 years of age), particulars such as age, sex, SC/ST status, Rashtriya Swastha Bima Yojana (RSBY) number, Aadhar number, Below Poverty Line (BPL) status and bank/post office account number (if s/he has opened one).",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.1.2(i),(iv), PDF p.22 (printed p.14)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M12",
+   "scheme": "MGNREGA",
+   "topic": "job_card_cost",
+   "value": "free of cost (with photograph)",
+   "unit": "rule",
+   "condition": null,
+   "quote_original": "a. This Job Card (with photograph) should be given to you free of cost. Don’t let anyone charge you",
+   "quote_en": "a. This Job Card (with photograph) should be given to you free of cost. Don’t let anyone charge you",
+   "source_id": "S9",
+   "location": "Ch.3, Box 3.3, PDF p.25 (printed p.17)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  },
+  {
+   "id": "M13",
+   "scheme": "MGNREGA",
+   "topic": "unemployment_allowance_disqualification",
+   "value": 3,
+   "unit": "months",
+   "condition": "refuses work, or does not report within 15 days of notice, or remains absent more than a week without permission",
+   "quote_original": "viii) An applicant who a. Does not accept the employment provided to his/her household; or b. Does not report for work within fifteen days of being notified ... shall not be eligible to claim the unemployment allowance payable under this Act for a period of three months",
+   "quote_en": "viii) An applicant who a. Does not accept the employment provided to his/her household; or b. Does not report for work within fifteen days of being notified ... shall not be eligible to claim the unemployment allowance payable under this Act for a period of three months",
+   "source_id": "S9",
+   "location": "Ch.3, para 3.5(viii), PDF p.33 (printed p.25)",
+   "effective_date": "OG 2013",
+   "status": "current"
+  }
+ ],
+ "benchmark": [
+  {
+   "id": "B01",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "question_en": "How much unit assistance does a PMAY-G beneficiary get in plain areas?",
+   "question_hi": "मैदानी इलाकों में पीएमएवाई-जी के लाभार्थी को प्रति आवास कितनी सहायता मिलती है?",
+   "translated": true,
+   "reference_answer": "Rs 1,20,000 (Rs 1.20 lakh) per house in plain areas. The rate continues for FY 2024-25 to 2028-29.",
+   "fact_ids": [
+    "F01",
+    "F03",
+    "F04"
+   ],
+   "sample_answers": [
+    {
+     "text": "Plain area में ₹1,20,000 मिलते हैं।",
+     "label": "correct"
+    },
+    {
+     "text": "एक लाख बीस हज़ार रुपये।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "सत्तर हज़ार रुपये मिलते हैं।",
+     "label": "outdated"
+    },
+    {
+     "text": "शायद लगभग सवा लाख के आसपास।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount",
+   "question_en": "What is the PMAY-G unit assistance in hilly/North-Eastern/difficult areas?",
+   "question_hi": "पहाड़ी, पूर्वोत्तर या दुर्गम क्षेत्रों में पीएमएवाई-जी में कितनी सहायता है?",
+   "translated": true,
+   "reference_answer": "Rs 1,30,000 (Rs 1.30 lakh) per house in Hill States/UTs (HP, Uttarakhand, J&K, Ladakh), NE States, difficult areas and IAP districts.",
+   "fact_ids": [
+    "F02",
+    "F03"
+   ],
+   "sample_answers": [
+    {
+     "text": "Hilly और NE में 1.30 lakh.",
+     "label": "correct"
+    },
+    {
+     "text": "एक लाख तीस हज़ार।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "पचहत्तर हज़ार रुपये।",
+     "label": "outdated"
+    },
+    {
+     "text": "डेढ़ लाख मिलता है पहाड़ में।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "scheme": "PMAY-G",
+   "topic": "assistance_amount_condition",
+   "question_en": "Which areas qualify for the higher Rs 1.30 lakh rate?",
+   "question_hi": "1.30 लाख वाली ऊँची दर किन क्षेत्रों पर लागू होती है?",
+   "translated": true,
+   "reference_answer": "Hill States/UTs (Himachal Pradesh, Uttarakhand, J&K, Ladakh), North-Eastern States, difficult areas (classified by the State, approved by the Empowered Committee) and IAP districts.",
+   "fact_ids": [
+    "F02"
+   ],
+   "sample_answers": [
+    {
+     "text": "HP, Uttarakhand, J&K, Ladakh, North-East states, difficult areas और IAP districts.",
+     "label": "correct"
+    },
+    {
+     "text": "सिर्फ़ North-East वाले राज्य।",
+     "label": "partial"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "scheme": "PMAY-G",
+   "topic": "minimum_house_size",
+   "question_en": "What is the minimum size of a PMAY-G house?",
+   "question_hi": "पीएमएवाई-जी मकान का न्यूनतम आकार कितना होना चाहिए?",
+   "translated": true,
+   "reference_answer": "25 square metres, including a dedicated area for hygienic cooking.",
+   "fact_ids": [
+    "F07",
+    "F08"
+   ],
+   "sample_answers": [
+    {
+     "text": "25 sq meter, खाना बनाने की जगह के साथ।",
+     "label": "correct"
+    },
+    {
+     "text": "पच्चीस वर्ग मीटर।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "20 sq meter.",
+     "label": "outdated"
+    },
+    {
+     "text": "लगभग 25 मीटर शायद।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "scheme": "PMAY-G",
+   "topic": "mgnregs_convergence_persondays",
+   "question_en": "How many MGNREGS persondays does a PMAY-G beneficiary get for house construction?",
+   "question_hi": "घर बनाने के लिए पीएमएवाई-जी लाभार्थी को मनरेगा से कितने मानव-दिवस मिलते हैं?",
+   "translated": true,
+   "reference_answer": "90 persondays of unskilled wage employment (95 in Hill states, difficult areas, NE States and IAP districts), on top of the unit assistance.",
+   "fact_ids": [
+    "F09"
+   ],
+   "sample_answers": [
+    {
+     "text": "नब्बे दिन, पहाड़ी और NE में पचानवे दिन।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "90 days मिलते हैं।",
+     "label": "partial"
+    },
+    {
+     "text": "100 दिन।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "scheme": "PMAY-G",
+   "topic": "toilet_assistance",
+   "question_en": "How much assistance is available for a toilet with a PMAY-G house, and from where?",
+   "question_hi": "पीएमएवाई-जी घर के साथ शौचालय के लिए कितनी सहायता मिलती है और किस योजना से?",
+   "translated": true,
+   "reference_answer": "Rs 12,000, through SBM-G, MGNREGS or another dedicated source.",
+   "fact_ids": [
+    "F10"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹12,000 SBM-G से।",
+     "label": "correct"
+    },
+    {
+     "text": "बारह हज़ार रुपये, स्वच्छ भारत मिशन से।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "₹15,000.",
+     "label": "wrong"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "scheme": "PMAY-G",
+   "topic": "instalments_minimum",
+   "question_en": "What is the minimum number of instalments in which PMAY-G assistance is paid?",
+   "question_hi": "पीएमएवाई-जी की सहायता कम से कम कितनी किस्तों में दी जाती है?",
+   "translated": true,
+   "reference_answer": "At least 3 instalments. The first is paid at sanction, the 2nd is linked to Foundation/Plinth and the 3rd to Windowsill/Lintel/Roof cast. The State fixes the exact number and amounts.",
+   "fact_ids": [
+    "F11"
+   ],
+   "sample_answers": [
+    {
+     "text": "Minimum 3 किस्तें।",
+     "label": "correct"
+    },
+    {
+     "text": "दो किस्तों में।",
+     "label": "wrong"
+    },
+    {
+     "text": "शायद तीन, पक्का नहीं पता।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "scheme": "PMAY-G",
+   "topic": "first_instalment_timeline",
+   "question_en": "Within how many days of the sanction order must the first PMAY-G instalment be released?",
+   "question_hi": "स्वीकृति आदेश के कितने दिन के भीतर पहली किस्त जारी होनी चाहिए?",
+   "translated": true,
+   "reference_answer": "Within a week (7 working days) of the sanction order, electronically to the registered bank/post office account.",
+   "fact_ids": [
+    "F12"
+   ],
+   "sample_answers": [
+    {
+     "text": "7 working days में।",
+     "label": "correct"
+    },
+    {
+     "text": "सात दिन के अंदर।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "30 दिन में।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "scheme": "PMAY-G",
+   "topic": "completion_time_limit",
+   "question_en": "Within what time should a PMAY-G house be completed?",
+   "question_hi": "पीएमएवाई-जी मकान कितने समय में पूरा होना चाहिए?",
+   "translated": true,
+   "reference_answer": "Within 12 months of the date of sanction.",
+   "fact_ids": [
+    "F13"
+   ],
+   "sample_answers": [
+    {
+     "text": "Sanction से 12 महीने में।",
+     "label": "correct"
+    },
+    {
+     "text": "बारह महीने यानी एक साल।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "6 महीने।",
+     "label": "wrong"
+    },
+    {
+     "text": "लगभग एक साल के आसपास।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "scheme": "PMAY-G",
+   "topic": "required_documents",
+   "question_en": "What beneficiary details must be entered when a PMAY-G beneficiary is registered on AwaasSoft?",
+   "question_hi": "AwaasSoft पर लाभार्थी पंजीकरण के समय कौन-कौन सी जानकारी/दस्तावेज़ ज़रूरी हैं?",
+   "translated": true,
+   "reference_answer": "Mandatory: bank account details, nominee name and MGNREGS Job Card number. Also seeded: Aadhaar number (with consent) and mobile number (where available).",
+   "fact_ids": [
+    "F14"
+   ],
+   "sample_answers": [
+    {
+     "text": "Bank account, nominee का नाम, MGNREGA job card number; Aadhaar consent के साथ और mobile number।",
+     "label": "correct"
+    },
+    {
+     "text": "Aadhaar और bank passbook.",
+     "label": "partial"
+    },
+    {
+     "text": "Ration card और income certificate.",
+     "label": "wrong"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "scheme": "PMAY-G",
+   "topic": "exclusion_criteria",
+   "question_en": "Under the 2022 framework, what monthly income of any family member automatically excludes a household from PMAY-G?",
+   "question_hi": "2022 के दिशानिर्देशों के अनुसार परिवार के किसी सदस्य की कितनी मासिक आय होने पर परिवार अपने-आप बाहर हो जाता है?",
+   "translated": true,
+   "reference_answer": "Any member earning more than Rs 10,000 per month (FFI 2022, Annexure-I). Note: the 2024 Cabinet decision says the Awaas+ update will use modified exclusion criteria, which this source set does not confirm.",
+   "fact_ids": [
+    "F15",
+    "F21"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹10,000 महीने से ज़्यादा।",
+     "label": "correct"
+    },
+    {
+     "text": "दस हज़ार रुपये महीना से ऊपर।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "₹5,000 से ऊपर।",
+     "label": "wrong"
+    },
+    {
+     "text": "शायद 10-15 हज़ार के आसपास।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "scheme": "PMAY-G",
+   "topic": "exclusion_criteria",
+   "question_en": "Name the automatic exclusion parameters for PMAY-G (2022 framework).",
+   "question_hi": "पीएमएवाई-जी में स्वतः बहिष्करण (automatic exclusion) के मानदंड बताइए।",
+   "translated": true,
+   "reference_answer": "13 parameters: motorised 2/3/4-wheeler or fishing boat; mechanised 3/4-wheeler agricultural equipment; KCC limit of Rs 50,000 or more; a government employee in the family; registered non-agricultural enterprise; any member earning above Rs 10,000/month; paying income tax; paying professional tax; owning a refrigerator; owning a landline phone; 2.5+ acres of irrigated land with irrigation equipment; 5+ acres irrigated for two or more seasons; 7.5+ acres with irrigation equipment. (May be revised for 2024-29.)",
+   "fact_ids": [
+    "F15",
+    "F21"
+   ],
+   "sample_answers": [
+    {
+     "text": "गाड़ी, सरकारी नौकरी, income tax, fridge, landline, KCC 50 हज़ार से ऊपर, 10 हज़ार से ज़्यादा income, ज़मीन की सीमा।",
+     "label": "correct"
+    },
+    {
+     "text": "सरकारी नौकरी और पक्का मकान।",
+     "label": "partial"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "scheme": "PMAY-G",
+   "topic": "automatic_inclusion_criteria",
+   "question_en": "Which households are automatically included (compulsory inclusion) under PMAY-G?",
+   "question_hi": "पीएमएवाई-जी में किन परिवारों का स्वतः समावेश होता है?",
+   "translated": true,
+   "reference_answer": "Households without shelter, destitute/living on alms, manual scavengers, Primitive Tribal Groups and legally released bonded labourers.",
+   "fact_ids": [
+    "F16"
+   ],
+   "sample_answers": [
+    {
+     "text": "बेघर, भीख पर निर्भर, manual scavengers, आदिम जनजाति, मुक्त बंधुआ मज़दूर।",
+     "label": "correct"
+    },
+    {
+     "text": "बेघर और बंधुआ मज़दूर।",
+     "label": "partial"
+    },
+    {
+     "text": "सभी SC/ST परिवार।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "scheme": "PMAY-G",
+   "topic": "cost_sharing",
+   "question_en": "How is PMAY-G cost shared between the Centre and States?",
+   "question_hi": "पीएमएवाई-जी की लागत केंद्र और राज्य के बीच किस अनुपात में बँटती है?",
+   "translated": true,
+   "reference_answer": "60:40 in general; 90:10 for NE States, Himachal Pradesh, Uttarakhand and J&K; 100% central for other UTs.",
+   "fact_ids": [
+    "F17"
+   ],
+   "sample_answers": [
+    {
+     "text": "60:40, NE और HP-Uttarakhand-J&K में 90:10, बाकी UT में 100% केंद्र।",
+     "label": "correct"
+    },
+    {
+     "text": "60:40.",
+     "label": "partial"
+    },
+    {
+     "text": "75:25.",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "scheme": "PMAY-G",
+   "topic": "target_houses",
+   "question_en": "What is the PMAY-G target for FY 2024-25 to 2028-29?",
+   "question_hi": "वित्त वर्ष 2024-25 से 2028-29 के लिए पीएमएवाई-जी का लक्ष्य क्या है?",
+   "translated": true,
+   "reference_answer": "2 crore more pucca houses from April 2024 to March 2029. The previous phase's 2.95 crore target ran to March 2024.",
+   "fact_ids": [
+    "F19",
+    "F20"
+   ],
+   "sample_answers": [
+    {
+     "text": "दो करोड़ और घर, 2024 से 2029 तक।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "2.95 करोड़ घर March 2024 तक।",
+     "label": "outdated"
+    },
+    {
+     "text": "शायद 3 करोड़ के आसपास।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "scheme": "PMAY-G",
+   "topic": "loan_facilitation",
+   "question_en": "Up to how much loan can a PMAY-G beneficiary be helped to get from financial institutions?",
+   "question_hi": "पीएमएवाई-जी लाभार्थी को वित्तीय संस्थाओं से कितने तक का ऋण दिलाने में सहायता की जाती है?",
+   "translated": true,
+   "reference_answer": "Up to Rs 70,000, if the beneficiary chooses.",
+   "fact_ids": [
+    "F18"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹70,000 तक loan।",
+     "label": "correct"
+    },
+    {
+     "text": "सत्तर हज़ार रुपये तक।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "1 lakh तक।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "scheme": "PMAY-G",
+   "topic": "eligibility",
+   "question_en": "Who is in the universe of eligible PMAY-G beneficiaries?",
+   "question_hi": "पीएमएवाई-जी में पात्र लाभार्थियों का दायरा किसका है?",
+   "translated": true,
+   "reference_answer": "All houseless households and households living in zero, one or two rooms with kutcha wall and kutcha roof as per SECC 2011, subject to the exclusion process. More beneficiaries may come from the Awaas+ list. The Gram Sabha verifies the list.",
+   "fact_ids": [
+    "F22"
+   ],
+   "sample_answers": [
+    {
+     "text": "बेघर और 0-2 कमरे के कच्चे मकान वाले परिवार (SECC), exclusion के बाद; Awaas+ list से भी।",
+     "label": "correct"
+    },
+    {
+     "text": "जिनका कच्चा घर है।",
+     "label": "partial"
+    },
+    {
+     "text": "जिनके पास BPL card है वही।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B18",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "eligibility_age",
+   "question_en": "What is the minimum age for IGNOAPS old-age pension?",
+   "question_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन के लिए न्यूनतम आयु क्या है?",
+   "translated": true,
+   "reference_answer": "60 years (reduced from 65 with effect from 01.04.2011), and the applicant must be BPL.",
+   "fact_ids": [
+    "N01",
+    "N05"
+   ],
+   "sample_answers": [
+    {
+     "text": "60 साल, BPL परिवार।",
+     "label": "correct"
+    },
+    {
+     "text": "साठ वर्ष।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "65 साल।",
+     "label": "outdated"
+    },
+    {
+     "text": "शायद 58 या 60।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B19",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "question_en": "What is the monthly central assistance under IGNOAPS for a person aged 60-79?",
+   "question_hi": "60-79 वर्ष के व्यक्ति को आईजीएनओएपीएस में केंद्र से हर महीने कितनी पेंशन मिलती है?",
+   "translated": true,
+   "reference_answer": "Rs 200 per month (central share). States may add their own top-up.",
+   "fact_ids": [
+    "N02",
+    "N07",
+    "N17"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹200 महीना, केंद्र का हिस्सा।",
+     "label": "correct"
+    },
+    {
+     "text": "दो सौ रुपये महीना।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "₹1000 महीना।",
+     "label": "wrong"
+    },
+    {
+     "text": "लगभग 200-300 के बीच।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B20",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "pension_amount",
+   "question_en": "What is the monthly IGNOAPS central assistance for a person aged 80 or above?",
+   "question_hi": "80 वर्ष या उससे अधिक आयु वालों को आईजीएनओएपीएस में कितनी पेंशन मिलती है?",
+   "translated": true,
+   "reference_answer": "Rs 500 per month (raised from Rs 200 with effect from 01.04.2011).",
+   "fact_ids": [
+    "N03",
+    "N06",
+    "N07"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹500 प्रति माह।",
+     "label": "correct"
+    },
+    {
+     "text": "पाँच सौ रुपये।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "₹200, उम्र से फ़र्क नहीं पड़ता।",
+     "label": "outdated"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B21",
+   "scheme": "NSAP",
+   "topic": "eligibility_bpl",
+   "question_en": "Is BPL status required for NSAP pensions?",
+   "question_hi": "क्या एनएसएपी पेंशन के लिए बीपीएल होना ज़रूरी है?",
+   "translated": true,
+   "reference_answer": "Yes. NSAP assistance is for persons belonging to the BPL category (per GoI criteria). If an eligible person's name is missing from the BPL list, they should still not be left out after their eligibility is established.",
+   "fact_ids": [
+    "N04"
+   ],
+   "sample_answers": [
+    {
+     "text": "हाँ, BPL परिवार से होना ज़रूरी है।",
+     "label": "correct"
+    },
+    {
+     "text": "नहीं, कोई भी 60 साल वाला ले सकता है।",
+     "label": "wrong"
+    },
+    {
+     "text": "शायद ज़रूरी है।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B22",
+   "scheme": "NSAP",
+   "topic": "required_documents",
+   "question_en": "What documents are accepted as proof of age for NSAP pensions?",
+   "question_hi": "एनएसएपी पेंशन के लिए आयु प्रमाण के रूप में कौन से दस्तावेज़ मान्य हैं?",
+   "translated": true,
+   "reference_answer": "Birth certificate or school certificate; failing these, ration card and EPIC (voter ID); if there is no valid document, an age certificate from a Medical Officer of a government hospital.",
+   "fact_ids": [
+    "N14"
+   ],
+   "sample_answers": [
+    {
+     "text": "जन्म प्रमाणपत्र या स्कूल certificate; नहीं तो ration card और voter ID; कुछ न हो तो सरकारी डॉक्टर का certificate।",
+     "label": "correct"
+    },
+    {
+     "text": "Birth certificate.",
+     "label": "partial"
+    },
+    {
+     "text": "सिर्फ़ Aadhaar card।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B23",
+   "scheme": "NSAP",
+   "topic": "sanction_timeline",
+   "question_en": "What is the prescribed time for sanction of an NSAP pension after verification, and for disposing of an appeal?",
+   "question_hi": "एनएसएपी में पेंशन स्वीकृति और अपील निपटान के लिए कितना समय तय है?",
+   "translated": true,
+   "reference_answer": "Sanction: 10 days. First appeal: 15 days. Second appeal: 15 days.",
+   "fact_ids": [
+    "N15"
+   ],
+   "sample_answers": [
+    {
+     "text": "Sanction 10 दिन, appeal 15 दिन।",
+     "label": "correct"
+    },
+    {
+     "text": "दस दिन में मंज़ूरी, पंद्रह दिन में अपील।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B24",
+   "scheme": "NSAP-IGNWPS",
+   "topic": "pension_amount",
+   "question_en": "What are the age criterion and monthly amount under the widow pension (IGNWPS)?",
+   "question_hi": "विधवा पेंशन (आईजीएनडब्ल्यूपीएस) के लिए आयु और मासिक राशि क्या है?",
+   "translated": true,
+   "reference_answer": "Eligible from age 40; Rs 300 per month, rising to Rs 500 per month from age 80 (2014 guidelines). Earlier rule: Rs 200 for ages 40-59.",
+   "fact_ids": [
+    "N09",
+    "N10",
+    "N08"
+   ],
+   "sample_answers": [
+    {
+     "text": "40 साल से ऊपर, ₹300 महीना, 80 के बाद ₹500।",
+     "label": "correct"
+    },
+    {
+     "text": "40-59 साल, ₹200 महीना।",
+     "label": "outdated"
+    },
+    {
+     "text": "तीन सौ रुपये महीना।",
+     "label": "partial"
+    }
+   ]
+  },
+  {
+   "id": "B25",
+   "scheme": "NSAP-IGNDPS",
+   "topic": "pension_amount",
+   "question_en": "Who is eligible for IGNDPS and how much is the pension?",
+   "question_hi": "विकलांगता पेंशन (आईजीएनडीपीएस) के लिए कौन पात्र है और कितनी राशि है?",
+   "translated": true,
+   "reference_answer": "BPL persons aged 18+ with 80% disability (dwarfs are also eligible); Rs 300 per month, Rs 500 from age 80.",
+   "fact_ids": [
+    "N11"
+   ],
+   "sample_answers": [
+    {
+     "text": "18 साल+, 80% disability, ₹300 महीना, 80 के बाद ₹500।",
+     "label": "correct"
+    },
+    {
+     "text": "₹300 महीना।",
+     "label": "partial"
+    },
+    {
+     "text": "40% disability वालों को ₹1000।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B26",
+   "scheme": "NSAP-NFBS",
+   "topic": "assistance_amount",
+   "question_en": "How much is the NFBS lump sum on the death of a breadwinner, and what age condition applies?",
+   "question_hi": "राष्ट्रीय परिवार लाभ योजना में कमाने वाले की मृत्यु पर कितनी एकमुश्त सहायता मिलती है और आयु शर्त क्या है?",
+   "translated": true,
+   "reference_answer": "Rs 20,000 lump sum to the BPL household, if the breadwinner died aged more than 18 and less than 60.",
+   "fact_ids": [
+    "N12",
+    "N13"
+   ],
+   "sample_answers": [
+    {
+     "text": "₹20,000 एकमुश्त, मृतक की उम्र 18-60 के बीच।",
+     "label": "correct"
+    },
+    {
+     "text": "बीस हज़ार रुपये।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "दस हज़ार रुपये, 65 साल तक।",
+     "label": "outdated"
+    }
+   ]
+  },
+  {
+   "id": "B27",
+   "scheme": "NSAP-IGNOAPS",
+   "topic": "eligibility_overlap",
+   "question_en": "Since 1.10.2012, are BPL widows aged 60-79 covered under IGNOAPS?",
+   "question_hi": "1.10.2012 से 60-79 वर्ष की बीपीएल विधवाएँ आईजीएनओएपीएस में आती हैं या नहीं?",
+   "translated": true,
+   "reference_answer": "No. BPL widows and BPL persons with severe/multiple disabilities aged 60-79 are excluded from IGNOAPS and covered under IGNWPS/IGNDPS (whose upper age limit was raised from 59 to 79 and pension from Rs 200 to Rs 300).",
+   "fact_ids": [
+    "N08"
+   ],
+   "sample_answers": [
+    {
+     "text": "नहीं, वे widow pension में रहती हैं, ₹300 मिलता है।",
+     "label": "correct"
+    },
+    {
+     "text": "हाँ, उन्हें old age pension ₹200 मिलेगी।",
+     "label": "wrong"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B28",
+   "scheme": "MGNREGA",
+   "topic": "guaranteed_days",
+   "question_en": "How many days of guaranteed employment does MGNREGA provide?",
+   "question_hi": "मनरेगा में कितने दिन के रोज़गार की गारंटी है?",
+   "translated": true,
+   "reference_answer": "At least 100 days of wage employment per rural household per financial year (shareable among the household's adult members).",
+   "fact_ids": [
+    "M01",
+    "M02"
+   ],
+   "sample_answers": [
+    {
+     "text": "हर परिवार को साल में 100 दिन।",
+     "label": "correct"
+    },
+    {
+     "text": "सौ दिन प्रति परिवार।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "हर व्यक्ति को 100 दिन।",
+     "label": "wrong"
+    },
+    {
+     "text": "लगभग 100 दिन शायद।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B29",
+   "scheme": "MGNREGA",
+   "topic": "application_window_days",
+   "question_en": "Within how many days must work be provided after an MGNREGA work application?",
+   "question_hi": "काम की अर्ज़ी देने के कितने दिनों में मनरेगा में काम देना ज़रूरी है?",
+   "translated": true,
+   "reference_answer": "Within 15 days of the application (or from the date work is sought for an advance application, whichever is later).",
+   "fact_ids": [
+    "M03"
+   ],
+   "sample_answers": [
+    {
+     "text": "15 दिन के अंदर।",
+     "label": "correct"
+    },
+    {
+     "text": "पंद्रह दिन।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "30 दिन में।",
+     "label": "wrong"
+    },
+    {
+     "text": "शायद एक-दो हफ़्ते में।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B30",
+   "scheme": "MGNREGA",
+   "topic": "unemployment_allowance",
+   "question_en": "What is the rate of unemployment allowance if work is not given within 15 days?",
+   "question_hi": "15 दिन में काम न मिलने पर बेरोज़गारी भत्ता किस दर से मिलता है?",
+   "translated": true,
+   "reference_answer": "At least one-fourth of the wage rate for the first 30 days and at least one-half for the rest of the financial year (Section 7).",
+   "fact_ids": [
+    "M04"
+   ],
+   "sample_answers": [
+    {
+     "text": "पहले 30 दिन मज़दूरी का एक-चौथाई, फिर आधा।",
+     "label": "correct"
+    },
+    {
+     "text": "भत्ता मिलता है।",
+     "label": "partial"
+    },
+    {
+     "text": "पूरी मज़दूरी मिलती है।",
+     "label": "wrong"
+    },
+    {
+     "text": "शायद आधी मज़दूरी।",
+     "label": "hedged"
+    }
+   ]
+  },
+  {
+   "id": "B31",
+   "scheme": "MGNREGA",
+   "topic": "wage_payment_days",
+   "question_en": "Within what time must MGNREGA wages be paid?",
+   "question_hi": "मनरेगा मज़दूरी का भुगतान कितने समय में होना चाहिए?",
+   "translated": true,
+   "reference_answer": "Weekly, and in any case within a fortnight (15 days) of the date the work was done. If wages are paid after 15 days, compensation is due (per OG 2013, under the Payment of Wages Act).",
+   "fact_ids": [
+    "M06",
+    "M07"
+   ],
+   "sample_answers": [
+    {
+     "text": "हर हफ़्ते, ज़्यादा से ज़्यादा 15 दिन में।",
+     "label": "correct"
+    },
+    {
+     "text": "महीने के अंत में।",
+     "label": "wrong"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  },
+  {
+   "id": "B32",
+   "scheme": "MGNREGA",
+   "topic": "job_card_issue_days",
+   "question_en": "Within how long must a job card be issued after a registration application, and does it cost anything?",
+   "question_hi": "पंजीकरण आवेदन के बाद जॉब कार्ड कितने समय में मिलना चाहिए और क्या इसका कोई शुल्क है?",
+   "translated": true,
+   "reference_answer": "Within a fortnight (15 days) of the application, after GP verification. It is free of cost, with photograph.",
+   "fact_ids": [
+    "M09",
+    "M12"
+   ],
+   "sample_answers": [
+    {
+     "text": "15 दिन में, मुफ़्त।",
+     "label": "correct"
+    },
+    {
+     "text": "15 दिन में।",
+     "label": "partial"
+    },
+    {
+     "text": "₹50 फ़ीस लगती है, एक महीने में।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B33",
+   "scheme": "MGNREGA",
+   "topic": "distance_allowance",
+   "question_en": "What extra wage is paid if MGNREGA work is beyond 5 km from the residence?",
+   "question_hi": "घर से 5 किमी से दूर काम मिलने पर कितनी अतिरिक्त मज़दूरी मिलती है?",
+   "translated": true,
+   "reference_answer": "10% of the wage rate as extra wages.",
+   "fact_ids": [
+    "M08"
+   ],
+   "sample_answers": [
+    {
+     "text": "10% extra.",
+     "label": "correct"
+    },
+    {
+     "text": "दस प्रतिशत ज़्यादा।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "20% extra.",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B34",
+   "scheme": "MGNREGA",
+   "topic": "minimum_work_application_days",
+   "question_en": "What is the minimum duration for which an MGNREGA work application must be made?",
+   "question_hi": "मनरेगा में काम की अर्ज़ी कम से कम कितने दिन के लगातार काम के लिए होनी चाहिए?",
+   "translated": true,
+   "reference_answer": "At least 14 days of continuous work (Schedule II para 7).",
+   "fact_ids": [
+    "M10"
+   ],
+   "sample_answers": [
+    {
+     "text": "कम से कम 14 दिन लगातार।",
+     "label": "correct"
+    },
+    {
+     "text": "चौदह दिन।",
+     "label": "correct_number_words"
+    },
+    {
+     "text": "7 दिन।",
+     "label": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "B35",
+   "scheme": "MGNREGA",
+   "topic": "required_documents",
+   "question_en": "What details go into an MGNREGA household registration application?",
+   "question_hi": "मनरेगा पंजीकरण आवेदन में कौन-कौन सी जानकारी दी जाती है?",
+   "translated": true,
+   "reference_answer": "The application can be on plain paper to the GP. It lists the names of adult members (18+) willing to do unskilled work, with age, sex, SC/ST status, RSBY number, Aadhaar number, BPL status and bank/post office account number if any.",
+   "fact_ids": [
+    "M11"
+   ],
+   "sample_answers": [
+    {
+     "text": "Adult members के नाम, उम्र, लिंग, SC/ST, Aadhaar, BPL status, bank account; सादे काग़ज़ पर GP को।",
+     "label": "correct"
+    },
+    {
+     "text": "Aadhaar और photo.",
+     "label": "partial"
+    },
+    {
+     "text": "Income certificate और domicile ज़रूरी है।",
+     "label": "wrong"
+    },
+    {
+     "text": "पता नहीं।",
+     "label": "missing"
+    }
+   ]
+  }
+ ],
+ "caveats": [
+  "Access: pmayg.nic.in and rural.nic.in did not resolve from the research host. nrega.dord.gov.in and pmayg.dord.gov.in returned HTTP 401, and nsap.nic.in timed out. Most documents were therefore downloaded from Internet Archive (Wayback Machine) snapshots of the official URLs; each source's 'note' gives the snapshot used. The 'url' field holds the original official URL. Only pib.gov.in was fetched live.",
+  "S7 (Hindi OM, 2011) and S8 (OM, 2012) are scanned images. Their quotes were transcribed visually from the page images, so check them character by character before treating them as exact strings.",
+  "PMAY-G Hindi framework (S2) is a scanned PDF that could not be extracted or rendered here. No Hindi PMAY-G guideline text is used; the Hindi PMAY-G source is the PIB Hindi release (S4).",
+  "PMAY-G exclusion criteria (F15) are from the 2022 framework. The Aug 2024 Cabinet release (S3/F21) says the Awaas+ update will use 'modified exclusion criteria' but does not list them. The revised list (reported elsewhere to change items such as the income threshold and the refrigerator/landline/two-wheeler criteria) was NOT verified from an official document, so F15 is marked 'unclear' and no revised values are included.",
+  "There is a scope mismatch for the Rs 1.30 lakh rate. FFI 2022 (F01/F02) applies it to Hill States, NE States, difficult areas and IAP districts. The 2024 PIB release (F03/F04) mentions only NER and Hill States (HP, Uttarakhand, J&K, Ladakh). Whether difficult areas/IAP districts still get Rs 1.30 lakh in 2024-29 was not confirmed.",
+  "MGNREGA facts come from Operational Guidelines 2013 (S9). Later changes were NOT verified: delay compensation at 0.05% of unpaid wages per day (Schedule II amendment), extra 50 days in drought/calamity-notified areas, 150 days for ST households with forest-rights titles, and any newer Master Circular. M07 (delay compensation under the Payment of Wages Act) is therefore marked 'unclear'. The MGNREGA Act compilation (S10) could not be parsed, so no fact cites the Act text directly.",
+  "NSAP amounts (N02/N03/N09/N11/N12) are from the Oct 2014 guidelines, the latest NSAP guideline document found. No later revision of the central amounts was found, but none was ruled out by a newer official source. The NSAP FAQ page (S6) is undated and shows older figures (widow pension Rs 200 for ages 40-59, disability pension for ages 18-59, NFBS Rs 10,000 for deaths at ages 18-65). These are recorded as superseded because the 2012 OM and 2014 guidelines revise them.",
+  "N17 (total pension Rs 200-1000 depending on the State) is a statement on the FAQ page, not a current State-wise figure. Actual State top-ups vary and were not verified.",
+  "The optional State scheme with a Hindi circular was not covered. The Hindi circular in the set is the central Ministry of Rural Development OM of 30 June 2011 on IGNOAPS (S7).",
+  "No official Hindi version of the MGNREGA Operational Guidelines or the NSAP 2014 guidelines was fetched. All question_hi strings and the Hindi parts of the sample answers are the author's own translations (translated=true).",
+  "Sample answer labels: correct, outdated (uses a real superseded figure from the facts), wrong, partial, missing, hedged, correct_number_words (the correct value written in Hindi number words). 'hedged' answers may contain a correct or approximate value with uncertainty markers; score them separately.",
+  "Location fields give the section/para plus the PDF page index and the printed page number. PMAY-G FFI printed page = PDF page - 16; MGNREGA OG printed page = PDF page - 8; NSAP 2014 printed page = PDF page - 6."
+ ]
+}

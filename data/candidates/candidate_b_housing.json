@@ -1,0 +1,35 @@
+{
+  "_comment": "FICTIONAL scripted candidate who knows the current rules. Shows the Planner deepening: a strong answer to the income question unlocks its scenario probe.",
+  "candidate_id": "candidate_b",
+  "posting_id": "housing_field_officer",
+  "answers": {
+    "income_limit": [
+      {
+        "text": "वार्षिक आय सीमा ₹2.5 लाख है।"
+      },
+      {
+        "text": "सीमा ₹2.5 लाख है, इसलिए ₹2,40,000 आय वाला परिवार पात्र है।"
+      }
+    ],
+    "assistance_amount": [
+      {
+        "text": "₹1,20,000, तीन किस्तों में।"
+      }
+    ],
+    "required_documents": [
+      {
+        "text": "आधार कार्ड, आय प्रमाण पत्र और राशन कार्ड।"
+      }
+    ],
+    "application_window_days": [
+      {
+        "text": "सूचना के 30 दिन के भीतर।"
+      }
+    ],
+    "B1": [
+      {
+        "text": "मैं परिवार से स्व-घोषणा पत्र लेकर तहसील में आय प्रमाण पत्र बनवाने में उनकी मदद करूँगा।"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "_comment": "FICTIONAL scripted candidate. Answers are consumed in order per topic: first answer = reply to the question, later answers = replies to follow-ups / confirmation requests. 'confidence' simulates a speech-to-text confidence score (typed answers = 1.0).",
+  "candidate_id": "candidate_a",
+  "posting_id": "housing_field_officer",
+  "answers": {
+    "income_limit": [
+      {
+        "text": "आय सीमा दो लाख रुपये है।"
+      },
+      {
+        "text": "हाँ, मुझे पूरा यकीन है कि सीमा दो लाख ही है।"
+      }
+    ],
+    "required_documents": [
+      {
+        "text": "आधार कार्ड और आय प्रमाण पत्र चाहिए।"
+      },
+      {
+        "text": "हाँ, राशन कार्ड भी लगता है।"
+      }
+    ],
+    "assistance_amount": [
+      {
+        "text": "सहायता ₹1,20,000 है जो तीन किस्तों में मिलती है।",
+        "confidence": 0.42
+      },
+      {
+        "text": "₹1,20,000, तीन किस्तों में।"
+      }
+    ],
+    "application_window_days": [
+      {
+        "text": "मुझे ठीक से याद नहीं, जल्दी जमा करना होता है।"
+      },
+      {
+        "text": "शायद 45 दिन।"
+      },
+      {
+        "text": "माफ़ कीजिए, 30 दिन के भीतर।"
+      }
+    ],
+    "B1": [
+      {
+        "text": "मैं पहले पंचायत से आय का स्व-घोषणा पत्र लूँगा और फिर तहसील से प्रमाण पत्र बनवाने में मदद करूँगा।"
+      }
+    ]
+  }
+}

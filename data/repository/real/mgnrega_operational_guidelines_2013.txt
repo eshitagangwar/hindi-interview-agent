@@ -1,0 +1,19 @@
+---
+type: circular
+circular_id: MGNREGA-OG-2013
+scheme: mgnrega
+jurisdiction: India
+effective_date: 2013-01-01   # the document states only the year 2013; 01-01 is a placeholder day
+title_en: Mahatma Gandhi NREGA Operational Guidelines 2013 (4th Edition), Ministry of Rural Development (REAL)
+source_url: https://nrega.nic.in/Circular_Archive/archive/Operational_guidelines_4thEdition_eng_2013.pdf
+---
+[page 11]
+1.1 MANDATE The mandate of the Act is to provide at least 100 days of guaranteed wage employment in a financial year to every rural household whose adult members volunteer to do unskilled manual work.
+[page 13]
+v) Getting work within fifteen days of application or from the date when work is sought in the case of an advance application, whichever is later
+[page 24]
+i) If a household is found to be eligible for registration, the GP will, within a fortnight of the application, issue a JC to the household.
+[page 27]
+ii) As per Schedule II para 7 of the Act, applications for work must be for at least fourteen days of continuous work.
+[page 30]
+iii) The work entitlement of 100 days per household per year may be shared between different adult members of the same household.

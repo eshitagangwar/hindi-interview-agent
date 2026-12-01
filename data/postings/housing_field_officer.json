@@ -1,0 +1,22 @@
+{
+  "posting_id": "housing_field_officer",
+  "source": "FICTIONAL",
+  "title_en": "Field Officer — Rural Housing Scheme (Kalpanik Pradesh)",
+  "title_hi": "क्षेत्र अधिकारी — ग्रामीण आवास योजना",
+  "scheme": "gramin_awas",
+  "jurisdiction": "Kalpanik Pradesh",
+  "duties": [
+    {"text_en": "Verify applicants' household income eligibility"},
+    {"text_en": "Explain the financial assistance amount and its instalments"},
+    {"text_en": "Collect and check required documents"},
+    {"text_en": "Make sure applications are submitted within the application window"},
+    {"text_en": "Handle citizen grievances about delays"}
+  ],
+  "behavioral": [
+    {
+      "qid": "B1",
+      "text_hi": "अगर किसी परिवार के पास आय प्रमाण पत्र नहीं है लेकिन वह ज़रूरतमंद लगता है, तो आप क्या करेंगे?",
+      "text_en": "If a family has no income certificate but appears to be in need, what would you do?"
+    }
+  ]
+}

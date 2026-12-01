@@ -1,0 +1,13 @@
+{
+  "_comment": "FICTIONAL. Hand-written reference answers: what the fact bank SHOULD say after reading data/circulars/ (see ../DISCLAIMER.md). The 2025 amendment replaces the 2024 income limit; the press note's hedged 'about 1.5 lakh' must never become the assistance amount; the pension window is 45 days, not the 15-day report deadline in the same passage.",
+  "facts": [
+    {"scheme": "gramin_awas", "topic": "income_limit", "value": 250000},
+    {"scheme": "gramin_awas", "topic": "assistance_amount", "value": 120000},
+    {"scheme": "gramin_awas", "topic": "application_window_days", "value": 30},
+    {"scheme": "gramin_awas", "topic": "required_documents", "items": ["आधार कार्ड", "आय प्रमाण पत्र", "राशन कार्ड"]},
+    {"scheme": "vriddha_pension", "topic": "eligibility_age", "value": 60},
+    {"scheme": "vriddha_pension", "topic": "pension_amount", "value": 1000},
+    {"scheme": "vriddha_pension", "topic": "required_documents", "items": ["आधार कार्ड", "आयु प्रमाण पत्र", "बैंक पासबुक"]},
+    {"scheme": "vriddha_pension", "topic": "application_window_days", "value": 45}
+  ]
+}

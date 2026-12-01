@@ -1,0 +1,13 @@
+# Local-only by design: the app listens on this machine's loopback address, so
+# nobody else on the network can reach it. Do not change server.address to
+# 0.0.0.0 — to show the app to someone else, share your screen, or use an SSH
+# tunnel to a machine you control.
+[server]
+address = "127.0.0.1"
+port = 8501
+headless = true
+maxUploadSize = 2            # MB; repository documents are small text files
+
+[browser]
+gatherUsageStats = false
+serverAddress = "127.0.0.1"

@@ -1,0 +1,12 @@
+{
+  "_comment": "Scripted candidate for the REAL Gram Rozgar Sevak (MGNREGA) job. The answers are made up; the reference facts are real (MGNREGA Operational Guidelines 2013).",
+  "candidate_id": "candidate_grs",
+  "posting_id": "gram_rozgar_sevak_ranchi",
+  "answers": {
+    "guaranteed_days": [{"text": "हर ग्रामीण परिवार को एक साल में सौ दिन के काम की गारंटी है।"}],
+    "work_provision_days": [{"text": "शायद एक महीने में काम मिलना चाहिए।"}, {"text": "माफ़ कीजिए, आवेदन के 15 दिन के भीतर।"}],
+    "job_card_issue_days": [{"text": "पंद्रह दिन के अंदर जॉब कार्ड मिलना चाहिए।"}],
+    "minimum_work_days": [{"text": "कम से कम 7 दिन का काम माँगना होता है।"}, {"text": "हाँ, 7 दिन।"}],
+    "B1": [{"text": "मैं उसका आवेदन और तारीख़ जाँचूँगा, 15 दिन पूरे हो गए हैं तो बेरोज़गारी भत्ते की प्रक्रिया शुरू करवाऊँगा।"}]
+  }
+}

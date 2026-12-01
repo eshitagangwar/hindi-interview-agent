@@ -1,0 +1,13 @@
+# Tested with: Python 3.14, langgraph 1.2.24, anthropic 2.14.0, pytest 9.2.0.
+# Upper bounds stop a future major release from breaking the demo unnoticed.
+langgraph>=1.2,<2
+pytest>=8.0
+# Web UI (app/streamlit_app.py); tested with streamlit 1.67.0, altair 6.3.0, pandas 3.1.1
+streamlit>=1.67,<2
+altair>=6,<7
+pandas>=3,<4
+# LLM providers (only needed when LLM_PROVIDER is not "offline")
+anthropic>=2.14,<3   # 2.14 is the first tested release with output_config + server-side fallbacks
+# openai>=1.40        # uncomment for LLM_PROVIDER=openai or any OpenAI-compatible server (not tested here)
+# Optional: PDF text for `ingest --url` (tested with pypdf 7.2.0); scanned PDFs still need OCR
+pypdf>=7,<8

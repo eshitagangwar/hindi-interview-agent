@@ -1,0 +1,98 @@
+{
+  "_about": "REAL public Indian government recruitment notices for welfare-scheme field roles, collected 2026-11-29 by an AI research agent. Every notice is a scanned Hindi PDF; the agent read the page images visually, so check wording against the original before relying on it. Fields are summaries in English with short original quotes. Not legal or eligibility advice.",
+  "coverage_note": "No verifiable notice was found for Awas Mitra / Gramin Awas Sahayak (PMAY-G), BC Sakhi or an NSAP pension field officer. Search engines returned bot checks, and several state recruitment-board sites refused connections. Most notices list eligibility but not duties; the UP Government Order (P5) is the one source that states duties.",
+  "postings": [
+    {
+      "id": "P1",
+      "title_original": "मनरेगा योजनान्तर्गत विभिन्न पदों की रिक्तियों के विरूद्ध अभ्यावेदन आमंत्रित करने हेतु ... सूचना (पद: ग्राम रोजगार सेवक)",
+      "title_en": "Notice inviting applications for MGNREGA posts including Gram Rozgar Sevak",
+      "issuer": "District Rural Development Agency, Ranchi (Deputy Commissioner)",
+      "jurisdiction": "Ranchi district, Jharkhand",
+      "date": "2021-10-16",
+      "url": "https://cdn.s3waas.gov.in/s32b8a61594b1f4c4db0902a8a395ced93/uploads/2021/10/2021101874.pdf",
+      "listing_url": "https://ranchi.nic.in/notice/recruitment-of-various-post-under-mnrega-scheme/",
+      "language": "hi", "doc_type": "pdf (scanned, 6 pages)", "schemes": ["MGNREGA"],
+      "duties_en": [],
+      "purpose_quote": "अधिनियम अन्तर्गत संचालित योजनाओं के कार्यान्वयन हेतु",
+      "eligibility_en": ["50 Gram Rozgar Sevak posts", "Intermediate, or ITI after Matric", "Age 18 to 35 (UR); 37 BC/EBC; 38 women UR/BC/EBC; 40 SC/ST (on 01.01.2021)", "Jharkhand candidates only", "Contract for 1 year, renewable; honorarium Rs 7,500 per month", "Qualifying competency test"]
+    },
+    {
+      "id": "P2",
+      "title_original": "मनरेगा अन्तर्गत विभिन्न पदों पर संविदा आधारित नियुक्ति संबंधी सूचना (पद: ग्राम रोजगार सेवक)",
+      "title_en": "Contract appointment notice for MGNREGA posts including Gram Rozgar Sevak",
+      "issuer": "District Rural Development Agency, Ranchi (MGNREGA cell)",
+      "jurisdiction": "Ranchi district, Jharkhand",
+      "date": "2023-10-18",
+      "url": "https://cdn.s3waas.gov.in/s32b8a61594b1f4c4db0902a8a395ced93/uploads/2023/10/2023102097.pdf",
+      "listing_url": "https://ranchi.nic.in/notice/information-for-contract-based-appointment-on-various-posts-under-mnrega/",
+      "language": "hi", "doc_type": "pdf (scanned, 7 pages; pages 2-4 not reviewed)", "schemes": ["MGNREGA"],
+      "duties_en": [],
+      "purpose_quote": "मनरेगा के क्रियान्वयन के लिए",
+      "eligibility_en": ["62 Gram Rozgar Sevak posts", "Intermediate, or ITI after Matric", "Age 18 to 35 (UR) with category relaxations", "Honorarium Rs 11,000 per month (up from Rs 7,500 in P1)", "Contract for 1 year, renewable"]
+    },
+    {
+      "id": "P3",
+      "title_original": "... आँगनबाड़ी सेविका से महिला पर्यवेक्षिका के रिक्त पद पर नियोजन संबंधी विज्ञापन – विज्ञापन संख्या-01/2024",
+      "title_en": "Advertisement 01/2024: Anganwadi Sevika to Lady Supervisor (ICDS), Muzaffarpur",
+      "issuer": "Collectorate Muzaffarpur, District Programme Office (ICDS)",
+      "jurisdiction": "Muzaffarpur district, Bihar",
+      "date": "2025-01-27",
+      "url": "https://cdn.s3waas.gov.in/s38c19f571e251e61cb8dd3612f26d5ecf/uploads/2025/01/2025012888.pdf",
+      "listing_url": "https://muzaffarpur.nic.in/notice/dpo-icds-office-19/",
+      "language": "hi", "doc_type": "pdf (scanned, 3 pages)", "schemes": ["ICDS", "POSHAN Abhiyaan"],
+      "duties_en": [],
+      "eligibility_en": ["41 posts; serving contract Anganwadi Sevikas only", "Matric or equivalent", "At least 10 years as Sevika (on 01.01.2024)", "Permanent resident of Muzaffarpur", "Age 21 to 45 (on 01.01.2024)", "Honorarium Rs 25,000 per month; travel allowance Rs 120 per centre visit, up to Rs 9,000 per month"]
+    },
+    {
+      "id": "P4",
+      "title_original": "विज्ञापन – पंचायत सहायक/एकाउण्टेन्ट-कम-डाटा इन्ट्री ऑपरेटर के पद पर चयन",
+      "title_en": "Advertisement: Panchayat Sahayak / Accountant-cum-Data Entry Operator",
+      "issuer": "Panchayati Raj Department, Uttar Pradesh",
+      "jurisdiction": "Uttar Pradesh (Gram Panchayat level)",
+      "date": "2024-06-07",
+      "url": "https://prdfinance.up.gov.in/docs/ps3dc56tgvcf788jhs9avcvx3.pdf",
+      "listing_url": "https://panchayatiraj.up.nic.in/",
+      "language": "hi", "doc_type": "pdf (scanned, 2 pages)", "schemes": ["Gram Sachivalaya (Panchayati Raj)"],
+      "duties_en": [],
+      "eligibility_en": ["4,821 posts", "Selection follows GO 42/2021/1235/33-3-2021/989 (P5)", "Merit list by the Gram Panchayat, reviewed by a DM-chaired committee"]
+    },
+    {
+      "id": "P5",
+      "title_original": "ग्राम पंचायतों में ग्राम सचिवालय की स्थापना विषयक (शासनादेश संख्या-42/2021/1235/33-3-2021-989/2021)",
+      "title_en": "Government Order on Gram Sachivalaya: duties and eligibility of the Panchayat Sahayak",
+      "issuer": "Government of Uttar Pradesh, Panchayati Raj Section-3",
+      "jurisdiction": "Uttar Pradesh",
+      "date": "2021-07-25",
+      "url": "https://panchayatiraj.up.nic.in/pblc_pg/DocFileForms/GOFile.ashx?id=4300&download=1",
+      "listing_url": "https://panchayatiraj.up.nic.in/pblc_pg/Docs/ViewDocument?id=8",
+      "language": "hi", "doc_type": "pdf (scanned GO, 18 pages; pages 1, 3, 5-8 reviewed)",
+      "schemes": ["Gram Sachivalaya", "individual-beneficiary schemes delivered through the Gram Panchayat", "BC Sakhi", "CSC / Jan Seva Kendra"],
+      "duties_en": [
+        "Open and run the Gram Sachivalaya and Panchayat office regularly",
+        "Enter the Gram Panchayat's annual work plan online",
+        "Keep information online about individual-beneficiary schemes run by various departments",
+        "Keep details of all schemes run through the Gram Panchayat, including eligibility and beneficiaries",
+        "Give this information to eligible people in the Gram Panchayat",
+        "Help people get scheme information or services over the internet",
+        "Collect user charges for solid waste management and drinking water, and keep records",
+        "Attend Gram Panchayat meetings and act on the Gram Pradhan's directions"
+      ],
+      "duties_quote": "नियमित रूप से खोलने एवं संचालित करने के लिए जिम्मेदार",
+      "eligibility_en": ["Intermediate or equivalent", "Age 18 to 40 (5 years relaxation for SC, ST, OBC)", "Resident of the same Gram Panchayat", "Relatives of Panchayat office-holders barred", "Honorarium Rs 6,000 per month; renewable yearly, up to 2 years", "PRIT training within 2 months is mandatory"]
+    },
+    {
+      "id": "P6",
+      "title_original": "राष्ट्रीय ग्राम स्वराज अभियान अंतर्गत सहायक जिला समन्वयक संविदा भर्ती २०२५ किये जाने हेतु विज्ञापन",
+      "title_en": "Assistant District Coordinator (ADPM-RGSA), Rashtriya Gram Swaraj Abhiyan, 2025",
+      "issuer": "Office of the CEO, Zila Panchayat Bilaspur",
+      "jurisdiction": "Bilaspur district, Chhattisgarh",
+      "date": "2025-04-09",
+      "url": "https://cdn.s3waas.gov.in/s3d82c8d1619ad8176d665453cfb2e55f0/uploads/2025/04/2025041582.pdf",
+      "listing_url": "https://bilaspur.gov.in",
+      "language": "hi", "doc_type": "pdf (scanned, 4 pages; pages 1-3 reviewed)", "schemes": ["Revamped RGSA"],
+      "duties_en": [],
+      "eligibility_en": ["1 post; Rs 31,750 per month", "Graduate with at least 60%", "At least 1 year of scheme-implementation experience", "Age 21 to 35 (on 01.01.2025)", "Chhattisgarh native resident"],
+      "notes": "District-level post: a weaker match for a village field role"
+    }
+  ]
+}

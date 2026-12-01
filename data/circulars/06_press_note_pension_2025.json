@@ -1,0 +1,24 @@
+{
+  "circular_id": "KP-PR-2025-14",
+  "source": "FICTIONAL",
+  "doc_type": "press_note",
+  "scheme": "vriddha_pension",
+  "jurisdiction": "Kalpanik Pradesh",
+  "title_hi": "प्रेस विज्ञप्ति — वृद्धावस्था पेंशन पर विभाग की घोषणा",
+  "title_en": "Press note — department announcement on the old-age pension",
+  "publication_date": "2025-06-02",
+  "effective_date": "2025-06-02",
+  "supersedes": null,
+  "pages": [
+    {
+      "page": 1,
+      "passages": [
+        {
+          "pid": "PR25-p2",
+          "text_hi": "विभाग ने घोषणा की कि पात्र लाभार्थी को ₹1,500 प्रति माह पेंशन दी जाएगी।",
+          "text_en": "The department announced that an eligible beneficiary will receive a pension of ₹1,500 per month."
+        }
+      ]
+    }
+  ]
+}

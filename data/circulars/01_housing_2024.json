@@ -1,0 +1,49 @@
+{
+  "circular_id": "KP-GAY-2024-07",
+  "source": "FICTIONAL",
+  "doc_type": "circular",
+  "scheme": "gramin_awas",
+  "jurisdiction": "Kalpanik Pradesh",
+  "title_hi": "ग्रामीण आवास योजना — पात्रता एवं सहायता संबंधी परिपत्र",
+  "title_en": "Rural Housing Scheme — circular on eligibility and assistance",
+  "publication_date": "2024-03-15",
+  "effective_date": "2024-04-01",
+  "supersedes": null,
+  "pages": [
+    {
+      "page": 1,
+      "passages": [
+        {
+          "pid": "GAY24-p1",
+          "text_hi": "इस योजना के अंतर्गत आवेदक परिवार की वार्षिक आय सीमा ₹2,00,000 (दो लाख रुपये) से अधिक नहीं होनी चाहिए।",
+          "text_en": "Under this scheme, the applicant family's annual income limit must not exceed ₹2,00,000 (two lakh rupees)."
+        },
+        {
+          "pid": "GAY24-p2",
+          "text_hi": "पात्र परिवार को मकान निर्माण हेतु ₹1,20,000 की सहायता राशि तीन किस्तों में दी जाएगी।",
+          "text_en": "An eligible family will receive assistance of ₹1,20,000 for house construction, paid in three instalments."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "passages": [
+        {
+          "pid": "GAY24-p3",
+          "text_hi": "आवेदन सूचना जारी होने के 30 दिन के भीतर ग्राम पंचायत कार्यालय में जमा करना होगा।",
+          "text_en": "Applications must be submitted at the gram panchayat office within 30 days of the notice being issued."
+        },
+        {
+          "pid": "GAY24-p4",
+          "text_hi": "आवेदन के साथ आवश्यक दस्तावेज: आधार कार्ड, आय प्रमाण पत्र, राशन कार्ड।",
+          "text_en": "Documents required with the application: Aadhaar card, income certificate, ration card."
+        },
+        {
+          "pid": "GAY24-p5",
+          "text_hi": "योजना का उद्देश्य ग्रामीण क्षेत्रों में सुरक्षित आवास उपलब्ध कराना है।",
+          "text_en": "The scheme aims to provide safe housing in rural areas."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "circular_id": "KP-PR-2025-11",
+  "source": "FICTIONAL",
+  "doc_type": "press_note",
+  "scheme": "gramin_awas",
+  "jurisdiction": "Kalpanik Pradesh",
+  "title_hi": "प्रेस विज्ञप्ति — आवास सहायता पर मंत्री का वक्तव्य",
+  "title_en": "Press note — minister's statement on housing assistance",
+  "publication_date": "2025-05-10",
+  "effective_date": "2025-05-10",
+  "supersedes": null,
+  "pages": [
+    {
+      "page": 1,
+      "passages": [
+        {
+          "pid": "PR25-p1",
+          "text_hi": "मंत्री जी ने कहा कि सहायता राशि लगभग डेढ़ लाख तक बढ़ाई जा सकती है।",
+          "text_en": "The minister said the assistance amount could be raised to roughly one and a half lakh."
+        }
+      ]
+    }
+  ]
+}

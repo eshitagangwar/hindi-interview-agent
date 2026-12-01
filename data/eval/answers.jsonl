@@ -1,0 +1,35 @@
+{"_disclaimer": "FICTIONAL: every answer and label in this file was made up to exercise the system; see data/DISCLAIMER.md and data/eval/README.md."}
+{"id": "c01", "category": "correct", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["आय सीमा ₹2,50,000 है।"], "grade": "matched", "final": "matched"}
+{"id": "c02", "category": "hindi_number_words", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["ढाई लाख रुपये सालाना।"], "grade": "matched", "final": "matched"}
+{"id": "c03", "category": "compound_amount", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["दो लाख पचास हज़ार रुपये।"], "grade": "matched", "final": "matched"}
+{"id": "c04", "category": "compound_amount", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["2 लाख 50 हज़ार रुपये तक की आय।"], "grade": "matched", "final": "matched"}
+{"id": "c05", "category": "correct", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["सीमा अब 2.5 लाख है।"], "grade": "matched", "final": "matched"}
+{"id": "c06", "category": "outdated", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["आय सीमा दो लाख रुपये है।", "हाँ, दो लाख ही।"], "grade": "outdated", "final": "outdated"}
+{"id": "c07", "category": "outdated", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["₹2,00,000 की सीमा है।", "माफ़ कीजिए, संशोधन के बाद सीमा ढाई लाख हो गई है।"], "grade": "outdated", "final": "matched"}
+{"id": "c08", "category": "outdated", "scheme": "gramin_awas", "topic": "income_limit", "template": "scenario", "turns": ["आय सीमा दो लाख रुपये है, इसलिए ₹2,40,000 वाला परिवार पात्र नहीं है।", "हाँ, मुझे यकीन है।"], "grade": "outdated", "final": "outdated"}
+{"id": "c09", "category": "correct", "scheme": "gramin_awas", "topic": "income_limit", "template": "scenario", "turns": ["सीमा ढाई लाख है, इसलिए ₹2,40,000 वाला परिवार पात्र है।"], "grade": "matched", "final": "matched"}
+{"id": "c10", "category": "wrong", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["आय सीमा तीन लाख रुपये है।"], "grade": "wrong", "final": "wrong"}
+{"id": "c11", "category": "wrong", "scheme": "gramin_awas", "topic": "assistance_amount", "turns": ["सहायता राशि ₹1,00,000 है।", "नहीं, सही राशि ₹1,20,000 है।"], "grade": "wrong", "final": "matched"}
+{"id": "c12", "category": "hindi_number_words", "scheme": "gramin_awas", "topic": "assistance_amount", "turns": ["सवा लाख रुपये मिलते हैं।"], "grade": "wrong", "final": "wrong"}
+{"id": "c13", "category": "correct", "scheme": "gramin_awas", "topic": "assistance_amount", "turns": ["₹१,२०,००० तीन किस्तों में।"], "grade": "matched", "final": "matched"}
+{"id": "c14", "category": "hindi_number_words", "scheme": "gramin_awas", "topic": "assistance_amount", "turns": ["एक लाख बीस हज़ार रुपये।"], "grade": "matched", "final": "matched"}
+{"id": "c15", "category": "low_confidence", "scheme": "gramin_awas", "topic": "assistance_amount", "turns": [{"text": "सहायता ₹1,02,000 है।", "confidence": 0.41}, "सहायता ₹1,20,000 है।"], "final": "matched"}
+{"id": "c16", "category": "hedged", "scheme": "gramin_awas", "topic": "application_window_days", "turns": ["शायद 30 दिन।", "हाँ, 30 दिन पक्का।"], "grade": "ambiguous", "final": "matched"}
+{"id": "c17", "category": "hedged", "scheme": "gramin_awas", "topic": "application_window_days", "turns": ["शायद 45 दिन।", "हाँ।"], "grade": "ambiguous", "final": "ambiguous"}
+{"id": "c18", "category": "ambiguous", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["दो लाख या ढाई लाख, पक्का नहीं।", "ढाई लाख।"], "grade": "ambiguous", "final": "matched"}
+{"id": "c19", "category": "ambiguous", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["दो से तीन लाख के बीच कुछ है।"], "grade": "ambiguous", "final": "ambiguous"}
+{"id": "c20", "category": "ambiguous", "scheme": "gramin_awas", "topic": "income_limit", "turns": ["ढाई लाख नहीं, दो लाख।"], "grade": "outdated", "final": "outdated"}
+{"id": "c21", "category": "missing", "scheme": "gramin_awas", "topic": "application_window_days", "turns": ["मुझे याद नहीं।"], "grade": "missing", "final": "missing"}
+{"id": "c22", "category": "missing", "scheme": "gramin_awas", "topic": "application_window_days", "turns": ["जल्दी जमा करना होता है।", "तीस दिन के भीतर।"], "grade": "missing", "final": "matched"}
+{"id": "c23", "category": "missing", "scheme": "gramin_awas", "topic": "application_window_days", "turns": ["आवेदन ग्राम पंचायत कार्यालय में जमा होता है।"], "grade": "missing", "final": "unverified"}
+{"id": "c24", "category": "correct", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["आधार कार्ड, आय प्रमाण पत्र और राशन कार्ड।"], "grade": "matched", "final": "matched"}
+{"id": "c25", "category": "partial", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["आधार कार्ड और आय प्रमाण पत्र।", "हाँ, राशन कार्ड भी लगता है।"], "grade": "partial", "final": "matched"}
+{"id": "c26", "category": "partial", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["सिर्फ़ आधार कार्ड।"], "grade": "partial", "final": "partial"}
+{"id": "c27", "category": "list_variant", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["आधार-कार्ड, आय प्रमाण-पत्र, राशन-कार्ड।"], "grade": "matched", "final": "matched"}
+{"id": "c28", "category": "list_variant", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["Aadhaar card, income certificate aur ration card."], "grade": "matched", "final": "matched"}
+{"id": "c29", "category": "wrong", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["पैन कार्ड और बिजली बिल।"], "grade": "wrong", "final": "wrong"}
+{"id": "c30", "category": "partial", "scheme": "gramin_awas", "topic": "required_documents", "turns": ["आधार कार्ड और पैन कार्ड।"], "grade": "partial", "final": "partial"}
+{"id": "c31", "category": "hindi_number_words", "scheme": "vriddha_pension", "topic": "pension_amount", "turns": ["हर महीने एक हज़ार रुपये।"], "grade": "matched", "final": "matched"}
+{"id": "c32", "category": "hindi_number_words", "scheme": "vriddha_pension", "topic": "eligibility_age", "turns": ["कम से कम साठ वर्ष।"], "grade": "matched", "final": "matched"}
+{"id": "c33", "category": "correct", "scheme": "vriddha_pension", "topic": "application_window_days", "turns": ["सूचना के 45 दिन के भीतर तहसील में।"], "grade": "matched", "final": "matched"}
+{"id": "c34", "category": "correct", "scheme": "vriddha_pension", "topic": "required_documents", "turns": ["आधार कार्ड, आयु प्रमाण पत्र, बैंक पासबुक।"], "grade": "matched", "final": "matched"}

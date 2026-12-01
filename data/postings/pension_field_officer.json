@@ -1,0 +1,21 @@
+{
+  "posting_id": "pension_field_officer",
+  "source": "FICTIONAL",
+  "title_en": "Field Officer — Old-Age Pension Scheme (Kalpanik Pradesh)",
+  "title_hi": "क्षेत्र अधिकारी — वृद्धावस्था पेंशन योजना",
+  "scheme": "vriddha_pension",
+  "jurisdiction": "Kalpanik Pradesh",
+  "duties": [
+    {"text_en": "Verify the minimum age of applicants"},
+    {"text_en": "Check required documents for the pension"},
+    {"text_en": "Explain the monthly pension amount to beneficiaries"},
+    {"text_en": "Verify household income where required"}
+  ],
+  "behavioral": [
+    {
+      "qid": "B1",
+      "text_hi": "अगर कोई बुज़ुर्ग आवेदक अपना आयु प्रमाण पत्र खो चुका है, तो आप उसकी मदद कैसे करेंगे?",
+      "text_en": "If an elderly applicant has lost their age certificate, how would you help them?"
+    }
+  ]
+}

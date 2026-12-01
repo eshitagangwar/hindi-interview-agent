@@ -1,0 +1,20 @@
+---
+type: posting
+posting_id: gram_rozgar_sevak_ranchi
+scheme: mgnrega
+jurisdiction: India   # MGNREGA rules are national; the post itself is in Ranchi district, Jharkhand
+title_en: Gram Rozgar Sevak — MGNREGA, Ranchi district, Jharkhand (REAL notice, 2023)
+title_hi: ग्राम रोजगार सेवक — मनरेगा, रांची
+source_url: https://cdn.s3waas.gov.in/s32b8a61594b1f4c4db0902a8a395ced93/uploads/2023/10/2023102097.pdf
+---
+The notice lists eligibility (Intermediate or ITI; age 18-35 for UR; Rs 11,000 per month; 1-year contract)
+but no duties. It says the post is "मनरेगा के क्रियान्वयन के लिए" (for implementing MGNREGA), so the duties
+below are the MGNREGA entitlements the post implements, taken from the Operational Guidelines 2013.
+Duties:
+- Explain the guaranteed days of employment to rural households
+- Make sure work is provided on time after a household applies for work
+- Register households and issue job cards
+- Help workers apply for the minimum period of continuous work
+- Handle unemployment allowance claims when work is not provided
+Behavioural:
+- अगर कोई मज़दूर कहे कि उसने 20 दिन पहले काम माँगा था और अब तक काम नहीं मिला, तो आप क्या करेंगे? | If a worker says they asked for work 20 days ago and still have none, what would you do?

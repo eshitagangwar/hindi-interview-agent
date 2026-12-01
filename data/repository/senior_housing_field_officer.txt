@@ -1,0 +1,14 @@
+---
+type: posting
+posting_id: senior_housing_field_officer
+scheme: gramin_awas
+jurisdiction: Kalpanik Pradesh
+title_en: Senior Field Officer — Rural Housing Scheme (Kalpanik Pradesh) (FICTIONAL)
+title_hi: वरिष्ठ क्षेत्र अधिकारी — ग्रामीण आवास योजना
+---
+Duties:
+- Explain the financial assistance amount to families
+- Verify applicants' household income eligibility
+- Check required documents before forwarding applications
+Behavioural:
+- अगर कोई परिवार दूसरी किस्त देर से मिलने की शिकायत करे, तो आप क्या करेंगे? | If a family complains that the second instalment is late, what would you do?

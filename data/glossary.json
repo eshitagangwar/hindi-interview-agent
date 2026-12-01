@@ -1,0 +1,267 @@
+{
+  "_comment": "Bilingual glossary. The researcher scores EVERY topic against a passage: each 'hi' term found counts 2, each 'weak_hi' term counts 1, and a number topic only scores if the passage states a figure in its 'value_unit' (INR, days, years, ...). A tie between topics is sent back as ambiguous rather than guessed. All data is fictional (see DISCLAIMER.md). 'item_hints' give the Interviewer a category for each required item so a follow-up can point at the missing one without naming it; 'known_items_hi' is a small vocabulary of other documents, used to spot items a candidate names that the circular does not require. 'eligible_if' says how a scenario's figure is compared with the limit (at_most / at_least) to work out the expected eligibility conclusion. 'related' lists topics the interview Planner probes next when a candidate gives an outdated or wrong answer on this one (e.g. someone who holds an old income limit may hold other old figures too). MGNREGA topics (guaranteed_days, work_provision_days, job_card_issue_days, minimum_work_days) are for the REAL MGNREGA Operational Guidelines 2013, which are in English, so their 'hi' (source-language) terms include the guideline's English wording.",
+  "topics": [
+    {
+      "topic": "required_documents",
+      "kind": "list",
+      "unit": "documents",
+      "label_en": "required documents",
+      "label_hi": "आवश्यक दस्तावेज",
+      "hi": [
+        "आवश्यक दस्तावेज"
+      ],
+      "en": [
+        "documents",
+        "paperwork",
+        "document verification"
+      ],
+      "weak_hi": [
+        "दस्तावेज"
+      ],
+      "item_hints": {
+        "आधार कार्ड": {
+          "hi": "पहचान से जुड़ा एक दस्तावेज",
+          "en": "a document about identity"
+        },
+        "आय प्रमाण पत्र": {
+          "hi": "परिवार की कमाई से जुड़ा एक दस्तावेज",
+          "en": "a document about the family's earnings"
+        },
+        "राशन कार्ड": {
+          "hi": "परिवार के सदस्यों की सूची वाला एक सरकारी कार्ड",
+          "en": "a government card listing the household members"
+        },
+        "आयु प्रमाण पत्र": {
+          "hi": "उम्र से जुड़ा एक दस्तावेज",
+          "en": "a document about age"
+        },
+        "बैंक पासबुक": {
+          "hi": "उस खाते से जुड़ा एक दस्तावेज जिसमें पैसा आता है",
+          "en": "a document about the account the money is paid into"
+        }
+      },
+      "known_items_hi": [
+        "आधार कार्ड",
+        "आय प्रमाण पत्र",
+        "राशन कार्ड",
+        "आयु प्रमाण पत्र",
+        "बैंक पासबुक",
+        "पैन कार्ड",
+        "जन्म प्रमाण पत्र",
+        "निवास प्रमाण पत्र",
+        "जाति प्रमाण पत्र",
+        "मतदाता पहचान पत्र",
+        "वोटर आईडी",
+        "बिजली बिल",
+        "पासपोर्ट",
+        "ड्राइविंग लाइसेंस",
+        "जॉब कार्ड"
+      ],
+      "related": [
+        "application_window_days"
+      ]
+    },
+    {
+      "topic": "income_limit",
+      "kind": "number",
+      "unit": "INR per year",
+      "label_en": "annual income limit",
+      "label_hi": "वार्षिक आय सीमा",
+      "hi": [
+        "आय सीमा",
+        "वार्षिक आय"
+      ],
+      "en": [
+        "household income",
+        "income limit",
+        "income eligibility"
+      ],
+      "value_unit": "INR",
+      "eligible_if": "at_most",
+      "related": [
+        "assistance_amount",
+        "application_window_days"
+      ]
+    },
+    {
+      "topic": "assistance_amount",
+      "kind": "number",
+      "unit": "INR",
+      "label_en": "assistance amount",
+      "label_hi": "सहायता राशि",
+      "hi": [
+        "सहायता राशि"
+      ],
+      "en": [
+        "financial assistance",
+        "assistance amount",
+        "grant amount"
+      ],
+      "value_unit": "INR",
+      "related": [
+        "income_limit"
+      ]
+    },
+    {
+      "topic": "application_window_days",
+      "kind": "number",
+      "unit": "days",
+      "label_en": "application window",
+      "label_hi": "आवेदन की समय सीमा",
+      "hi": [
+        "दिन के भीतर"
+      ],
+      "en": [
+        "application window",
+        "application deadline",
+        "submitted on time"
+      ],
+      "value_unit": "days",
+      "related": [
+        "required_documents"
+      ]
+    },
+    {
+      "topic": "pension_amount",
+      "kind": "number",
+      "unit": "INR per month",
+      "label_en": "monthly pension amount",
+      "label_hi": "मासिक पेंशन राशि",
+      "hi": [
+        "प्रति माह"
+      ],
+      "en": [
+        "monthly pension",
+        "pension amount"
+      ],
+      "value_unit": "INR",
+      "related": [
+        "eligibility_age"
+      ]
+    },
+    {
+      "topic": "eligibility_age",
+      "kind": "number",
+      "unit": "years",
+      "label_en": "minimum age",
+      "label_hi": "न्यूनतम आयु",
+      "hi": [
+        "न्यूनतम आयु"
+      ],
+      "en": [
+        "minimum age",
+        "age eligibility"
+      ],
+      "value_unit": "years",
+      "eligible_if": "at_least",
+      "related": [
+        "pension_amount"
+      ]
+    },
+    {
+      "topic": "guaranteed_days",
+      "kind": "number",
+      "unit": "days per household per financial year",
+      "value_unit": "days",
+      "label_en": "guaranteed days of employment",
+      "label_hi": "गारंटीशुदा रोज़गार के दिन",
+      "hi": [
+        "guaranteed wage employment",
+        "रोज़गार की गारंटी",
+        "रोजगार की गारंटी"
+      ],
+      "weak_hi": [
+        "work entitlement"
+      ],
+      "en": [
+        "guaranteed days",
+        "days of employment",
+        "employment guarantee"
+      ],
+      "related": [
+        "work_provision_days"
+      ]
+    },
+    {
+      "topic": "work_provision_days",
+      "kind": "number",
+      "unit": "days from the work application",
+      "value_unit": "days",
+      "label_en": "time limit to provide work",
+      "label_hi": "काम देने की समय सीमा",
+      "hi": [
+        "getting work within",
+        "काम मिलना",
+        "काम उपलब्ध"
+      ],
+      "weak_hi": [],
+      "en": [
+        "work is provided on time",
+        "provide work",
+        "work on time"
+      ],
+      "related": [
+        "job_card_issue_days"
+      ]
+    },
+    {
+      "topic": "job_card_issue_days",
+      "kind": "number",
+      "unit": "days from the registration application",
+      "value_unit": "days",
+      "label_en": "time limit to issue a job card",
+      "label_hi": "जॉब कार्ड जारी करने की समय सीमा",
+      "hi": [
+        "issue a JC",
+        "जॉब कार्ड जारी"
+      ],
+      "weak_hi": [
+        "job card"
+      ],
+      "en": [
+        "job cards",
+        "job card"
+      ],
+      "related": [
+        "work_provision_days"
+      ]
+    },
+    {
+      "topic": "minimum_work_days",
+      "kind": "number",
+      "unit": "days of continuous work",
+      "value_unit": "days",
+      "label_en": "minimum period of continuous work in an application",
+      "label_hi": "लगातार काम की न्यूनतम अवधि",
+      "hi": [
+        "days of continuous work",
+        "लगातार काम"
+      ],
+      "weak_hi": [],
+      "en": [
+        "continuous work",
+        "minimum period of work"
+      ],
+      "related": [
+        "guaranteed_days"
+      ]
+    }
+  ],
+  "schemes": {
+    "gramin_awas": {
+      "hi": "ग्रामीण आवास योजना",
+      "en": "Rural Housing Scheme",
+      "provenance": "fictional"
+    },
+    "vriddha_pension": {
+      "hi": "वृद्धावस्था पेंशन योजना",
+      "en": "Old-Age Pension Scheme",
+      "provenance": "fictional"
+    },
+    "mgnrega": {
+      "hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोज़गार गारंटी योजना (मनरेगा)",
+      "en": "MGNREGA (Mahatma Gandhi National Rural Employment Guarantee scheme)",
+      "provenance": "real"
+    }
+  }
+}

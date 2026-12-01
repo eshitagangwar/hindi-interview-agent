@@ -1,0 +1,24 @@
+{
+  "circular_id": "KP-VP-2024-05",
+  "source": "FICTIONAL",
+  "doc_type": "circular",
+  "scheme": "vriddha_pension",
+  "jurisdiction": "Kalpanik Pradesh",
+  "title_hi": "वृद्धावस्था पेंशन योजना — आवेदन प्रक्रिया",
+  "title_en": "Old-Age Pension Scheme — application procedure",
+  "publication_date": "2024-06-25",
+  "effective_date": "2024-07-01",
+  "supersedes": null,
+  "pages": [
+    {
+      "page": 1,
+      "passages": [
+        {
+          "pid": "VP24-p4",
+          "text_hi": "ग्राम सचिव सत्यापन रिपोर्ट 15 दिन में तहसील को भेजेंगे। आवेदन सूचना जारी होने के 45 दिन के भीतर तहसील कार्यालय में जमा करना होगा।",
+          "text_en": "The village secretary will send the verification report to the tehsil in 15 days. Applications must be submitted at the tehsil office within 45 days of the notice being issued."
+        }
+      ]
+    }
+  ]
+}

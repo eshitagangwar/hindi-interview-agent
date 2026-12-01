@@ -1,0 +1,73 @@
+{
+  "_comment": "Offline question drafts. {scheme_hi}/{scheme_en} are filled in by the curator. Each topic can offer several drafting strategies; the curator proposes them as branches and the critic keeps the best one that passes (a beam of 2, as planned in Assignment 4). 'open' is the generic question interviewers fall back to — the critic is expected to prune it. {figure} is the cited value (e.g. ₹120,000); a draft that uses it reveals the answer, so the critic rejects it and the curator's revision masks it. assistance_amount deliberately offers only drafts that fail ('open' and a 'leading' yes/no question), so the demo shows the critic → revise → redraft loop; the eval then asks the curator's direct question for that topic.",
+  "open": {
+    "hi": "{label_hi} के बारे में आप क्या जानते हैं?",
+    "en": "What do you know about the {label_en}?"
+  },
+  "topics": {
+    "income_limit": {
+      "specific": {
+        "hi": "{scheme_hi} में आवेदक परिवार की वार्षिक आय सीमा कितनी है?",
+        "en": "In the {scheme_en}, what is the annual income limit for an applicant family?"
+      },
+      "scenario": {
+        "hi": "एक परिवार की वार्षिक आय ₹2,40,000 है। {scheme_hi} की आय सीमा कितनी है, और क्या यह परिवार पात्र है?",
+        "en": "A family's annual income is ₹2,40,000. What is the income limit of the {scheme_en}, and is this family eligible?"
+      }
+    },
+    "assistance_amount": {
+      "leading": {
+        "hi": "क्या {scheme_hi} में पात्र परिवार को मकान निर्माण हेतु {figure} की सहायता राशि मिलती है?",
+        "en": "In the {scheme_en}, does an eligible family get {figure} for house construction?"
+      }
+    },
+    "application_window_days": {
+      "specific": {
+        "hi": "{scheme_hi} में सूचना जारी होने के कितने दिन के भीतर आवेदन जमा करना होता है?",
+        "en": "In the {scheme_en}, within how many days of the notice must an application be submitted?"
+      }
+    },
+    "required_documents": {
+      "specific": {
+        "hi": "{scheme_hi} के आवेदन के साथ कौन-कौन से दस्तावेज आवश्यक हैं?",
+        "en": "Which documents are required with an application under the {scheme_en}?"
+      }
+    },
+    "pension_amount": {
+      "specific": {
+        "hi": "{scheme_hi} में पात्र लाभार्थी को प्रति माह कितनी पेंशन मिलती है?",
+        "en": "In the {scheme_en}, how much pension does an eligible beneficiary receive per month?"
+      }
+    },
+    "eligibility_age": {
+      "specific": {
+        "hi": "{scheme_hi} के लिए आवेदक की न्यूनतम आयु कितनी होनी चाहिए?",
+        "en": "What is the minimum age of an applicant for the {scheme_en}?"
+      }
+    },
+    "guaranteed_days": {
+      "specific": {
+        "hi": "{scheme_hi} के तहत एक ग्रामीण परिवार को एक वित्तीय वर्ष में कम से कम कितने दिन के रोज़गार की गारंटी है?",
+        "en": "Under {scheme_en}, at least how many days of employment is a rural household guaranteed in a financial year?"
+      }
+    },
+    "work_provision_days": {
+      "specific": {
+        "hi": "{scheme_hi} में काम के लिए आवेदन करने के बाद कितने दिनों के भीतर काम दिया जाना चाहिए?",
+        "en": "Under {scheme_en}, within how many days of applying for work must work be provided?"
+      }
+    },
+    "job_card_issue_days": {
+      "specific": {
+        "hi": "{scheme_hi} में पात्र परिवार के पंजीकरण आवेदन के बाद ग्राम पंचायत को कितने दिनों के भीतर जॉब कार्ड जारी करना होता है?",
+        "en": "Under {scheme_en}, within how many days of a registration application must the Gram Panchayat issue a job card to an eligible household?"
+      }
+    },
+    "minimum_work_days": {
+      "specific": {
+        "hi": "{scheme_hi} में काम का आवेदन कम से कम कितने दिनों के लगातार काम के लिए होना चाहिए?",
+        "en": "Under {scheme_en}, an application for work must be for at least how many days of continuous work?"
+      }
+    }
+  }
+}

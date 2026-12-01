@@ -1,0 +1,73 @@
+"""Settings and API-key loading.
+
+Keys live in a `.env` file at the project root (copy `.env.example`).
+Nothing here hardcodes a key; real environment variables override `.env`.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
+STORE_DIR = PROJECT_ROOT / "store"
+SAMPLES_DIR = PROJECT_ROOT / "samples"
+
+
+def _parse_env_value(raw: str) -> str:
+    """One .env value: matching quotes are stripped; unquoted values end at ' #'."""
+    value = raw.strip()
+    if value and value[0] in "\"'":
+        end = value.find(value[0], 1)
+        if end > 0:  # "quoted value"  or  "quoted value"  # a comment
+            return value[1:end]
+    return re.split(r"(?:^|\s+)#", value, maxsplit=1)[0].strip()
+
+
+def load_env_file(path: Path = PROJECT_ROOT / ".env") -> None:
+    """Minimal .env reader. Existing (non-empty) environment variables win.
+
+    Understands `KEY=VALUE`, `export KEY=VALUE`, "quoted" or 'quoted' values,
+    inline comments after an unquoted value (`LLM_PROVIDER=claude  # note`),
+    and a UTF-8 byte-order mark written by some editors. Empty values are ignored.
+    """
+    if not path.exists():
+        return
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw.strip()
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key, value = key.strip(), _parse_env_value(value)
+        if value and not os.environ.get(key):
+            os.environ[key] = value
+
+
+@dataclass
+class Settings:
+    """Run-time limits: the guardrail caps from the checkpoints.
+
+    Each comment states exactly what the routing allows, so the README, the
+    coordination summary and the trace all agree.
+    """
+
+    llm_provider: str = "offline"
+    max_research_attempts: int = 2     # Researcher proposals per passage: the first + at most 1 re-read
+    max_retrieval_queries: int = 3     # Curator queries per topic: the first + at most 2 rewrites
+    max_draft_revisions: int = 1       # Curator redrafts per topic after the Critic rejects every draft
+    beam_width: int = 2                # drafts kept after the Critic ranks them (the rest are ranked out)
+    max_followups: int = 2             # Interviewer follow-ups per question (missing / partial answers)
+    max_repeats: int = 1               # "please repeat" requests per question on a low-confidence transcript
+    min_transcript_confidence: float = 0.6
+    interview_time_budget_s: int = 20 * 60
+
+
+def get_settings(provider_override: str | None = None) -> Settings:
+    load_env_file()
+    provider = provider_override or os.getenv("LLM_PROVIDER", "offline")
+    return Settings(llm_provider=provider.strip().lower())
