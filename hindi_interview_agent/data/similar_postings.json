@@ -1,0 +1,27 @@
+[
+  {
+    "id": "SYN-JD-2",
+    "duties": [
+      "income",
+      "age",
+      "consent"
+    ]
+  },
+  {
+    "id": "SYN-JD-3",
+    "duties": [
+      "income",
+      "consent",
+      "residence"
+    ]
+  },
+  {
+    "id": "SYN-JD-4",
+    "duties": [
+      "income",
+      "age",
+      "residence",
+      "deadline"
+    ]
+  }
+]

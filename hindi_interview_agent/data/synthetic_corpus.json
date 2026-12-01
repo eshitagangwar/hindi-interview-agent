@@ -1,0 +1,213 @@
+{
+  "sources": [
+    {
+      "id": "SYN-income-2026a",
+      "title": "Synthetic Sakhi circular income-2026a",
+      "url": "synthetic://SYN-income-2026a",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-01-01\n\nपरिवार की वार्षिक आय ₹1,20,000 या उससे कम होनी चाहिए।"
+      ]
+    },
+    {
+      "id": "SYN-income-2026b",
+      "title": "Synthetic Sakhi circular income-2026b",
+      "url": "synthetic://SYN-income-2026b",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-07-01",
+      "published_date": "2026-07-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-07-01\n\nपरिवार की वार्षिक आय ₹1,50,000 या उससे कम होनी चाहिए। यह नियम income-2026a की आय सीमा का स्थान लेता है।"
+      ]
+    },
+    {
+      "id": "SYN-age-2026",
+      "title": "Synthetic Sakhi circular age-2026",
+      "url": "synthetic://SYN-age-2026",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-01-01\n\nमुख्य आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए।"
+      ]
+    },
+    {
+      "id": "SYN-consent-2026",
+      "title": "Synthetic Sakhi circular consent-2026",
+      "url": "synthetic://SYN-consent-2026",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-01-01\n\nव्यक्तिगत जानकारी दर्ज करने से पहले आवेदक की सहमति लेना आवश्यक है।"
+      ]
+    },
+    {
+      "id": "SYN-residence-2026",
+      "title": "Synthetic Sakhi circular residence-2026",
+      "url": "synthetic://SYN-residence-2026",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-01-01\n\nआवेदक का निवास उदाहरण जिले में होना आवश्यक है।"
+      ]
+    },
+    {
+      "id": "SYN-deadline-2026",
+      "title": "Synthetic Sakhi circular deadline-2026",
+      "url": "synthetic://SYN-deadline-2026",
+      "synthetic": true,
+      "language": "hi",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "pages": [
+        "सखी परिवार सहायता योजना — काल्पनिक प्रशिक्षण सामग्री\nउदाहरण जिला\nप्रभावी 2026-01-01\n\nअधूरे आवेदन के लिए दस्तावेज जमा करने की समय सीमा 7 दिन है।"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "income-2026a",
+      "rule": "income_limit",
+      "source_id": "SYN-income-2026a",
+      "page": 1,
+      "quote": "परिवार की वार्षिक आय ₹1,20,000 या उससे कम होनी चाहिए।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "topic": "income",
+      "question_hi": "परिवार की वार्षिक आय की अधिकतम सीमा कितनी है?",
+      "reference_en": "Annual household income must be INR 120,000 or less.",
+      "value": 120000,
+      "unit": "INR",
+      "operator": "<=",
+      "supersedes": null,
+      "aliases": []
+    },
+    {
+      "id": "income-2026b",
+      "rule": "income_limit",
+      "source_id": "SYN-income-2026b",
+      "page": 1,
+      "quote": "परिवार की वार्षिक आय ₹1,50,000 या उससे कम होनी चाहिए। यह नियम income-2026a की आय सीमा का स्थान लेता है।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-07-01",
+      "published_date": "2026-07-01",
+      "topic": "income",
+      "question_hi": "परिवार की वार्षिक आय की अधिकतम सीमा कितनी है?",
+      "reference_en": "Annual household income must be INR 150,000 or less.",
+      "value": 150000,
+      "unit": "INR",
+      "operator": "<=",
+      "supersedes": "income-2026a",
+      "aliases": []
+    },
+    {
+      "id": "age-2026",
+      "rule": "minimum_age",
+      "source_id": "SYN-age-2026",
+      "page": 1,
+      "quote": "मुख्य आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "topic": "age",
+      "question_hi": "मुख्य आवेदक की न्यूनतम आयु कितनी होनी चाहिए?",
+      "reference_en": "The principal applicant must be at least 18 years old.",
+      "value": 18,
+      "unit": "years",
+      "operator": ">=",
+      "supersedes": null,
+      "aliases": []
+    },
+    {
+      "id": "consent-2026",
+      "rule": "data_consent",
+      "source_id": "SYN-consent-2026",
+      "page": 1,
+      "quote": "व्यक्तिगत जानकारी दर्ज करने से पहले आवेदक की सहमति लेना आवश्यक है।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "topic": "consent",
+      "question_hi": "व्यक्तिगत जानकारी दर्ज करने से पहले क्या लेना आवश्यक है?",
+      "reference_en": "Obtain the applicant's consent before recording personal information.",
+      "value": null,
+      "unit": "",
+      "operator": "",
+      "supersedes": null,
+      "aliases": [
+        "सहमति",
+        "आवेदक की सहमति",
+        "जानकारी दर्ज करने से पहले सहमति लेंगे",
+        "consent"
+      ]
+    },
+    {
+      "id": "residence-2026",
+      "rule": "district_residence",
+      "source_id": "SYN-residence-2026",
+      "page": 1,
+      "quote": "आवेदक का निवास उदाहरण जिले में होना आवश्यक है।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "topic": "residence",
+      "question_hi": "आवेदक का निवास किस जिले में होना चाहिए?",
+      "reference_en": "The applicant must reside in Example District.",
+      "value": null,
+      "unit": "",
+      "operator": "",
+      "supersedes": null,
+      "aliases": [
+        "उदाहरण जिला",
+        "उदाहरण जिले में",
+        "Example District"
+      ]
+    },
+    {
+      "id": "deadline-2026",
+      "rule": "application_response",
+      "source_id": "SYN-deadline-2026",
+      "page": 1,
+      "quote": "अधूरे आवेदन के लिए दस्तावेज जमा करने की समय सीमा 7 दिन है।",
+      "scheme": "sakhi",
+      "jurisdiction": "example",
+      "effective_date": "2026-01-01",
+      "published_date": "2026-01-01",
+      "topic": "deadline",
+      "question_hi": "अधूरे आवेदन के दस्तावेज जमा करने के लिए कितने दिन मिलते हैं?",
+      "reference_en": "Missing application documents must be submitted within 7 days.",
+      "value": 7,
+      "unit": "days",
+      "operator": "=",
+      "supersedes": null,
+      "aliases": []
+    }
+  ]
+}
