@@ -1,62 +1,158 @@
 {
-  "_comment": "Hand-written sample for the general-awareness practice round, so it works before MILU is downloaded (`python -m hia.cli awareness --fetch`). These are NOT MILU questions. Each states a well-established public fact about Indian governance; answer_index is 0-based.",
+  "_comment": "Hand-written sample for the general-awareness practice round, so it works before MILU is downloaded (`python -m hia.cli awareness --fetch`). These are NOT MILU questions. Each states a well-established public fact about Indian governance; answer_index is 0-based. question_en / options_en are hand-written English translations.",
   "source": "hand-written sample (not MILU)",
   "questions": [
     {
       "qid": "S1",
       "subject": "Politics and Governance",
       "question_hi": "भारतीय संविधान के किस संशोधन ने पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया?",
-      "options": ["42वाँ संशोधन", "73वाँ संशोधन", "86वाँ संशोधन", "44वाँ संशोधन"],
-      "answer_index": 1
+      "options": [
+        "42वाँ संशोधन",
+        "73वाँ संशोधन",
+        "86वाँ संशोधन",
+        "44वाँ संशोधन"
+      ],
+      "answer_index": 1,
+      "question_en": "Which amendment to the Indian Constitution gave constitutional status to Panchayati Raj institutions?",
+      "options_en": [
+        "42nd Amendment",
+        "73rd Amendment",
+        "86th Amendment",
+        "44th Amendment"
+      ]
     },
     {
       "qid": "S2",
       "subject": "Politics and Governance",
       "question_hi": "सूचना का अधिकार अधिनियम किस वर्ष लागू हुआ?",
-      "options": ["2002", "2005", "2009", "2013"],
-      "answer_index": 1
+      "options": [
+        "2002",
+        "2005",
+        "2009",
+        "2013"
+      ],
+      "answer_index": 1,
+      "question_en": "In which year did the Right to Information Act come into force?",
+      "options_en": [
+        "2002",
+        "2005",
+        "2009",
+        "2013"
+      ]
     },
     {
       "qid": "S3",
       "subject": "Social Welfare and Development",
       "question_hi": "मनरेगा के अंतर्गत एक ग्रामीण परिवार को एक वित्तीय वर्ष में कितने दिनों के रोज़गार की गारंटी दी जाती है?",
-      "options": ["50 दिन", "100 दिन", "150 दिन", "200 दिन"],
-      "answer_index": 1
+      "options": [
+        "50 दिन",
+        "100 दिन",
+        "150 दिन",
+        "200 दिन"
+      ],
+      "answer_index": 1,
+      "question_en": "Under MGNREGA, how many days of employment in a financial year are guaranteed to a rural household?",
+      "options_en": [
+        "50 days",
+        "100 days",
+        "150 days",
+        "200 days"
+      ]
     },
     {
       "qid": "S4",
       "subject": "Public Administration",
       "question_hi": "ग्राम सभा के सदस्य कौन होते हैं?",
-      "options": ["केवल निर्वाचित पंच", "गाँव की मतदाता सूची में दर्ज सभी वयस्क", "केवल सरपंच और पंचायत सचिव", "खंड विकास अधिकारी द्वारा चुने गए लोग"],
-      "answer_index": 1
+      "options": [
+        "केवल निर्वाचित पंच",
+        "गाँव की मतदाता सूची में दर्ज सभी वयस्क",
+        "केवल सरपंच और पंचायत सचिव",
+        "खंड विकास अधिकारी द्वारा चुने गए लोग"
+      ],
+      "answer_index": 1,
+      "question_en": "Who are the members of the Gram Sabha?",
+      "options_en": [
+        "Only the elected panchs",
+        "All adults on the village voter list",
+        "Only the sarpanch and the panchayat secretary",
+        "People chosen by the Block Development Officer"
+      ]
     },
     {
       "qid": "S5",
       "subject": "Politics and Governance",
       "question_hi": "राज्य के नीति निदेशक तत्व भारतीय संविधान के किस भाग में दिए गए हैं?",
-      "options": ["भाग 3", "भाग 4", "भाग 5", "भाग 6"],
-      "answer_index": 1
+      "options": [
+        "भाग 3",
+        "भाग 4",
+        "भाग 5",
+        "भाग 6"
+      ],
+      "answer_index": 1,
+      "question_en": "In which part of the Indian Constitution are the Directive Principles of State Policy given?",
+      "options_en": [
+        "Part 3",
+        "Part 4",
+        "Part 5",
+        "Part 6"
+      ]
     },
     {
       "qid": "S6",
       "subject": "Social Welfare and Development",
       "question_hi": "राष्ट्रीय खाद्य सुरक्षा अधिनियम किस वर्ष पारित हुआ?",
-      "options": ["2009", "2011", "2013", "2016"],
-      "answer_index": 2
+      "options": [
+        "2009",
+        "2011",
+        "2013",
+        "2016"
+      ],
+      "answer_index": 2,
+      "question_en": "In which year was the National Food Security Act passed?",
+      "options_en": [
+        "2009",
+        "2011",
+        "2013",
+        "2016"
+      ]
     },
     {
       "qid": "S7",
       "subject": "Law and Ethics",
       "question_hi": "संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता के अधिकार की रक्षा करता है?",
-      "options": ["अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21", "अनुच्छेद 32"],
-      "answer_index": 2
+      "options": [
+        "अनुच्छेद 14",
+        "अनुच्छेद 19",
+        "अनुच्छेद 21",
+        "अनुच्छेद 32"
+      ],
+      "answer_index": 2,
+      "question_en": "Which article of the Constitution protects the right to life and personal liberty?",
+      "options_en": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ]
     },
     {
       "qid": "S8",
       "subject": "Public Administration",
       "question_hi": "किसी ज़िले के सामान्य प्रशासन का प्रमुख अधिकारी कौन होता है?",
-      "options": ["ज़िलाधिकारी (कलेक्टर)", "खंड विकास अधिकारी", "ग्राम प्रधान", "पुलिस अधीक्षक"],
-      "answer_index": 0
+      "options": [
+        "ज़िलाधिकारी (कलेक्टर)",
+        "खंड विकास अधिकारी",
+        "ग्राम प्रधान",
+        "पुलिस अधीक्षक"
+      ],
+      "answer_index": 0,
+      "question_en": "Who is the chief officer of a district's general administration?",
+      "options_en": [
+        "District Magistrate (Collector)",
+        "Block Development Officer",
+        "Village head (Pradhan)",
+        "Superintendent of Police"
+      ]
     }
   ]
 }

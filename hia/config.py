@@ -67,6 +67,7 @@ class Settings:
     min_transcript_confidence: float = 0.6
     interview_time_budget_s: int = 20 * 60   # Part 1 of a session: job policy questions
     awareness_questions: int = 3             # Part 2: general-awareness questions (0 = no Part 2)
+    awareness_show_options: bool = True      # Part 2: show the numbered options (1-4) (most MILU questions need them)
     awareness_time_budget_s: int = 10 * 60   # Part 2's own budget, so Part 1 can never crowd it out
 
     @property

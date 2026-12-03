@@ -75,7 +75,11 @@ def test_part2_is_asked_and_graded_silently(ctx, posting):
     assert [r["verdict"] for r in part2["results"]] == ["correct", "incorrect", "correct"]
     assert session.score(part2) == (2, 3)
     assert session.INTRO[0] in cand.asked[0]  # the switch to Part 2 is announced
-    assert not any(r["key"] in p for r in part2["results"] for p in cand.asked)  # answers never shown
+    for r, p in zip(part2["results"], [cand.asked[0], cand.asked[1], cand.asked[2]]):
+        q = next(b for b in BANK if b.question_hi == r["question_hi"])
+        assert all(f"{i + 1}. {o}" in p for i, o in enumerate(q.options))  # every option shown, numbered
+        shown = p.replace(aw.CHOOSE_HI.format(n=len(q.options)), "")  # the reply instruction says "सही विकल्प"
+        assert "सही" not in shown and "✓" not in shown and "correct" not in shown.lower()  # none marked
     subjects = {r["subject"] for r in part2["results"]}
     assert subjects <= set(session.SCHEME_SUBJECTS)  # questions fit the job's area
 
@@ -165,3 +169,76 @@ def test_ending_during_part1_skips_part2(ctx, posting):
     live.end()
     live._thread.join(5)
     assert live.part2 is None and "## Part 2" not in live.report
+
+
+# ---- Part 2 in both languages, with options ----------------------------------------------------
+class EnglishCandidate(Part2Candidate):
+    def respond(self, q, mode, prompt_hi):
+        self.english = [*getattr(self, "english", []), q.text_en]
+        return super().respond(q, mode, prompt_hi)
+
+
+def test_part2_shows_options_and_english(ctx, posting):
+    cand = EnglishCandidate(["2"])  # the option number is the answer
+    part2 = session.run_awareness(ctx, posting, cand, n=1, bank_path=SAMPLE, seed=3)
+    q = next(b for b in BANK if b.question_hi in cand.asked[0])
+    assert q.question_en and f"\n\n{q.question_en}\n1. " in cand.english[0]
+    assert all(f"{i + 1}. {o}" in cand.english[0] for i, o in enumerate(q.options_en))
+    assert "सही विकल्प की संख्या लिखिए: 1 से 4" in cand.asked[0] and "option number: 1 to 4" in cand.english[0]
+    want = "correct" if q.answer_index == 1 else "incorrect"
+    assert part2["results"][0]["verdict"] == want
+
+
+def test_milu_question_is_translated_by_the_llm_and_left_hindi_only_offline():
+    q = aw.AwarenessQuestion("M1", "भारत की राजधानी क्या है?", ["मुंबई", "नई दिल्ली"], 1)
+
+    class FakeLLM:
+        enabled, name = True, "fake"
+
+        def __init__(self, out):
+            self.out, self.calls = out, 0
+
+        def complete_json(self, system, user, schema):
+            self.calls += 1
+            assert "नई दिल्ली" in user and "do not add, explain or hint at the answer" in system
+            return self.out
+
+    aw.translate(q, None)
+    assert q.question_en == ""                                       # offline: stays Hindi only
+    aw.translate(q, FakeLLM({"question_en": "What is the capital?", "options_en": ["Mumbai"]}))
+    assert q.question_en == ""                                       # wrong option count: rejected
+    llm = FakeLLM({"question_en": "What is the capital of India?", "options_en": ["Mumbai", "New Delhi"]})
+    aw.translate(q, llm)
+    aw.translate(q, llm)                                             # already translated: no second call
+    assert (q.question_en, q.options_en, llm.calls) == ("What is the capital of India?", ["Mumbai", "New Delhi"], 1)
+    rnd = aw.AwarenessRound([q], show_options=True)
+    assert rnd.prompt_en() == ("What is the capital of India?\n1. Mumbai\n2. New Delhi\n"
+                               "(Reply with the option number: 1 to 2)")
+
+
+def test_offline_milu_part2_says_there_is_no_english(ctx, posting, tmp_path):
+    bank = tmp_path / "milu.jsonl"
+    bank.write_text(json.dumps({"question": "भारत की राजधानी क्या है?", "option1": "मुंबई", "option2": "नई दिल्ली",
+                                "target": "option2", "subject": "Politics and Governance"},
+                               ensure_ascii=False) + "\n", encoding="utf-8")
+    cand = EnglishCandidate(["२"])  # Devanagari digit
+    part2 = session.run_awareness(ctx, posting, cand, n=1, bank_path=bank)
+    assert part2["results"][0]["verdict"] == "correct"
+    assert "1. मुंबई\n2. नई दिल्ली" in cand.asked[0] and "no English translation offline" in cand.english[0]
+
+
+def test_options_are_on_separate_lines_in_the_web_chat():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("app_helpers", Path(__file__).parents[1] / "app" / "streamlit_app.py")
+    src = spec.loader.get_source("app_helpers")
+    ns: dict = {}
+    exec(src[src.index("def _per_line"):src.index("def party")], ns)
+    assert ns["bold"]("प्रश्न?\n1. एक\n2. दो") == "**प्रश्न?**  \n**1. एक**  \n**2. दो**"
+    assert ns["italic"]("Q?\n1. one") == "*Q?*  \n*1. one*"
+
+
+@pytest.mark.parametrize("reply, want", [("2", 1), ("२", 1), ("(2)", 1), ("2.", 1), ("option 2", 1),
+                                         ("विकल्प 2", 1), ("उत्तर 3", 2), ("ख", 1), ("B", 1), ("5", None),
+                                         ("0", None), ("73वाँ संशोधन", None)])
+def test_option_number_replies(reply, want):
+    assert aw._choice_letter(reply, 4) == want
