@@ -204,7 +204,7 @@ def test_trace_header_names_the_agents_and_each_workflow_pattern(tmp_path, capsy
     head = out.split("[001]", 1)[0]
     assert "agents: librarian, researcher, verifier, curator, critic, planner, interviewer" in head
     assert "pattern: researcher proposes a fact → verifier checks it" in head
-    assert out.count("    pattern: ") == 3  # one per workflow
+    assert out.count("    pattern: ") == 4  # one per workflow, plus session Part 2 (general awareness)
     # proposals show a readable figure with its unit, not a raw float
     assert "[income_limit] = 200,000 INR per year (attempt 1)" in out
     assert "200000.0" not in out

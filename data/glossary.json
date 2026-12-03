@@ -128,7 +128,9 @@
       "label_en": "monthly pension amount",
       "label_hi": "मासिक पेंशन राशि",
       "hi": [
-        "प्रति माह"
+        "प्रति माह",
+        "मासिक पेंशन",
+        "पेंशन राशि"
       ],
       "en": [
         "monthly pension",
@@ -263,5 +265,17 @@
       "en": "MGNREGA (Mahatma Gandhi National Rural Employment Guarantee scheme)",
       "provenance": "real"
     }
+  },
+  "jurisdictions": {
+    "Kalpanik Pradesh": [
+      "काल्पनिक प्रदेश"
+    ],
+    "India": [
+      "भारत"
+    ],
+    "Jharkhand": [
+      "झारखंड",
+      "झारखण्ड"
+    ]
   }
 }

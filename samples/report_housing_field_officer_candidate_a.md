@@ -17,6 +17,8 @@ Candidate: **candidate_a** · LLM: `offline`
 | ❔ Not judged — answer could not be heard reliably | 1 | · |
 | 📝 Recorded — behavioural answer, not scored | 1 | 1 |
 
+**Part 2 · General awareness:** 2 / 3 (67%) — scored separately; it does not change the job assessment above (details at the end).
+
 *Supersession is per rule (clause), not per document:* a newer circular can amend one rule (e.g. the income limit) while the older circular stays the current source for its other rules.
 
 **Not asked by choice** — the Planner adapts the interview to the answers; these approved questions were not needed:
@@ -143,3 +145,31 @@ Named: आधार कार्ड, आय प्रमाण पत्र, र
 - “मैं पहले पंचायत से आय का स्व-घोषणा पत्र लूँगा और फिर तहसील से प्रमाण पत्र बनवाने में मदद करूँगा।”
 
 *Checker note:* behavioural answer recorded verbatim; not scored
+
+## Part 2 · General awareness (not part of the job assessment)
+
+**Score: 2 / 3** (67%) · subjects: Social Welfare and Development, Public Administration, Politics and Governance · questions: sample questions
+
+> These questions come from a hand-written practice set, not from the cited circulars, so they are reported here and never mixed into the job findings. The candidate was not told the answers during the session.
+
+### GA1. मनरेगा के अंतर्गत एक ग्रामीण परिवार को एक वित्तीय वर्ष में कितने दिनों के रोज़गार की गारंटी दी जाती है?
+- Candidate said: मनरेगा में साल में 100 दिन के काम की गारंटी है।
+- Correct answer: **100 दिन**
+- Result: correct · graded by rules
+- Correct.
+- Source: hand-written sample (not MILU) · Social Welfare and Development
+
+### GA2. भारतीय संविधान के किस संशोधन ने पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया?
+- Asked for clarification: “समझ नहीं आया, फिर से पूछिए।” → No problem, here is the question again. Tell me what you know in your own words, or say 'I don't know'.
+- Candidate said: 42वाँ संशोधन।
+- Correct answer: **73वाँ संशोधन**
+- Result: incorrect · graded by rules
+- Not correct. You said: 42वाँ संशोधन.
+- Source: hand-written sample (not MILU) · Politics and Governance
+
+### GA3. किसी ज़िले के सामान्य प्रशासन का प्रमुख अधिकारी कौन होता है?
+- Candidate said: कलेक्टर।
+- Correct answer: **ज़िलाधिकारी (कलेक्टर)**
+- Result: correct · graded by rules
+- Correct.
+- Source: hand-written sample (not MILU) · Public Administration

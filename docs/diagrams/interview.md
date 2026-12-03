@@ -1,4 +1,4 @@
-> All data in this project is fictional; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
+> Main demo data is fictional; data/benchmark/ and data/repository/real/ are real public documents; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
 
 ### Workflow 3 · interview
 
@@ -19,14 +19,17 @@ graph TD;
 	followup("Interviewer · followup"):::interviewer
 	confirm("Interviewer · confirm"):::interviewer
 	repeat("Interviewer · repeat"):::interviewer
+	clarify("Interviewer · clarify"):::interviewer
 	time_up("Controller · time_up"):::controller
 	record("Interviewer · record"):::interviewer
 	__end__([<p>__end__</p>]):::last
 	__start__ --> plan;
 	answer --> grade;
 	ask --> answer;
+	clarify --> ask;
 	confirm --> ask;
 	followup --> ask;
+	grade -. &nbsp;candidate asks instead of answering&nbsp; .-> clarify;
 	grade -. &nbsp;wrong / outdated / ambiguous / wrong item&nbsp; .-> confirm;
 	grade -. &nbsp;missing / partial&nbsp; .-> followup;
 	grade -. &nbsp;matched / recorded / after confirm&nbsp; .-> record;
@@ -55,6 +58,6 @@ Nodes by owner (controller = the workflow's routing code, not an agent):
 
 - **Planner**: `plan`
 - **Verifier**: `stale`, `grade`
-- **Interviewer**: `stop`, `ask`, `followup`, `confirm`, `repeat`, `record`
+- **Interviewer**: `stop`, `ask`, `followup`, `confirm`, `repeat`, `clarify`, `record`
 - **Candidate**: `answer`
 - **Controller**: `time_up`

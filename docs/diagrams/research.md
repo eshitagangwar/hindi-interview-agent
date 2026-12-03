@@ -1,4 +1,4 @@
-> All data in this project is fictional; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
+> Main demo data is fictional; data/benchmark/ and data/repository/real/ are real public documents; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
 
 ### Workflow 1 · research → fact bank
 

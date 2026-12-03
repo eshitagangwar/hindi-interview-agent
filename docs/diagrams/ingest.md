@@ -1,4 +1,4 @@
-> All data in this project is fictional; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
+> Main demo data is fictional; data/benchmark/ and data/repository/real/ are real public documents; see [data/DISCLAIMER.md](../../data/DISCLAIMER.md).
 
 ### Workflow 0 · ingest a document repository
 
@@ -17,14 +17,19 @@ graph TD;
 	catalogue("Controller · catalogue"):::controller
 	reject("Controller · reject"):::controller
 	skip("Controller · skip"):::controller
+	duplicate("Controller · duplicate"):::controller
 	__end__([<p>__end__</p>]):::last
 	__start__ --> next_doc;
 	catalogue --> next_doc;
+	duplicate --> next_doc;
 	extract_circular -. &nbsp;checks pass&nbsp; .-> catalogue;
+	extract_circular -. &nbsp;circular number already catalogued&nbsp; .-> duplicate;
 	extract_circular -. &nbsp;missing / invalid metadata&nbsp; .-> reject;
 	extract_posting -. &nbsp;checks pass&nbsp; .-> catalogue;
+	extract_posting -. &nbsp;job id already catalogued&nbsp; .-> duplicate;
 	extract_posting -. &nbsp;unknown scheme / no duties&nbsp; .-> reject;
 	next_doc -. &nbsp;done&nbsp; .-> __end__;
+	next_doc -. &nbsp;same file already catalogued&nbsp; .-> duplicate;
 	next_doc -. &nbsp;next document&nbsp; .-> read;
 	read -. &nbsp;circular / press note&nbsp; .-> extract_circular;
 	read -. &nbsp;job posting&nbsp; .-> extract_posting;
@@ -40,5 +45,5 @@ graph TD;
 
 Nodes by owner (controller = the workflow's routing code, not an agent):
 
-- **Controller**: `next_doc`, `catalogue`, `reject`, `skip`
+- **Controller**: `next_doc`, `catalogue`, `reject`, `skip`, `duplicate`
 - **Librarian**: `read`, `extract_circular`, `extract_posting`

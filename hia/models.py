@@ -116,6 +116,9 @@ class Finding:
     followups: int = 0        # follow-ups asked (a list follow-up describes a missing item)
     confirms: int = 0         # confirmation requests (sent only when the answer was doubted)
     repeats: int = 0          # "please repeat" requests after a low-confidence transcript
+    # Clarification turns: the candidate asked ("समझ नहीं आया") instead of answering. Not graded;
+    # each entry is {"request", "reply_hi", "reply_en", "decided_by"}.
+    clarifications: list[dict] = field(default_factory=list)
     trail: list[list[str]] = field(default_factory=list)  # [mode, verdict] per turn, e.g. ["followup", "matched"]
     asked_because: str = ""   # the Planner's reason for asking this question next
     claims: list[dict] = field(default_factory=list)  # per turn: what the Reader (LLM) understood, if it ran

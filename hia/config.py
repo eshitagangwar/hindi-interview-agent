@@ -63,8 +63,15 @@ class Settings:
     beam_width: int = 2                # drafts kept after the Critic ranks them (the rest are ranked out)
     max_followups: int = 2             # Interviewer follow-ups per question (missing / partial answers)
     max_repeats: int = 1               # "please repeat" requests per question on a low-confidence transcript
+    max_clarifications: int = 2        # "I don't understand" turns per question answered by a rephrasing
     min_transcript_confidence: float = 0.6
-    interview_time_budget_s: int = 20 * 60
+    interview_time_budget_s: int = 20 * 60   # Part 1 of a session: job policy questions
+    awareness_questions: int = 3             # Part 2: general-awareness questions (0 = no Part 2)
+    awareness_time_budget_s: int = 10 * 60   # Part 2's own budget, so Part 1 can never crowd it out
+
+    @property
+    def session_minutes(self) -> int:
+        return (self.interview_time_budget_s + (self.awareness_time_budget_s if self.awareness_questions else 0)) // 60
 
 
 def get_settings(provider_override: str | None = None) -> Settings:

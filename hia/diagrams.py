@@ -53,6 +53,9 @@ EDGE_LABELS = {
         ("extract_circular", "reject"): "missing / invalid metadata",
         ("extract_posting", "catalogue"): "checks pass",
         ("extract_posting", "reject"): "unknown scheme / no duties",
+        ("next_doc", "duplicate"): "same file already catalogued",
+        ("extract_circular", "duplicate"): "circular number already catalogued",
+        ("extract_posting", "duplicate"): "job id already catalogued",
     },
     "research": {
         ("next_passage", "propose"): "next passage",
@@ -81,6 +84,7 @@ EDGE_LABELS = {
         ("grade", "followup"): "missing / partial",
         ("grade", "confirm"): "wrong / outdated / ambiguous / wrong item",
         ("grade", "repeat"): "low transcript confidence",
+        ("grade", "clarify"): "candidate asks instead of answering",
         ("grade", "time_up"): "time budget spent",
     },
 }

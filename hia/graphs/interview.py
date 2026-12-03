@@ -2,8 +2,9 @@
 
     plan (Planner) ─▶ ask (Interviewer) ─▶ answer (Candidate) ─▶ grade (Verifier [+ Reader]) ─┬─ matched / behavioural ─▶ record ─▶ plan
        │         ▲                                              ├─ missing / partial ─▶ followup (≤ max_followups)
-       │         └──────────── followup / confirm / repeat ◀────┤─ wrong / outdated / ambiguous / wrong item ─▶ confirm (once)
+       │         └──── followup / confirm / repeat / clarify ◀──┤─ wrong / outdated / ambiguous / wrong item ─▶ confirm (once)
        │                                                        ├─ low transcript confidence ─▶ repeat (no judgement)
+       │                                                        ├─ candidate asks instead ("समझ नहीं आया") ─▶ clarify ─▶ ask the same question, rephrased (≤ max_clarifications, not graded)
        │                                                        ├─ after a confirm turn ─▶ record (always)
        │                                                        └─ time budget spent mid-question ─▶ time_up ─▶ record
        ├─ cited fact changed since prepare (version pin) ─▶ stale ─▶ plan   (not asked, not judged)
@@ -49,7 +50,8 @@ from ..models import Finding, Question
 # Which party owns each node; used for the Mermaid diagrams.
 NODE_OWNERS = {"plan": "planner", "stale": "verifier", "stop": "interviewer", "ask": "interviewer",
                "answer": "candidate", "grade": "verifier", "followup": "interviewer", "confirm": "interviewer",
-               "repeat": "interviewer", "time_up": "controller", "record": "interviewer"}
+               "repeat": "interviewer", "clarify": "interviewer", "time_up": "controller",
+               "record": "interviewer"}
 
 
 def task_of(q: Question) -> str:
@@ -68,6 +70,8 @@ class InterviewState(TypedDict, total=False):
     followups: int
     confirmed: bool
     repeats: int
+    clarifications: list[dict]  # clarification turns for this question (not graded)
+    clarify_reply: dict         # set by `clarify`: the reply the next `ask` sends instead of the question
     answers: list[str]
     matched_items: list[str]
     grade: dict
@@ -96,6 +100,7 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
     def plan(state: InterviewState) -> InterviewState:
         """Planner: choose the next approved question from what the candidate has shown so far."""
         reset: InterviewState = {"mode": "question", "followups": 0, "confirmed": False, "repeats": 0,
+                                 "clarifications": [], "clarify_reply": {},
                                  "answers": [], "matched_items": [], "grade": {}, "first_verdict": "",
                                  "trail": [], "last_judged": {}, "cut_short": False, "claims": []}
         if state.get("stopped_early") or over_budget(state):
@@ -149,13 +154,17 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
 
     def ask(state: InterviewState) -> InterviewState:
         q = current(state)
-        memory = {"grade": state.get("last_judged") or state["grade"], "matched": state["matched_items"]}
-        text_hi, text_en = interviewer.prompt(q, state["mode"], memory)
+        pending = state.get("clarify_reply") or {}
+        if pending:  # answer the candidate's clarification request, then the same question stands
+            mode, text_hi, text_en = "clarify", pending["reply_hi"], pending["reply_en"]
+        else:
+            memory = {"grade": state.get("last_judged") or state["grade"], "matched": state["matched_items"]}
+            mode, (text_hi, text_en) = state["mode"], interviewer.prompt(q, state["mode"], memory)
         last_grade = bus.latest(interviewer.name, task_of(q), kinds=("grade",))  # a follow-up replies to the grade
-        bus.send(interviewer.name, candidate.name, "ask", f"({state['mode']}) {text_hi}", task=task_of(q),
-                 reply_to=last_grade, attempt=len(state["answers"]) + 1, qid=q.qid, mode=state["mode"],
+        bus.send(interviewer.name, candidate.name, "ask", f"({mode}) {text_hi}", task=task_of(q),
+                 reply_to=last_grade, attempt=len(state["answers"]) + 1, qid=q.qid, mode=mode,
                  text_hi=text_hi, en=text_en)
-        return {}
+        return {"clarify_reply": {}}
 
     def answer(state: InterviewState) -> InterviewState:
         """Candidate: reads the question from its inbox on the bus and answers."""
@@ -180,8 +189,17 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         request = bus.latest(verifier.name, task_of(q), kinds=("grade_request",))
         answer, confidence = request.payload["answer_hi"], request.payload["confidence"]
         claim = None  # the Reader's checked reading (LLM mode, factual questions)
+        asked = bus.latest(candidate.name, task_of(q), kinds=("ask",))
+        clar = None
+        if confidence >= s.min_transcript_confidence and len(state.get("clarifications", [])) < s.max_clarifications:
+            clar = interviewer.clarify(q, state["mode"], answer, asked.payload["text_hi"] if asked else q.text_hi,
+                                       asked.payload.get("en", "") if asked else q.text_en)
         if confidence < s.min_transcript_confidence:
             result = {"verdict": "unclear", "reason": f"transcript confidence {confidence:.2f} too low; not judged"}
+        elif clar is not None:
+            result = {"verdict": "clarify", "clarification": clar, "decided_by": clar["decided_by"],
+                      "reason": "candidate asked for clarification instead of answering; not graded, "
+                                "the question is rephrased"}
         elif q.kind == "behavioral":
             engaged = not is_non_answer(answer) and len(answer.split()) >= 4
             result = {"verdict": "recorded", "engaged": engaged,
@@ -215,9 +233,11 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
                  f"{q.qid}: {result['verdict']} — {result['reason']}" + ctx.llm.tag(result.get("decided_by", "")),
                  reply_to=request, attempt=attempt, grade=result, fact_version=q.fact_version)
         update: InterviewState = {"grade": result, "matched_items": result.get("matched", state["matched_items"])}
+        if result["verdict"] == "clarify":
+            return update  # not an answer: no first verdict, no trail entry, no memory change
         if q.kind == "factual" and reader.active:
             update["claims"] = [*state.get("claims", []), claim or {}]
-        if len(state["answers"]) == 1:
+        if not state.get("first_verdict"):
             update["first_verdict"] = result["verdict"]
         update["trail"] = [*state.get("trail", []), [state["mode"], result["verdict"]]]
         if result["verdict"] not in ("unclear", "stale"):
@@ -226,6 +246,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
 
     def next_step(state: InterviewState) -> str:
         g, v = state["grade"], state["grade"]["verdict"]
+        if v == "clarify":
+            return "clarify"
         if v == "unclear":
             return "repeat" if state["repeats"] < s.max_repeats else "record"
         if state["mode"] == "confirm":
@@ -258,10 +280,24 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
     def repeat(state: InterviewState) -> InterviewState:
         return {"mode": "repeat", "repeats": state["repeats"] + 1}
 
+    def clarify(state: InterviewState) -> InterviewState:
+        """The candidate's message was a question, not an answer: drop it from the answers,
+        keep it in the clarification log, and let `ask` send the reply. The mode is kept,
+        so a clarification during a confirmation still ends in a confirmation reply."""
+        c = state["grade"]["clarification"]
+        return {"answers": state["answers"][:-1], "clarifications": [*state.get("clarifications", []), c],
+                "clarify_reply": c}
+
     def record(state: InterviewState) -> InterviewState:
         q, g = current(state), dict(state["grade"])
         notes = [g.get("reason", "")]
-        if g["verdict"] == "unclear" and state.get("last_judged"):
+        if g["verdict"] == "clarify":  # time ran out right after a clarification request
+            state = {**state, "answers": state["answers"][:-1],
+                     "clarifications": [*state.get("clarifications", []), g["clarification"]]}
+            g = dict(state["last_judged"]) if state.get("last_judged") else \
+                {"verdict": "missing", "reason": "no answer: the candidate asked for clarification"}
+            notes = [g.get("reason", ""), "time budget spent right after a clarification request"]
+        elif g["verdict"] == "unclear" and state.get("last_judged"):
             g = dict(state["last_judged"])  # fall back to the last reliable grade
             notes = [g.get("reason", ""), "last turn could not be heard reliably; earlier grade kept"]
         unverified_if_answered(g, state["answers"], notes)
@@ -276,7 +312,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
 
     g = StateGraph(InterviewState)
     for name, fn in [("plan", plan), ("stale", stale), ("stop", stop), ("ask", ask), ("answer", answer), ("grade", grade),
-                     ("followup", followup), ("confirm", confirm), ("repeat", repeat), ("time_up", time_up),
+                     ("followup", followup), ("confirm", confirm), ("repeat", repeat), ("clarify", clarify),
+                     ("time_up", time_up),
                      ("record", record)]:
         g.add_node(name, fn)
     g.add_edge(START, "plan")
@@ -286,8 +323,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
     g.add_edge("ask", "answer")
     g.add_edge("answer", "grade")
     g.add_conditional_edges("grade", route_grade, {"record": "record", "followup": "followup", "confirm": "confirm",
-                                                   "repeat": "repeat", "time_up": "time_up"})
-    for name in ("followup", "confirm", "repeat"):
+                                                   "repeat": "repeat", "clarify": "clarify", "time_up": "time_up"})
+    for name in ("followup", "confirm", "repeat", "clarify"):
         g.add_edge(name, "ask")
     g.add_edge("time_up", "record")
     g.add_edge("record", "plan")
@@ -341,6 +378,7 @@ def make_finding(interviewer: InterviewerAgent, q: Question, state: InterviewSta
         first_verdict=state.get("first_verdict", ""), followups=state.get("followups", 0),
         confirms=int(bool(state.get("confirmed"))), repeats=state.get("repeats", 0),
         trail=[list(t) for t in state.get("trail", [])],
+        clarifications=list(state.get("clarifications", [])),
         asked_because=state.get("asked_because", ""), claims=list(state.get("claims", [])),
     )
 
@@ -352,7 +390,7 @@ def interview_step_limit(settings, n_questions: int) -> int:
     (followup/confirm/repeat → ask → answer → grade) per follow-up, the one
     confirmation and each repeat, then time_up and record.
     """
-    loops = max(0, settings.max_followups) + 1 + max(0, settings.max_repeats)
+    loops = max(0, settings.max_followups) + 1 + max(0, settings.max_repeats) + max(0, settings.max_clarifications)
     return n_questions * (6 + 4 * loops) + 10
 
 

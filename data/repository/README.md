@@ -1,6 +1,8 @@
 # Document repository (fictional)
 
-Drop documents here as `.txt` or `.md` files and run `python -m hia.cli ingest`.
+Drop documents here as `.txt`, `.md`, `.pdf` or Word `.docx` files and run `python -m hia.cli ingest`.
+PDF and Word files are converted to text (front matter may be typed at the top of the document;
+without it, the Librarian needs an LLM key). Scanned PDFs and old `.doc` files are reported, not read.
 Like everything in `data/`, these files are **made up** (see `../DISCLAIMER.md`).
 
 Front matter (optional; without it the Librarian needs an LLM key to read metadata):
