@@ -53,6 +53,8 @@ class InteractiveCandidate:
 
     def respond(self, q: Question, mode: str, prompt_hi: str) -> tuple[str, float]:
         print(f"\n  प्रश्न / Q: {prompt_hi}")
+        if q.text_en and not q.text_en.startswith("("):  # the English version, when there is one
+            print("  EN: " + q.text_en.replace("\n", "\n      "))
         try:
             answer = self._read("  उत्तर / A: ").strip()
         except (EOFError, KeyboardInterrupt) as exc:

@@ -65,7 +65,9 @@ def run_awareness(ctx: RunContext, posting: dict, candidate: Any, n: int | None 
                   clock: Callable[[], float] = time.monotonic) -> dict:
     """Ask Part 2. Returns {"results", "not_asked", "subjects", "stop_reason", "source"}.
 
-    Each question: ask → answer → (a clarification request gets a rephrasing, at most
+    Each question is shown in Hindi and in English (translated by the LLM for MILU,
+    hand-written for the sample) with its options numbered 1, 2, 3, 4 in both; the
+    candidate replies with the number (or in words). Each question: ask → answer → (a clarification request gets a rephrasing, at most
     max_clarifications; an empty answer gets one "please repeat") → grade, silently."""
     s = ctx.settings
     n = s.awareness_questions if n is None else n
@@ -82,8 +84,9 @@ def run_awareness(ctx: RunContext, posting: dict, candidate: Any, n: int | None 
         questions = [by_id[i] for i in fixed if i in by_id][:n]
     else:
         questions = pick_questions(posting, n, bank_path, seed)
-    rnd = aw.AwarenessRound(questions, llm=ctx.llm if ctx.llm.enabled else None,
-                            max_clarifications=s.max_clarifications)
+    llm = ctx.llm if ctx.llm.enabled else None
+    rnd = aw.AwarenessRound(questions, llm=llm, max_clarifications=s.max_clarifications,
+                            show_options=s.awareness_show_options)
     ctx.bus.section("SESSION PART 2 · general awareness",
                     "interviewer asks → candidate answers → graded silently (separate from the job assessment)")
     started = clock()
@@ -94,9 +97,11 @@ def run_awareness(ctx: RunContext, posting: dict, candidate: Any, n: int | None 
             out["not_asked"] = [x.question_hi for x in questions[i - 1:]]
             break
         task = f"interview:GA{i}"
-        text_hi, text_en = rnd.prompt(q), f"(general awareness, {q.subject or 'general'})"
+        aw.translate(q, llm)  # MILU is Hindi only: the LLM adds English; the sample has it hand-written
+        english = rnd.prompt_en(q) or f"(general awareness, {q.subject or 'general'}: no English translation offline)"
+        text_hi, text_en = rnd.prompt(q), english
         if i == 1:
-            text_hi, text_en = f"{INTRO[0]}\n\n{text_hi}", f"{INTRO[1]} {text_en}"
+            text_hi, text_en = f"{INTRO[0]}\n\n{text_hi}", f"{INTRO[1]}\n\n{text_en}"
         repeats = 0
         while True:
             bus.send(name, "candidate", "ask", f"(general awareness) {text_hi}", task=task,
@@ -110,7 +115,7 @@ def run_awareness(ctx: RunContext, posting: dict, candidate: Any, n: int | None 
             bus.send("candidate", name, "answer", answer or "(no answer)", task=task, confidence=confidence)
             if (not answer.strip() or confidence < s.min_transcript_confidence) and repeats < s.max_repeats:
                 repeats += 1
-                text_hi, text_en = f"{REPEAT[0]}\n\n{rnd.prompt(q)}", REPEAT[1]
+                text_hi, text_en = f"{REPEAT[0]}\n\n{rnd.prompt(q)}", f"{REPEAT[1]}\n\n{english}"
                 continue
             r = rnd.answer(answer)
             if r["kind"] == "clarify":

@@ -66,9 +66,19 @@ def all_postings(store: Path) -> list[dict]:
     return load_postings([DATA_DIR / "postings", corpus_dirs(store)[1]])
 
 
+def _per_line(text: str, mark: str) -> str:
+    """Markdown emphasis per line, lines joined with hard breaks: one ** pair cannot span a blank line,
+    and a single newline would otherwise run the options (क) (ख) (ग) (घ) together on one line."""
+    return "\n\n".join("  \n".join(f"{mark}{ln.strip()}{mark}" for ln in p.splitlines() if ln.strip())
+                       for p in text.split("\n\n") if p.strip())
+
+
 def bold(text: str) -> str:
-    """Markdown bold per paragraph (one ** pair cannot span a blank line)."""
-    return "\n\n".join(f"**{p.strip()}**" for p in text.split("\n\n") if p.strip())
+    return _per_line(text, "**")
+
+
+def italic(text: str) -> str:
+    return _per_line(text, "*")
 
 
 def party(name: str) -> str:
@@ -190,13 +200,13 @@ with tab_interview:
             turn = live.current
             if turn is not None:
                 with st.chat_message("assistant", avatar="🎤"):
-                    st.markdown(f"{bold(turn.text_hi)}  \n*{turn.text_en}*")
+                    st.markdown(f"{bold(turn.text_hi)}  \n{italic(turn.text_en)}")
                     if show_grading:  # the mode ("followup", "confirm") would hint at the verdict
                         st.caption(f"{turn.qid} · {turn.mode}")
                 answer = st.chat_input("उत्तर / your answer")
                 if answer is not None:
                     chat.append({"role": "assistant", "avatar": "🎤",
-                                 "text": f"{bold(turn.text_hi)}  \n*{turn.text_en}*"})
+                                 "text": f"{bold(turn.text_hi)}  \n{italic(turn.text_en)}"})
                     chat.append({"role": "user", "avatar": "🙋", "text": answer or "*(no answer)*"})
                     before = len(live.ctx.bus.messages)
                     live.answer(answer)
@@ -298,13 +308,14 @@ with tab_aware:
             with st.chat_message("assistant", avatar="🧠"):
                 st.markdown(f"**{q.question_hi}**")
                 if rnd.show_options:
-                    st.markdown("\n".join(f"- ({aw.LETTERS_HI[i]}) {o}" for i, o in enumerate(q.options)))
+                    st.markdown("  \n".join(f"**{i + 1}.** {o}" for i, o in enumerate(q.options)))
+                    st.caption(aw.CHOOSE_HI.format(n=len(q.options)) + " · " + aw.CHOOSE_EN.format(n=len(q.options)))
                 st.caption(f"{done + 1} / {len(rnd.questions)} · {q.subject} · not sure what is asked? "
                            "Say so ('समझ नहीं आया', 'X का मतलब?') and it will be explained")
             clarification_turns(rnd.pending)
             with st.form(f"aw_form_{done}_{len(rnd.pending)}", clear_on_submit=True):
                 text = st.text_input("उत्तर / your answer",
-                                     placeholder="क / ख / ग / घ, या उत्तर" if rnd.show_options else
+                                     placeholder="1 / 2 / 3 / 4, या उत्तर" if rnd.show_options else
                                      "अपने शब्दों में उत्तर दें ('पता नहीं' भी चलेगा)")
                 if st.form_submit_button("Submit"):
                     with st.spinner("Grading…"):

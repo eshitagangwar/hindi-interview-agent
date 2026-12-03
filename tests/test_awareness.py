@@ -151,7 +151,7 @@ def test_round_scores_and_summary():
     llm = FakeLLM(lambda user: {"verdict": "partially_correct" if "बालिग" in user else "incorrect",
                                 "feedback_en": "ok", "feedback_hi": "ठीक"})
     rnd = aw.AwarenessRound(qs, llm=llm, show_options=True)
-    assert "(ख) 73वाँ संशोधन" in rnd.prompt()
+    assert "2. 73वाँ संशोधन" in rnd.prompt()
     rnd.answer("ख")                                   # exact label → rules, correct
     rnd.answer("पता नहीं")                            # LLM says incorrect
     rnd.answer("गाँव के सभी बालिग")                   # LLM says partially correct
