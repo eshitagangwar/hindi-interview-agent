@@ -28,6 +28,7 @@ from .agents.candidate import CandidateLeft
 from .graphs import run_interview
 from .models import Question
 from .report import render_report
+from .session import run_awareness, with_part2
 
 _END = object()  # sentinel: the candidate ended the session
 
@@ -76,6 +77,7 @@ class LiveInterview:
         self.report: str = ""
         self.error: str = ""
         self.current: Turn | None = None
+        self.part2: dict | None = None
         self._thread = threading.Thread(target=self._run, daemon=True)
 
     # ---- lifecycle ------------------------------------------------------------------
@@ -89,11 +91,13 @@ class LiveInterview:
     def _run(self) -> None:
         try:
             self.state = run_interview(self.ctx, self.questions, self.candidate)
-            self.report = render_report(
+            if self.state.get("stop_reason") != "candidate ended the session":
+                self.part2 = run_awareness(self.ctx, self.posting, self.candidate)
+            self.report = with_part2(render_report(
                 self.ctx, self.posting, self.candidate_id, self.questions, self.state["findings"], self.not_asked,
                 not_asked_time=self.state.get("not_asked"),
                 not_asked_reason=self.state.get("stop_reason") or "time budget",
-                skipped=self.state.get("skipped"))
+                skipped=self.state.get("skipped")), self.part2)
         except Exception as exc:  # surfaced in the UI rather than lost in a thread
             self.error = f"{type(exc).__name__}: {exc}"
 

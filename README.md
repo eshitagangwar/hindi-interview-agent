@@ -43,6 +43,9 @@ python -m pytest -q                      # every test runs offline, no key neede
 | Bring my own documents | put `.txt` files in a folder, then `python -m hia.cli ingest --repo <folder>` (format: `data/repository/README.md`) |
 | Fetch official web pages | `python -m hia.cli ingest --url https://<site>.gov.in/...` (only `.gov.in` / `.nic.in`, https) |
 | Get evaluation numbers | `python -m hia.cli eval` (fictional, full pipeline) and `python -m hia.cli benchmark` (real policy facts) |
+| Check that the questions are good | `python -m hia.cli quality --posting housing_field_officer` (add `--judge` for an independent LLM judge; see [below](#question-quality-audit)) |
+| Be interviewed with both job and general-awareness questions | `python -m hia.cli interview --posting housing_field_officer --interactive` (Part 2 is on by default; `--awareness 0` turns it off) |
+| Practise general-awareness questions in Hindi | `python -m hia.cli awareness` (8 sample questions; `--fetch` downloads MILU, see [below](#general-awareness-practice-optional)) |
 
 Offline, every decision comes from deterministic rules. How answers are graded is
 explained under *Guardrails* and in `hia/agents/verifier.py`.
@@ -83,7 +86,7 @@ follow-up/confirm caps stay with the rules. Details: *Adding a model / API key*.
 | LLM mode | 🟡 built and tested with **fake** LLMs only; needs a real key to measure quality, cost and speed |
 | Independently labelled eval set, single-prompt baseline, LLM-mode results | ⬜ missing |
 | Vector database (Chroma / FAISS) + multilingual-e5 retrieval | ⬜ TODO once the fact/question bank is large enough; today's keyword retrieval is exact at this size (`hia/tools/retrieval.py`) |
-| Automatic web *search* (finding URLs) | ⬜ needs a search API key (`SearchProvider` stub); fetching given URLs works |
+| Automatic web *search* (finding URLs) | ✅ for new jobs: Claude web search on `.gov.in`/`.nic.in`, approved before fetching (`hia/discovery.py`) |
 | OCR for scanned Hindi PDFs | ⬜ missing (most real Hindi notices are scans) |
 | Full Tree-of-Thought drafting | ⬜ one level of drafts + Critic beam today |
 | Interviewer dispute / correction memory | ⬜ designed in the ROADMAP, not built |
@@ -236,14 +239,19 @@ graph TD;
 	catalogue("Controller · catalogue"):::controller
 	reject("Controller · reject"):::controller
 	skip("Controller · skip"):::controller
+	duplicate("Controller · duplicate"):::controller
 	__end__([<p>__end__</p>]):::last
 	__start__ --> next_doc;
 	catalogue --> next_doc;
+	duplicate --> next_doc;
 	extract_circular -. &nbsp;checks pass&nbsp; .-> catalogue;
+	extract_circular -. &nbsp;circular number already catalogued&nbsp; .-> duplicate;
 	extract_circular -. &nbsp;missing / invalid metadata&nbsp; .-> reject;
 	extract_posting -. &nbsp;checks pass&nbsp; .-> catalogue;
+	extract_posting -. &nbsp;job id already catalogued&nbsp; .-> duplicate;
 	extract_posting -. &nbsp;unknown scheme / no duties&nbsp; .-> reject;
 	next_doc -. &nbsp;done&nbsp; .-> __end__;
+	next_doc -. &nbsp;same file already catalogued&nbsp; .-> duplicate;
 	next_doc -. &nbsp;next document&nbsp; .-> read;
 	read -. &nbsp;circular / press note&nbsp; .-> extract_circular;
 	read -. &nbsp;job posting&nbsp; .-> extract_posting;
@@ -259,7 +267,7 @@ graph TD;
 
 Nodes by owner (controller = the workflow's routing code, not an agent):
 
-- **Controller**: `next_doc`, `catalogue`, `reject`, `skip`
+- **Controller**: `next_doc`, `catalogue`, `reject`, `skip`, `duplicate`
 - **Librarian**: `read`, `extract_circular`, `extract_posting`
 
 #### Workflow 1 · research → fact bank
@@ -382,14 +390,17 @@ graph TD;
 	followup("Interviewer · followup"):::interviewer
 	confirm("Interviewer · confirm"):::interviewer
 	repeat("Interviewer · repeat"):::interviewer
+	clarify("Interviewer · clarify"):::interviewer
 	time_up("Controller · time_up"):::controller
 	record("Interviewer · record"):::interviewer
 	__end__([<p>__end__</p>]):::last
 	__start__ --> plan;
 	answer --> grade;
 	ask --> answer;
+	clarify --> ask;
 	confirm --> ask;
 	followup --> ask;
+	grade -. &nbsp;candidate asks instead of answering&nbsp; .-> clarify;
 	grade -. &nbsp;wrong / outdated / ambiguous / wrong item&nbsp; .-> confirm;
 	grade -. &nbsp;missing / partial&nbsp; .-> followup;
 	grade -. &nbsp;matched / recorded / after confirm&nbsp; .-> record;
@@ -418,7 +429,7 @@ Nodes by owner (controller = the workflow's routing code, not an agent):
 
 - **Planner**: `plan`
 - **Verifier**: `stale`, `grade`
-- **Interviewer**: `stop`, `ask`, `followup`, `confirm`, `repeat`, `record`
+- **Interviewer**: `stop`, `ask`, `followup`, `confirm`, `repeat`, `clarify`, `record`
 - **Candidate**: `answer`
 - **Controller**: `time_up`
 <!-- diagrams:end -->
@@ -436,7 +447,10 @@ streamlit run app/streamlit_app.py      # from the project folder → http://127
 | 🗄️ Memory | The fact bank (current and superseded facts), the human review queue, and every prepared question set (main questions and scenario probes) |
 | 📊 Eval & diagrams | Full system vs one-way ablation as a chart (with a table view), message counts, and the LangGraph workflow diagrams |
 
-The sidebar picks the store folder and the LLM provider (keys come from `.env`).
+The sidebar picks the store folder and the LLM provider (keys come from `.env`). Its **Show grading after each answer**
+switch is off by default: like a real panel, the candidate then sees only the next question, and the
+⚖️ verdicts and the agent feed stay hidden until the interview ends (the report has them all). Turn it on
+for demos. Correct answers are never shown mid-interview either way.
 The app listens on **127.0.0.1 only** (`.streamlit/config.toml`), so nobody else on your
 network can reach it. To show it to someone, share your screen; do not change the
 address to `0.0.0.0`. The diagram view loads Mermaid from the jsDelivr CDN, so it needs
@@ -451,6 +465,42 @@ python -m hia.cli prepare --posting senior_housing_field_officer
 python -m hia.cli interview --posting senior_housing_field_officer --interactive
 ```
 
+**File types:** `.txt`, `.md`, `.pdf` and Word `.docx`, in a folder (`--repo`) or through
+the web app's upload box. PDF and Word files are converted to text first:
+
+- page numbers are kept, so every fact still cites its page;
+- a PDF breaks lines where the layout did, so lines are rejoined into sentences (a figure
+  and its topic stay in one passage); Word paragraphs stay separate;
+- bullets, even ones drawn as pictures in a PDF, still give a job posting its duties;
+- Hindi PDFs are read with PyMuPDF, which keeps vowel signs and conjuncts (`pypdf`, the
+  fallback, often breaks them: "प रपत्र" instead of "परिपत्र");
+- Research makes one LLM call per passage, so a long PDF or Word file (more than 60
+  passages) keeps only the passages that mention a glossary topic; the record says how
+  many were kept;
+- files that cannot be read are listed with the reason, not guessed: scanned
+  (image-only) PDFs need OCR (a next step), and old `.doc` files must be saved as `.docx`
+  or PDF.
+
+**Read from the text by rules** (`hia/tools/doc_meta.py`): the issue date ("दिनांक: 15 मार्च 2026",
+"Dated 3 Jan 2013"), the date it takes effect ("1 अप्रैल 2026 से प्रभावी", "w.e.f. 01.04.2013"),
+in Hindi or English words or figures, and the circular it amends or replaces ("परिपत्र
+KP-VP-2024-02 में संशोधन", "के स्थान पर", "in supersession of ..."). Front matter a person
+wrote wins; otherwise what the text states wins over the LLM's reading. Each record's
+`metadata_from` says where every field came from, and an explicitly named predecessor makes
+the fact bank record the supersession as *explicit* rather than *date-inferred*.
+
+**Duplicates.** Each catalogued record keeps the SHA-256 of its file. On the next ingest, a
+file seen before is skipped before it is read (no LLM call, nothing new to research). The
+same circular or job in a second file (e.g. PDF and Word) is skipped with the name of the
+file it duplicates, and remembered in `<store>/corpus/duplicates.json`; delete a record
+from the catalogue to replace it. A changed version of the *same* file replaces its
+record. In the web app, uploading files selects **My uploads** automatically.
+
+Real documents usually have no front matter, so the Librarian needs an LLM key to read
+their type, number, scheme, jurisdiction and date. A Hindi jurisdiction ("काल्पनिक प्रदेश")
+is filed under its English name (`jurisdictions` in `data/glossary.json`), so a newer
+circular can still supersede an older one.
+
 The sample repository is fictional (see `data/repository/README.md` for the file format).
 After this run, the ingested 2026 circular supersedes the 2024 assistance figure
 (₹1,20,000 → ₹1,50,000), and the new job's question is pinned to it. Offline, a
@@ -459,8 +509,93 @@ Librarian reads its metadata, and the rules still refuse anything the text does
 not support. `ingest --url <https URL>` (or `--url-file`) first fetches pages from
 official domains only (`.gov.in`, `.nic.in`), checks every redirect against that list,
 turns HTML or PDF into text, records the URL and fetch date, and caches the result in
-`data/repository/web/`. *Finding* URLs automatically needs a search API (`SearchProvider`,
-a next step), and scanned PDFs need OCR.
+`data/repository/web/`.
+
+### New job → find its circulars on official websites (opt-in)
+
+When a job description is ingested, Workflow 0 first checks whether it is already in
+the database: the same file (SHA-256), or the same job id in the catalogue or in the
+built-in `data/postings`. Only a **new** job goes on:
+
+1. **Coverage:** which of its duties the fact bank cannot ask about yet (no glossary
+   topic, or no current fact for that topic). If every duty is covered, nothing is searched.
+2. **Fictional schemes are not searched**: they have no circulars on the web.
+3. **Search:** one query per gap (at most 4), built only from the posting (scheme name,
+   duty topic, state), sent to Claude's server-side web search restricted to `gov.in` and
+   `nic.in`. This uses the same `ANTHROPIC_API_KEY`; there is no separate search key. Each
+   search takes about 20 s and is a paid call. Results are only links (title, URL, cited snippet),
+   saved to `<store>/discovery/<posting_id>.json`.
+4. **Approval:** a person ticks which links to fetch. Links already fetched for another job are
+   shown but not offered again.
+5. **Fetch and ingest:** approved links go through `WebSource` (https, allowlist checked on
+   every redirect) and then the normal Workflow 0. Facts still go through research → Verifier.
+
+```bash
+python -m hia.cli ingest --repo data/repository/real --discover             # asks which links to fetch
+python -m hia.cli ingest --repo my_jobs/ --discover --approve all --research
+python -m hia.cli discover --posting <id>                                   # search for an existing job
+python -m hia.cli discover --posting <id> --approve 1,3                     # fetch from the saved search
+```
+
+In the web app: tick *When a new job is added, search official websites for its circulars*
+before **Run ingest**; the links appear in a panel with checkboxes and a **Fetch approved
+links and ingest them** button. Offline, it says why no search ran.
+
+## General awareness practice (optional)
+
+A separate practice round of general-knowledge questions in Hindi (सामान्य जानकारी), on
+governance and welfare topics. It is **practice only**: the questions come from an exam
+benchmark, not from verified circulars, so they never enter the fact bank and never change
+a job interview report. Code: `hia/awareness.py`; web UI: the 🧠 *General awareness* tab.
+
+```bash
+python -m hia.cli awareness                        # 5 questions, options hidden (answer in your own words)
+python -m hia.cli awareness -n 10 --options        # multiple-choice drill: answer क / ख / ग / घ
+python -m hia.cli awareness --subject "Public Administration" --seed 3
+python -m hia.cli awareness --list-subjects
+```
+
+**Questions.** Out of the box it uses 8 hand-written sample questions
+(`data/awareness/sample_hi.json`). For real exam questions, download
+[MILU](https://huggingface.co/datasets/ai4bharat/MILU) (AI4Bharat, CC-BY-4.0): about 14,800
+native Hindi multiple-choice questions from Indian state and regional exams.
+MILU is gated, so:
+
+1. Log in to Hugging Face, open the MILU page and accept its terms (approval is automatic).
+2. Create a read token at https://huggingface.co/settings/tokens and add `HF_TOKEN=hf_...` to `.env`.
+3. `python -m hia.cli awareness --fetch` keeps only the Public Administration, Social Welfare
+   and Development, Politics and Governance, Law and Ethics, and Ethics and Human Rights
+   subjects (`--subject` to choose others), saved to `store/awareness/milu_hindi.jsonl`
+   (git-ignored, so the dataset is not redistributed with this repo).
+
+**Grading.** The correct option is the answer key. With an LLM, the model judges a free
+answer against it (synonyms, number words and spoken wording are fine) and gives one line of
+feedback in Hindi and English. Offline, or if the model's reply is unusable, rules match the
+answer's words and figures against each option; when they cannot tell, the verdict is
+*unclear* rather than a guess. A bare option letter in multiple-choice mode is always graded
+by the rules. The summary (`store/reports/awareness_*.md`) shows each answer, the key, who
+graded it and the source, with MILU attribution.
+
+### One session, both kinds of question
+
+A live interview (terminal `--interactive` or the web chat) has two parts:
+
+1. **Job policy questions**, up to 20 minutes, chosen by the Planner from the job's
+   cited question set.
+2. **General awareness**, 3 questions in up to 10 more minutes, from subjects that fit
+   welfare-scheme jobs (Social Welfare and Development, Public Administration,
+   Politics and Governance; a posting can set `awareness_subjects`). They come from the
+   downloaded MILU set, or the sample questions if MILU was not downloaded.
+
+Part 2 is announced to the candidate, graded silently (the answers are not shown
+during the session), and reported in its own section at the end of the report, with
+a one-line score under the summary. It never changes the job assessment. Change the
+lengths with `--minutes`, `--awareness N` (0 = none) and `--awareness-minutes`, or in
+the web app's start screen. A scripted candidate (demo, tests) gets Part 2 only if
+its file has `general_awareness` answers; its `awareness_qids` then fix which sample
+questions are asked, so the demo is the same every run. The demo candidate answers
+one correctly, asks for clarification on the next and then answers it wrongly, and
+gets the third right (2 / 3).
 
 ## Quick start (no API key needed)
 
@@ -548,6 +683,29 @@ missing step on its own (a checked reference fact, the superseded history, the e
 turns) and re-runs the case; a step is named only if it alone fixes the case, so a
 case can have several causes, or need several steps at once. The set is small and I
 labelled it myself, so treat the numbers as preliminary.
+
+### Question-quality audit
+
+The Critic's rubric chooses which drafts are kept, so its scores cannot also prove
+that the kept questions are good. `python -m hia.cli quality --posting <id>` (or the
+Eval tab in the web UI) checks a prepared question set separately from the Critic:
+
+| Evidence | How |
+|---|---|
+| Linked to a job duty | the question's topic maps to a duty in the posting; duties with no question are listed |
+| Answer is in the cited circular | the reference figure or list is written in the cited quote, and that circular is still in force |
+| No give-away | the question does not contain the answer (same leak test as clarification replies) |
+| Asks one thing | a second question part the cited fact cannot answer would go ungraded, so it is flagged |
+| Separates candidates | simulated candidates (rule in force, superseded rule, part of a list, vague, "don't know") are graded by the real Verifier; only the first may get credit |
+| Independent judge (`--judge`) | a separate panel-member prompt scores relevance, clarity, fairness, meaningfulness (1-5), and picks blind, in random order, between the prepared question and the generic "What do you know about X?" |
+| Human ratings (`--ratings a.csv b.csv`) | the command writes a rating sheet (CSV, opens in Excel) with the same four criteria; filled sheets are averaged into the report |
+
+Output: `store/reports/quality_<id>.md` and `quality_<id>_rating_sheet.csv`. The
+automatic checks and the simulated candidates are reproducible; the judge may be the
+same model as the Critic, so it is a second opinion; human ratings are the strongest
+evidence. A first run on the housing set flagged a real problem: the
+application-window question also asks *which office*, but the cited fact holds only
+the number of days, so that half of the answer was never graded.
 
 ### Benchmark on real policy documents
 
@@ -689,7 +847,10 @@ passage, and an answer is graded against the cited fact.
   | `max_followups` | 2 | Interviewer follow-ups per question (missing / partial answers) |
   | — | 1 | confirmation per question (wrong / outdated / ambiguous / wrong item) |
   | `max_repeats` | 1 | "please repeat" requests per question on a low-confidence transcript |
-  | `interview_time_budget_s` | 1200 | 20-minute interview; the rest is listed as not asked |
+  | `max_clarifications` | 2 | "I don't understand" turns per question answered by a rephrasing (not graded) |
+  | `interview_time_budget_s` | 1200 | Part 1 of a session: 20 minutes of job policy questions; the rest is listed as not asked |
+  | `awareness_questions` | 3 | Part 2: general-awareness questions after the job questions (0 = no Part 2) |
+  | `awareness_time_budget_s` | 600 | Part 2's own 10 minutes, so Part 1 cannot crowd it out (30 min per session in total) |
 
   LangGraph's step limit for each workflow is computed from these caps and the
   input size, so raising a cap or adding duties never aborts a run.

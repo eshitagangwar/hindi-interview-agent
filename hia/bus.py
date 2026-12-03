@@ -172,6 +172,7 @@ class MessageBus:
             "followups": loop("mode:followup"),
             "confirms": loop("mode:confirm"),
             "repeats": loop("mode:repeat"),
+            "clarifications": loop("mode:clarify"),
             "llm_ok": sum(1 for m in ms if m.kind == "llm_call" and m.payload.get("ok")),
             "llm_fell_back": sum(1 for m in ms if m.kind == "llm_call" and not m.payload.get("ok")),
         }
@@ -201,6 +202,7 @@ class MessageBus:
             ("follow-ups per question", s["followups"], caps.get("max_followups")),
             ("confirmations per question", s["confirms"], 1),
             ("repeat requests per question", s["repeats"], caps.get("max_repeats")),
+            ("clarifications per question", s["clarifications"], caps.get("max_clarifications")),
         ]
         for name, (total, most), cap in rows:
             cap_text = f" / {cap}" if cap is not None else ""

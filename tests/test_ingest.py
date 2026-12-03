@@ -109,9 +109,9 @@ def test_llm_extracts_a_posting_without_front_matter(tmp_path):
     assert job["posting_id"] == "pension_field_assistant" and len(job["duties"]) == 2
 
 
-def test_web_search_is_a_documented_next_step():
+def test_search_provider_is_an_interface():
     from hia.tools.sources import SearchProvider
-    with pytest.raises(NotImplementedError, match="SEARCH_API_KEY"):
+    with pytest.raises(NotImplementedError, match="ClaudeWebSearch"):
         SearchProvider().search("gram rozgar sahayak recruitment")
 
 

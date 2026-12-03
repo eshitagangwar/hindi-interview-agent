@@ -27,11 +27,21 @@ from ..tools.factbank import FactBank
 class Glossary:
     topics: list[dict]
     schemes: dict[str, dict]
+    jurisdictions: dict[str, list[str]] = field(default_factory=dict)  # English name → other spellings
 
     @classmethod
     def load(cls, path: Path) -> "Glossary":
         data = load_json(path)
-        return cls(topics=data["topics"], schemes=data["schemes"])
+        return cls(topics=data["topics"], schemes=data["schemes"], jurisdictions=data.get("jurisdictions", {}))
+
+    def jurisdiction(self, name: str) -> str:
+        """The one spelling facts are filed under ("काल्पनिक प्रदेश" → "Kalpanik Pradesh"), so a newer
+        circular can supersede an older one whichever language its metadata was written in."""
+        clean = " ".join((name or "").split())
+        for canonical, aliases in self.jurisdictions.items():
+            if clean.lower() in (canonical.lower(), *(a.lower() for a in aliases)):
+                return canonical
+        return clean
 
     def spec(self, topic: str) -> dict:
         return next(t for t in self.topics if t["topic"] == topic)

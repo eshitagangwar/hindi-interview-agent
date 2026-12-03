@@ -1,7 +1,12 @@
 {
-  "_comment": "FICTIONAL scripted candidate. Answers are consumed in order per topic: first answer = reply to the question, later answers = replies to follow-ups / confirmation requests. 'confidence' simulates a speech-to-text confidence score (typed answers = 1.0).",
+  "_comment": "FICTIONAL scripted candidate. Answers are consumed in order per topic: first answer = reply to the question, later answers = replies to follow-ups / confirmation requests. 'confidence' simulates a speech-to-text confidence score (typed answers = 1.0). Part 2 (general awareness): 'awareness_qids' fixes which sample questions (data/awareness/sample_hi.json) are asked, in order; 'general_awareness' answers them in order, a clarification request counting as one answer.",
   "candidate_id": "candidate_a",
   "posting_id": "housing_field_officer",
+  "awareness_qids": [
+    "S3",
+    "S1",
+    "S8"
+  ],
   "answers": {
     "income_limit": [
       {
@@ -42,6 +47,20 @@
     "B1": [
       {
         "text": "मैं पहले पंचायत से आय का स्व-घोषणा पत्र लूँगा और फिर तहसील से प्रमाण पत्र बनवाने में मदद करूँगा।"
+      }
+    ],
+    "general_awareness": [
+      {
+        "text": "मनरेगा में साल में 100 दिन के काम की गारंटी है।"
+      },
+      {
+        "text": "समझ नहीं आया, फिर से पूछिए।"
+      },
+      {
+        "text": "42वाँ संशोधन।"
+      },
+      {
+        "text": "कलेक्टर।"
       }
     ]
   }

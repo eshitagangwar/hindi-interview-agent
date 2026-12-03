@@ -23,6 +23,7 @@ import re
 from datetime import date
 
 from ..llm.base import validated
+from ..tools import doc_meta
 from ..tools.sources import RawDocument
 from .context import RunContext
 
@@ -30,6 +31,14 @@ POSTING_WORDS = ("duties", "कर्तव्य", "भर्ती", "vacancy"
 CIRCULAR_WORDS = ("परिपत्र", "योजना", "circular", "आदेश", "दिशानिर्देश", "अधिसूचना")
 PRESS_WORDS = ("प्रेस विज्ञप्ति", "press note", "press release")
 _PAGE = re.compile(r"^\[page\s+(\d+)\]$", re.I)
+# A converted PDF/Word file breaks lines where the layout did, mid-sentence. Its lines are
+# rejoined per page and split into sentences, so a figure and its topic stay in one passage.
+# Split after । ! ? always; after "." only before a capital, Devanagari letter or "(" — so
+# "Rs. 1,20,000", "2.5 लाख" and "No. 5" stay whole.
+_SENTENCE = re.compile(r"(?<=[।!?])\s+|(?<=\.)\s+(?=[A-Z\u0900-\u097F(])")
+# Research reads every passage (one LLM call each in LLM mode). A long converted document
+# keeps only the passages that mention one of the glossary's topics.
+MAX_CONVERTED_PASSAGES = 60
 _SLUG = re.compile(r"[^a-z0-9]+")
 
 
@@ -123,7 +132,8 @@ class LibrarianAgent:
         if out is None:
             return None
         meta = {"type": out["type"], "scheme": "" if out["scheme"] == "unknown" else out["scheme"],
-                "jurisdiction": out["jurisdiction"], "effective_date": out["effective_date"],
+                "jurisdiction": self.ctx.glossary.jurisdiction(out["jurisdiction"]),
+                "effective_date": out["effective_date"],
                 "supersedes": out["supersedes"], "title_en": out["title_en"]}
         if out["type"] == "posting":
             meta["duties_en"] = out["duties_en"]
@@ -133,11 +143,54 @@ class LibrarianAgent:
         return meta
 
     # ---- extract a record ---------------------------------------------------------
+    @staticmethod
+    def sentences(body: str) -> str:
+        """Lines of a converted file → one sentence per line, "[page N]" markers kept.
+
+        Consecutive lines are joined (a PDF breaks lines where the layout did); a blank
+        line (a Word paragraph boundary) or a list item ends the run."""
+        out, buf = [], []
+
+        def flush():
+            text = " ".join(" ".join(buf).split())
+            for s in (s.strip() for s in _SENTENCE.split(text) if s.strip()):
+                if s.startswith("|") and out and not _PAGE.match(out[-1]):
+                    out[-1] = f"{out[-1]} {s}"  # "Hindi। | English": keep a translation with its sentence
+                else:
+                    out.append(s)
+            buf.clear()
+
+        for line in body.splitlines():
+            line = line.strip()
+            if _PAGE.match(line):
+                flush()
+                out.append(line)
+            elif not line:
+                flush()
+            elif line.startswith("- "):  # a list item is its own passage
+                flush()
+                out.append(line[2:].strip())
+            elif line:
+                buf.append(line)
+        flush()
+        return "\n".join(out)
+
+    def on_topic(self, text: str) -> bool:
+        low = text.lower()
+        for spec in self.ctx.glossary.topics:
+            terms = [*spec.get("hi", []), *spec.get("weak_hi", []), *spec.get("en", []),
+                     spec.get("label_hi", ""), spec.get("label_en", "")]
+            if any(t and t.lower() in low for t in terms):
+                return True
+        return False
+
     def circular(self, doc: RawDocument, meta: dict) -> tuple[dict | None, list[str]]:
         pages: list[dict] = []
         page = {"page": 1, "passages": []}
         cid = meta.get("circular_id", "")
-        for line in (ln.strip() for ln in doc.body.splitlines()):
+        converted = doc.meta.get("_format") in ("pdf", "docx")
+        body = self.sentences(doc.body) if converted else doc.body
+        for line in (ln.strip() for ln in body.splitlines()):
             if not line:
                 continue
             if m := _PAGE.match(line):
@@ -151,16 +204,47 @@ class LibrarianAgent:
                                      "text_hi": hi.strip(), "text_en": en.strip()})
         if page["passages"]:
             pages.append(page)
+        total = sum(len(p["passages"]) for p in pages)
+        kept_note = ""
+        if converted and total > MAX_CONVERTED_PASSAGES:
+            for p in pages:
+                p["passages"] = [x for x in p["passages"] if self.on_topic(f"{x['text_hi']} {x['text_en']}")]
+            pages = [p for p in pages if p["passages"]]
+            kept = sum(len(p["passages"]) for p in pages)
+            kept_note = f"; kept {kept} of {total} passages that mention a known topic"
         record = {
-            "circular_id": cid, "source": f"INGESTED from {doc.source}",
+            "circular_id": cid, "source": f"INGESTED from {doc.source}"
+                      + (f" (converted from {doc.meta['_format'].upper()}{kept_note})" if converted else ""),
             "doc_type": "press_note" if meta["type"] == "press_note" else "circular",
-            "scheme": meta.get("scheme", ""), "jurisdiction": meta.get("jurisdiction", ""),
+            "scheme": meta.get("scheme", ""), "jurisdiction": self.ctx.glossary.jurisdiction(meta.get("jurisdiction", "")),
             "title_hi": meta.get("title_hi", ""), "title_en": meta.get("title_en", ""),
-            "publication_date": meta.get("publication_date", meta.get("effective_date", "")),
-            "effective_date": meta.get("effective_date", ""), "supersedes": meta.get("supersedes") or None,
             "pages": pages,
+            **self.dates_and_supersedes(doc, meta, cid),
         }
         return record, self.check_circular(record, doc)
+
+    @staticmethod
+    def dates_and_supersedes(doc: RawDocument, meta: dict, cid: str) -> dict:
+        """publication_date, effective_date, supersedes and where each came from.
+
+        Precedence: front matter a person wrote (doc.meta) > what the text states explicitly
+        ("दिनांक: 15 मार्च 2026", "1 अप्रैल 2026 से प्रभावी", "KP-VP-2024-02 में संशोधन") > the
+        LLM's reading > for the publication date only, the effective date."""
+        typed = {k: v for k, v in doc.meta.items() if not k.startswith("_")}
+        text = {"publication_date": doc_meta.issued_date(doc.body),
+                "effective_date": doc_meta.effective_date(doc.body),
+                "supersedes": next(iter(doc_meta.amended_circulars(doc.body, cid)), None)}
+        out, source = {}, {}
+        for key in ("publication_date", "effective_date", "supersedes"):
+            for origin, value in (("front matter", typed.get(key)), ("text", text[key]),
+                                  ("llm", meta.get(key) if key not in typed else None)):
+                if value:
+                    out[key], source[key] = value, origin
+                    break
+        if not out.get("publication_date") and out.get("effective_date"):
+            out["publication_date"], source["publication_date"] = out["effective_date"], "effective date"
+        return {"publication_date": out.get("publication_date", ""), "effective_date": out.get("effective_date", ""),
+                "supersedes": out.get("supersedes"), "metadata_from": source}
 
     def check_circular(self, rec: dict, doc: RawDocument) -> list[str]:
         problems = []
@@ -180,6 +264,7 @@ class LibrarianAgent:
 
     def posting(self, doc: RawDocument, meta: dict) -> tuple[dict | None, list[str]]:
         duties, behavioural, section = [], [], ""
+        converted = doc.meta.get("_format") in ("pdf", "docx")  # bullets may have been pictures, not text
         for line in (ln.strip() for ln in doc.body.splitlines()):
             low = line.lower().rstrip(":")
             if low in ("duties", "कर्तव्य", "responsibilities"):
@@ -189,7 +274,12 @@ class LibrarianAgent:
                 section = "behavioural"
                 continue
             if not line.startswith(("-", "*", "•")):
-                continue
+                if converted and section and line and not line.endswith(":") and not _PAGE.match(line):
+                    line = f"- {line}"  # a line under a list heading in a converted file is an item
+                else:
+                    if converted and line.endswith(":"):
+                        section = ""  # another heading ends the list
+                    continue
             item = line.lstrip("-*• ").strip()
             if section == "behavioural":
                 hi, _, en = item.partition(" | ")
@@ -202,7 +292,7 @@ class LibrarianAgent:
             "posting_id": meta.get("posting_id") or _slug(meta.get("title_en", doc.doc_id)),
             "source": f"INGESTED from {doc.source}",
             "title_en": meta.get("title_en", doc.doc_id), "title_hi": meta.get("title_hi", ""),
-            "scheme": meta.get("scheme", ""), "jurisdiction": meta.get("jurisdiction", ""),
+            "scheme": meta.get("scheme", ""), "jurisdiction": self.ctx.glossary.jurisdiction(meta.get("jurisdiction", "")),
             "duties": duties, "behavioral": behavioural,
         }
         problems = []

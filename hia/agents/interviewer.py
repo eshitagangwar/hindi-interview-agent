@@ -11,6 +11,7 @@ from ..llm.base import FALLBACK_LABEL, validated
 from ..models import Question
 from ..tools.numbers import normalise
 from . import prompts
+from .clarifier import Clarifier
 from .context import RunContext
 from .verifier import CONCLUSION_ITEM
 
@@ -118,6 +119,53 @@ class InterviewerAgent:
             return CONFIRM
         claim = "; ".join(said)
         return (f"आपने कहा: {claim}। {CONFIRM[0]}", f"You said: {claim}. {CONFIRM[1]}")
+
+    # ---- clarification turns ------------------------------------------------
+    def clarify(self, q: Question, mode: str, message: str, asked_hi: str, asked_en: str) -> dict | None:
+        """The candidate's message, if it asks for clarification instead of answering:
+        {'reply_hi', 'reply_en', 'decided_by', 'request'}; else None (grade it as an answer).
+
+        The LLM never sees the reference answer, and any reply that states one of the
+        cited fact's figures or items is withheld (see agents/clarifier.py)."""
+        fact = self.ctx.bank.get(q.fact_id) if q.fact_id else None
+        numbers = [fact.value] if fact is not None and fact.value is not None else []
+        phrases = list(fact.items) if fact is not None else []
+        context = (f"job interview for a government field officer post (scheme: "
+                   f"{self.ctx.glossary.scheme_name(fact.scheme, 'en') if fact else 'a welfare scheme'})")
+        return Clarifier(self.ctx.llm, context, self.name).respond(
+            message, asked_hi, asked_en, self.simpler(q, mode, asked_hi, asked_en), numbers, phrases)
+
+    def simpler(self, q: Question, mode: str, asked_hi: str, asked_en: str) -> tuple[str, str]:
+        """A rule-based, simpler wording of what was just asked. Names the topic and the
+        kind of answer wanted; never the answer itself."""
+        if mode == "confirm":
+            return ("कोई बात नहीं। मैं बस यह पूछ रहा हूँ: क्या आपका उत्तर यही है, या आप उसे बदलना चाहते हैं?",
+                    "No problem. I am only asking: is that your answer, or would you like to change it?")
+        if mode != "question":  # a follow-up or repeat request: say it again, plainly
+            return f"कोई बात नहीं। मेरा सवाल था: {asked_hi}", f"No problem. My question was: {asked_en}"
+        if q.kind == "behavioral":
+            return (f"कोई बात नहीं। मान लीजिए यह स्थिति सच में आपके सामने है: {q.text_hi} "
+                    "एक-एक करके बताइए कि आप क्या करेंगे।",
+                    f"No problem. Imagine this situation is really in front of you: {q.text_en} "
+                    "Tell me step by step what you would do.")
+        spec = self._spec(q.topic)
+        fact = self.ctx.bank.get(q.fact_id) if q.fact_id else None
+        scheme_hi = self.ctx.glossary.scheme_name(fact.scheme, "hi") if fact else "इस योजना"
+        scheme_en = self.ctx.glossary.scheme_name(fact.scheme, "en") if fact else "this scheme"
+        label_hi, label_en = spec.get("label_hi", ""), spec.get("label_en", "")
+        if q.expected_eligible is not None or not label_hi:  # a scenario: its details matter, keep them
+            return (f"कोई बात नहीं, सवाल फिर से ध्यान से सुनिए: {q.text_hi}",
+                    f"No problem, please listen to the question again: {q.text_en}")
+        lead_hi, lead_en = "कोई बात नहीं, मैं सवाल आसान शब्दों में पूछता हूँ:", "No problem, let me ask it more simply:"
+        if q.answer_type == "number":
+            unit_hi, unit_en = _UNIT_ASK.get(spec.get("value_unit"), ("एक संख्या", "a number"))
+            return (f"{lead_hi} {scheme_hi} में {label_hi} कितनी है? बस {unit_hi} बताइए।",
+                    f"{lead_en} In the {scheme_en}, what is the {label_en}? Just give {unit_en}.")
+        if q.answer_type == "list":
+            return (f"{lead_hi} {scheme_hi} में {label_hi} कौन-कौन से हैं? बस उनके नाम बताइए।",
+                    f"{lead_en} In the {scheme_en}, which {label_en} are needed? Just name them.")
+        return (f"कोई बात नहीं, सवाल फिर से ध्यान से सुनिए: {q.text_hi}",
+                f"No problem, please listen to the question again: {q.text_en}")
 
     def translate(self, text_hi: str) -> str:
         if self.ctx.llm.name == "offline":

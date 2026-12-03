@@ -17,6 +17,7 @@ dependencies = ["langgraph>=1.2,<2"]
 [project.optional-dependencies]
 claude = ["anthropic>=2.14,<3"]
 openai = ["openai>=1.40"]
+documents = ["pymupdf>=1.24,<3", "pypdf>=7,<8"]   # PDF ingest (Word .docx needs nothing extra)
 dev = ["pytest>=8.0"]
 
 [project.scripts]
@@ -28,4 +29,7 @@ include = ["hia*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]   # so a bare `pytest` (not only `python -m pytest`) can import hia
-filterwarnings = ["ignore::DeprecationWarning:langsmith.*"]
+filterwarnings = [
+    "ignore::DeprecationWarning:langsmith.*",
+    "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",  # PyMuPDF's SWIG bindings on 3.12+
+]

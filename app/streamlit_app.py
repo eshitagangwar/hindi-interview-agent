@@ -2,8 +2,9 @@
 
     streamlit run app/streamlit_app.py      # from the project folder; opens http://127.0.0.1:8501
 
-Four tabs:
+Five tabs:
   * Interview      — chat with the agents; the agent trace updates live beside the chat
+  * General awareness — optional Hindi practice round (MILU / sample questions); never enters the fact bank
   * Pipeline       — run ingest → research → prepare, upload repository documents
   * Memory         — the fact bank, review queue and question sets
   * Eval & diagrams — full system vs one-way ablation, and the workflow diagrams
@@ -34,6 +35,7 @@ from hia.live import LiveInterview  # noqa: E402
 from hia.llm import PROVIDERS, get_llm  # noqa: E402
 from hia.tools.corpus import load_json, load_passages, load_postings  # noqa: E402
 from hia.tools.sources import LocalRepository  # noqa: E402
+from hia import discovery  # noqa: E402
 
 st.set_page_config(page_title="Hindi Interview Agents", page_icon="🗣️", layout="wide")
 
@@ -62,6 +64,11 @@ def make_ctx() -> RunContext:
 
 def all_postings(store: Path) -> list[dict]:
     return load_postings([DATA_DIR / "postings", corpus_dirs(store)[1]])
+
+
+def bold(text: str) -> str:
+    """Markdown bold per paragraph (one ** pair cannot span a blank line)."""
+    return "\n\n".join(f"**{p.strip()}**" for p in text.split("\n\n") if p.strip())
 
 
 def party(name: str) -> str:
@@ -103,7 +110,7 @@ def show_feed(messages, height: int = 600) -> None:
 def summary_block(ctx: RunContext) -> None:
     s = ctx.settings
     caps = {k: getattr(s, k) for k in ("max_research_attempts", "max_retrieval_queries", "max_draft_revisions",
-                                       "max_followups", "max_repeats")}
+                                       "max_followups", "max_repeats", "max_clarifications")}
     with st.expander("Coordination summary (who talked to whom, loops vs caps)"):
         st.code(ctx.bus.summary(caps), language=None)
 
@@ -118,11 +125,16 @@ with st.sidebar:
     st.text_input("Store folder (long-term memory)", key="store")
     st.selectbox("LLM provider", list(PROVIDERS), key="provider",
                  help="Keys go in .env (see .env.example). 'offline' runs on deterministic rules.")
+    st.session_state.setdefault("show_grading", False)
+    st.toggle("Show grading after each answer", key="show_grading",
+              help="Off (default): like a real panel, the candidate only sees the next question; verdicts "
+                   "appear in the final report. On: a ⚖️ note after each answer shows the Verifier's verdict "
+                   "and the Planner's choice (useful for demos). Correct answers are never shown mid-interview.")
     st.markdown("**Agents:** 📚 Librarian · 🔎 Researcher · 🔬 Verifier · 🧐 Critic · 🗂️ Curator · "
                 "🧭 Planner · 🎤 Interviewer · 👂 Reader (LLM)")
 
-tab_interview, tab_pipeline, tab_memory, tab_eval = st.tabs(
-    ["🎤 Interview", "🛠️ Pipeline", "🗄️ Memory", "📊 Eval & diagrams"])
+tab_interview, tab_aware, tab_pipeline, tab_memory, tab_eval = st.tabs(
+    ["🎤 Interview", "🧠 General awareness", "🛠️ Pipeline", "🗄️ Memory", "📊 Eval & diagrams"])
 store = Path(st.session_state.store)
 
 
@@ -142,8 +154,21 @@ with tab_interview:
         if not any(q.get("role") for q in qs):
             st.warning("This question set was prepared by an older version (no scenario probes for the "
                        "Planner). Re-run **Prepare** in the Pipeline tab to get adaptive interviewing.")
+        defaults = get_settings()
+        st.markdown("**Session**: Part 1 job policy questions, then Part 2 general awareness "
+                    "(scored separately, in its own report section).")
+        c1, c2, c3 = st.columns(3)
+        p1_min = c1.number_input("Part 1 minutes", 5, 60, defaults.interview_time_budget_s // 60, step=5)
+        p2_n = c2.number_input("Part 2 questions", 0, 10, defaults.awareness_questions,
+                               help="General-awareness questions after the job questions (0 = none).")
+        p2_min = c3.number_input("Part 2 minutes", 2, 30, defaults.awareness_time_budget_s // 60, step=1,
+                                 disabled=p2_n == 0)
+        st.caption(f"Up to **{p1_min + (p2_min if p2_n else 0)} minutes** in total.")
         if st.button("Start interview", type="primary"):
             ctx = make_ctx()
+            ctx.settings.interview_time_budget_s = int(p1_min * 60)
+            ctx.settings.awareness_questions = int(p2_n)
+            ctx.settings.awareness_time_budget_s = int(p2_min * 60)
             posting = next(p for p in ready if p["posting_id"] == pid)
             questions, not_asked = load_question_set(ctx, pid)
             live = LiveInterview(ctx, posting, questions, not_asked)
@@ -156,24 +181,28 @@ with tab_interview:
         left, right = st.columns([3, 2], gap="large")
         with left:
             st.subheader(live.posting["title_en"])
+            show_grading = st.session_state.get("show_grading", False)
             for entry in chat:
+                if entry.get("grading") and not show_grading:
+                    continue
                 with st.chat_message(entry["role"], avatar=entry.get("avatar")):
                     st.markdown(entry["text"])
             turn = live.current
             if turn is not None:
                 with st.chat_message("assistant", avatar="🎤"):
-                    st.markdown(f"**{turn.text_hi}**  \n*{turn.text_en}*")
-                    st.caption(f"{turn.qid} · {turn.mode}")
+                    st.markdown(f"{bold(turn.text_hi)}  \n*{turn.text_en}*")
+                    if show_grading:  # the mode ("followup", "confirm") would hint at the verdict
+                        st.caption(f"{turn.qid} · {turn.mode}")
                 answer = st.chat_input("उत्तर / your answer")
                 if answer is not None:
                     chat.append({"role": "assistant", "avatar": "🎤",
-                                 "text": f"**{turn.text_hi}**  \n*{turn.text_en}*"})
+                                 "text": f"{bold(turn.text_hi)}  \n*{turn.text_en}*"})
                     chat.append({"role": "user", "avatar": "🙋", "text": answer or "*(no answer)*"})
                     before = len(live.ctx.bus.messages)
                     live.answer(answer)
                     grades = [m for m in live.ctx.bus.messages[before:] if m.kind in ("grade", "next", "skip")]
                     if grades:
-                        chat.append({"role": "assistant", "avatar": "⚖️",
+                        chat.append({"role": "assistant", "avatar": "⚖️", "grading": True,
                                      "text": "\n".join(f"- {party(m.sender)}: {m.summary}" for m in grades)})
                     st.rerun()
                 if st.button("End interview now"):
@@ -193,9 +222,103 @@ with tab_interview:
         with right:
             st.subheader("Agents talking")
             st.caption("Every hand-off between agents, newest first. 🧭 = Planner's choice, ⚖️ = Verifier's grade.")
-            show_feed(live.ctx.bus.messages)
+            if show_grading or live.finished:
+                show_feed(live.ctx.bus.messages)
+            else:  # the feed carries the Verifier's grades, so it waits for the end like the report
+                st.info("Hidden while the interview runs, so the candidate cannot see how answers were "
+                        "graded. Turn on **Show grading after each answer** in the sidebar to watch live; "
+                        "it appears here anyway when the interview ends.")
             if live.finished:
                 summary_block(live.ctx)
+
+
+# ---- General awareness -----------------------------------------------------------------
+with tab_aware:
+    from hia import awareness as aw
+
+    rnd: aw.AwarenessRound | None = st.session_state.get("aw_round")
+    if rnd is None:
+        st.subheader("General awareness practice · सामान्य जानकारी अभ्यास")
+        st.caption("Optional practice round. Questions come from an exam benchmark, not verified circulars: "
+                   "they never enter the fact bank and never change a job interview report.")
+        bank_path = aw.default_bank_path(store)
+        bank = aw.load_bank(bank_path)
+        if bank_path == aw.SAMPLE_PATH:
+            st.info(f"Using the {len(bank)} hand-written sample questions. For ~thousands of real Hindi exam "
+                    f"questions, download [MILU]({aw.MILU_PAGE}): accept its terms on Hugging Face, put "
+                    "`HF_TOKEN=...` in `.env`, then click below.")
+        else:
+            st.success(f"MILU (AI4Bharat, CC-BY-4.0): {len(bank)} Hindi questions in `{bank_path}`")
+        if st.button("Download MILU questions" if bank_path == aw.SAMPLE_PATH else "Re-download MILU"):
+            import os
+            get_settings()  # loads .env
+            with st.spinner("Downloading MILU (Hindi) from Hugging Face…"):
+                try:
+                    path, counts = aw.fetch_milu(os.getenv("HF_TOKEN", "").strip(), store)
+                    st.success(f"Saved {sum(counts.values())} questions: "
+                               + ", ".join(f"{s} {n}" for s, n in sorted(counts.items())))
+                    st.rerun()
+                except aw.FetchError as exc:
+                    st.error(str(exc))
+        all_subjects = aw.subjects(bank)
+        chosen = st.multiselect("Subjects", all_subjects, default=all_subjects)
+        c1, c2 = st.columns(2)
+        n = c1.slider("Questions", 1, min(20, max(1, len(bank))), min(5, len(bank)))
+        show_opts = c2.toggle("Show options (multiple choice)", value=False,
+                              help="Off = answer in your own words, as in a spoken interview.")
+        if st.button("Start practice", type="primary", disabled=not chosen):
+            questions = aw.select(bank, n, chosen)
+            llm = get_llm(get_settings(st.session_state.provider).llm_provider)
+            st.session_state.aw_round = aw.AwarenessRound(questions, llm=llm, show_options=show_opts)
+            st.rerun()
+    else:
+        done = len(rnd.results)
+        st.progress(done / len(rnd.questions), text=f"{done} / {len(rnd.questions)} · score {rnd.score:g}")
+        def clarification_turns(turns: list[dict]) -> None:
+            for c in turns:
+                with st.chat_message("user", avatar="🙋"):
+                    st.markdown(c["request"])
+                with st.chat_message("assistant", avatar="💬"):
+                    st.markdown(f"{c['reply_hi']}  \n*{c['reply_en']}*")
+                    st.caption(f"clarification · not graded · by {c['decided_by']}")
+
+        for r in rnd.results:
+            with st.chat_message("assistant", avatar="🧠"):
+                st.markdown(f"**{r['question_hi']}**")
+            clarification_turns(r.get("clarifications", []))
+            with st.chat_message("user", avatar="🙋"):
+                st.markdown(r["answer"] or "*(no answer)*")
+            icon = {"correct": "🟢", "partially_correct": "🟡"}.get(r["verdict"], "🔴")
+            with st.chat_message("assistant", avatar="⚖️"):
+                st.markdown(f"{icon} **{aw.VERDICT_HI[r['verdict']]}** · सही उत्तर: **{r['key']}**  \n"
+                            f"{r['feedback_hi']}  \n*{r['feedback_en']}*")
+                st.caption(f"graded by {r['graded_by']} · {r['subject']} · {r['source']}")
+        q = rnd.current
+        if q is not None:
+            with st.chat_message("assistant", avatar="🧠"):
+                st.markdown(f"**{q.question_hi}**")
+                if rnd.show_options:
+                    st.markdown("\n".join(f"- ({aw.LETTERS_HI[i]}) {o}" for i, o in enumerate(q.options)))
+                st.caption(f"{done + 1} / {len(rnd.questions)} · {q.subject} · not sure what is asked? "
+                           "Say so ('समझ नहीं आया', 'X का मतलब?') and it will be explained")
+            clarification_turns(rnd.pending)
+            with st.form(f"aw_form_{done}_{len(rnd.pending)}", clear_on_submit=True):
+                text = st.text_input("उत्तर / your answer",
+                                     placeholder="क / ख / ग / घ, या उत्तर" if rnd.show_options else
+                                     "अपने शब्दों में उत्तर दें ('पता नहीं' भी चलेगा)")
+                if st.form_submit_button("Submit"):
+                    with st.spinner("Grading…"):
+                        rnd.answer(text)
+                    st.rerun()
+        else:
+            report = rnd.summary_md()
+            st.success(f"Finished: {rnd.score:g} / {len(rnd.questions)}")
+            st.download_button("Download summary (.md)", report, file_name="awareness_practice.md")
+            with st.expander("Summary"):
+                st.markdown(report)
+        if st.button("New practice round"):
+            st.session_state.pop("aw_round", None)
+            st.rerun()
 
 
 # ---- Pipeline --------------------------------------------------------------------------
@@ -204,33 +327,112 @@ with tab_pipeline:
     uploads = store / "uploads"
     c1, c2 = st.columns([2, 3])
     with c1:
-        source = st.radio("Repository", ["Sample repository (fictional, data/repository)",
-                                          "Real MGNREGA job + guidelines (data/repository/real)", "My uploads"],
-                          horizontal=False)
-        files = st.file_uploader("Add .txt / .md documents", type=["txt", "md"], accept_multiple_files=True)
-        if files:
+        my_uploads = "My uploads"
+
+        def save_uploads() -> None:
+            """Runs before the rerun, so it may switch the radio below to My uploads."""
+            saved = []
             uploads.mkdir(parents=True, exist_ok=True)
-            for f in files:
+            for f in st.session_state.get("ingest_files") or []:
                 name = Path(f.name).name  # never trust a client path
-                if re.fullmatch(r"[\w\-. ]+\.(txt|md)", name):
+                if re.fullmatch(r"[\w\-. ()]+\.(txt|md|pdf|docx|doc)", name, flags=re.I):
                     (uploads / name).write_bytes(f.getvalue())
-            st.caption(f"Saved to {uploads}")
+                    saved.append(name)
+            if saved:
+                st.session_state.ingest_source = my_uploads
+                st.session_state.ingest_saved = saved
+
+        st.session_state.setdefault("ingest_source", "Sample repository (fictional, data/repository)")
+        source = st.radio("Repository", ["Sample repository (fictional, data/repository)",
+                                          "Real MGNREGA job + guidelines (data/repository/real)", my_uploads],
+                          horizontal=False, key="ingest_source")
+        st.file_uploader("Add documents (.txt, .md, .pdf, .docx)",
+                         type=["txt", "md", "pdf", "docx", "doc"], accept_multiple_files=True,
+                         key="ingest_files", on_change=save_uploads,
+                         help="PDF and Word files are converted to text. Scanned (image-only) PDFs and "
+                              "old .doc files cannot be read yet; you will see why.")
+        if st.session_state.get("ingest_saved"):
+            names = st.session_state.ingest_saved
+            st.success(f"{len(names)} file(s) saved to My uploads: {', '.join(names)}. "
+                       "**My uploads** is selected; click **Run ingest**.")
+        if source == my_uploads and uploads.exists():
+            waiting = sorted(p.name for p in uploads.iterdir() if p.is_file())
+            st.caption(f"My uploads holds {len(waiting)} file(s). Files already catalogued unchanged are "
+                       "skipped automatically.")
+        st.checkbox("When a new job is added, search official websites for its circulars",
+                    key="discover_new", value=False,
+                    help="Only for job postings not already in the database. Searches .gov.in / .nic.in with "
+                         "Claude web search (needs the Claude provider; each search is a paid call) for the "
+                         "duties the fact bank cannot cover yet. Nothing is fetched until you approve it below.")
         if st.button("Run ingest", type="primary"):
             repo = (DATA_DIR / "repository" if source.startswith("Sample") else
                     DATA_DIR / "repository" / "real" if source.startswith("Real") else uploads)
             ctx = make_ctx()
-            docs = LocalRepository(repo).documents() if repo.exists() else []
+            local = LocalRepository(repo)
+            docs = local.documents() if repo.exists() else []
+            for name, reason in local.problems:
+                st.warning(f"**{name}** was not read: {reason}")
             if not docs:
-                st.warning(f"No .txt/.md documents in {repo}")
+                st.warning(f"No readable documents in {repo}")
             else:
                 curated = {load_json(p)["circular_id"] for p in (DATA_DIR / "circulars").glob("*.json")}
                 state = run_ingest(ctx, docs, curated)
+                st.session_state.ingest_saved = []
                 st.session_state.pipeline = ("Ingest", ctx, f"Catalogued {len(state['catalogued'])}, "
-                                             f"rejected {len(state['rejected'])}, skipped {len(state['skipped'])}")
+                                             f"rejected {len(state['rejected'])}, skipped {len(state['skipped'])}, "
+                                             f"duplicates {len(state.get('duplicates', []))}")
+                for dup in state.get("duplicates", []):
+                    st.info(f"**{dup['doc']}** not catalogued again: {dup['reason']}")
+                if st.session_state.get("discover_new"):
+                    search, why = discovery.search_provider(ctx)
+                    for posting in discovery.new_postings(state):
+                        found = discovery.discover(ctx, posting, search)
+                        if found.stopped == "web search is not available":
+                            st.warning(f"New job **{posting['posting_id']}**: no web search — {why}")
+                        st.session_state.setdefault("discovered", [])
+                        if posting["posting_id"] not in st.session_state.discovered:
+                            st.session_state.discovered.append(posting["posting_id"])
     with c2:
         st.markdown("The 📚 **Librarian** classifies each document: circulars go to research, job postings "
                     "become interviewable jobs, the rest is skipped. Documents with missing metadata are "
                     "rejected with the reason (front matter format: `data/repository/README.md`).")
+
+    for pid_found in st.session_state.get("discovered", []):
+        found = discovery.load(store, pid_found)
+        if found is None:
+            continue
+        with st.container(border=True):
+            st.markdown(f"**🌐 New job `{pid_found}`: related circulars on official websites**")
+            for g in found.gaps:
+                st.caption(f"Needs: {g['duty']} — {g['why']}")
+            if found.stopped:
+                st.info(f"No search: {found.stopped}")
+                continue
+            for prob in found.problems:
+                st.warning(f"Search problem: {prob}")
+            open_links = [c for c in found.candidates if c.status == "found" or c.status.startswith("not fetched")]
+            for c in found.candidates:
+                if c not in open_links:
+                    st.caption(f"✓ {c.title} — {c.url} ({c.status})")
+            if not open_links:
+                st.caption("No new links to approve.")
+                continue
+            picked = [c.url for i, c in enumerate(open_links)
+                      if st.checkbox(f"{c.title}  \n{c.url}" + (f"  \n“{c.snippet[:140]}”" if c.snippet else ""),
+                                     key=f"disc_{pid_found}_{i}")]
+            if st.button("Fetch approved links and ingest them", key=f"disc_go_{pid_found}", disabled=not picked):
+                ctx = make_ctx()
+                docs, found = discovery.fetch_approved(ctx, found, picked)
+                for c in found.candidates:
+                    if c.status.startswith("not fetched"):
+                        st.warning(f"{c.url}: {c.status}")
+                if docs:
+                    curated = {load_json(p)["circular_id"] for p in (DATA_DIR / "circulars").glob("*.json")}
+                    state = run_ingest(ctx, docs, curated)
+                    st.session_state.pipeline = ("Ingest (web)", ctx, f"Fetched {len(docs)}: catalogued "
+                                                 f"{len(state['catalogued'])}, rejected {len(state['rejected'])}"
+                                                 " — next, Run research, then Run prepare for this job")
+                st.rerun()
 
     st.divider()
     r1, r2 = st.columns(2)
@@ -351,6 +553,60 @@ with tab_eval:
             st.dataframe(data[["measure", "variant", "label", "pct"]].round(0), hide_index=True)
         st.caption("Coordination costs messages: the full system's extra checks and turns are what fix the cases "
                    "the one-way variant gets wrong. Full write-up: samples/eval_results.md")
+
+    st.divider()
+    st.subheader("Are the questions good? Question-quality audit")
+    st.caption("The Critic chose these questions, so its scores are not the proof. This audit checks each "
+               "question separately: linked to a job duty, answer written in the cited circular, no give-away, "
+               "asks one thing; simulated candidates graded by the real Verifier; optionally an independent LLM "
+               "judge (blind comparison with a generic question); and a rating sheet for human reviewers.")
+    from hia import quality
+    q_ready = [p for p in all_postings(store) if (store / f"questions_{p['posting_id']}.json").exists()]
+    if not q_ready:
+        st.info("No question sets yet. Run *Research* and *Prepare* in the Pipeline tab first.")
+    else:
+        qc1, qc2 = st.columns([3, 2])
+        q_pid = qc1.selectbox("Question set", [p["posting_id"] for p in q_ready], key="q_pid",
+                              format_func=lambda i: next(p["title_en"] for p in q_ready if p["posting_id"] == i))
+        use_judge = qc2.checkbox("Independent LLM judge", value=False,
+                                 disabled=st.session_state.provider == "offline",
+                                 help="About 2 LLM calls per question. Needs a provider other than 'offline'.")
+        if st.button("Audit question quality"):
+            with st.spinner("Auditing…"):
+                q_ctx = make_ctx()
+                q_posting = next(p for p in q_ready if p["posting_id"] == q_pid)
+                q_questions, q_not_asked = load_question_set(q_ctx, q_pid)
+                st.session_state.quality = (q_pid, quality.audit(q_ctx, q_posting, q_questions, q_not_asked,
+                                                                 use_judge=use_judge and q_ctx.llm.enabled))
+        if st.session_state.get("quality", (None,))[0] == q_pid:
+            q_res = st.session_state.quality[1]
+            h = quality.headline(q_res)
+            cols = st.columns(3)
+            cols[0].metric("Job duties with a question", f"{h['duties'][0]}/{h['duties'][1]}")
+            cols[1].metric("Answer in cited circular", f"{h['source'][0]}/{h['source'][1]}")
+            cols[2].metric("Separates prepared vs unprepared", f"{h['separates'][0]}/{h['separates'][1]}")
+            cols = st.columns(3)
+            cols[0].metric("No give-away", f"{h['no_giveaway'][0]}/{h['no_giveaway'][1]}")
+            cols[1].metric("Asks one thing", f"{h['one_thing'][0]}/{h['one_thing'][1]}")
+            if "judge" in h:
+                cols[2].metric("Judge prefers prepared (blind)",
+                               f"{h['pairs']['prepared']}/{sum(h['pairs'].values())}")
+                st.dataframe(pd.DataFrame([{"criterion": c, "judge mean (1-5)": round(v, 1),
+                                            "means": quality.CRITERIA_HELP[c]} for c, v in h["judge"].items()]),
+                             hide_index=True)
+            flags = quality.flagged(q_res)
+            for qid, msg in flags:
+                st.warning(f"**{qid}** — {msg}")
+            if not flags:
+                st.success("Nothing flagged.")
+            md = quality.render(q_res)
+            with st.expander("Full report (question by question)"):
+                st.markdown(md)
+            d1, d2 = st.columns(2)
+            d1.download_button("Download report (.md)", md, file_name=f"quality_{q_pid}.md")
+            sheet = quality.write_rating_sheet(q_res, store / "reports" / f"quality_{q_pid}_rating_sheet.csv")
+            d2.download_button("Rating sheet for human reviewers (.csv)", sheet.read_bytes(),
+                               file_name=sheet.name, mime="text/csv")
 
     st.divider()
     st.subheader("Workflow diagrams (generated from the LangGraph graphs)")

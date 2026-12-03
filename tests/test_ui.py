@@ -50,3 +50,29 @@ def test_eval_tab_renders_the_ablation_chart(tmp_path):
     click(at, "Run evaluation")
     assert not at.exception
     assert {m.label for m in at.metric} >= {"Messages, full system", "Messages, one-way"}
+
+
+def test_new_job_discovery_panel(tmp_path):
+    """Ingest the real MGNREGA job with the discovery box ticked (offline: says why there is no search),
+    then a saved search shows its links as checkboxes to approve."""
+    from hia import discovery
+    at = AppTest.from_file(APP, default_timeout=60)
+    at.session_state["store"] = str(tmp_path)
+    at.session_state["provider"] = "offline"
+    at.run()
+    at.radio(key="ingest_source").set_value("Real MGNREGA job + guidelines (data/repository/real)")
+    at.checkbox(key="discover_new").check()
+    click(at, "Run ingest")
+    assert not at.exception
+    new = at.session_state["discovered"]
+    assert new and any("no web search" in w.value and "LLM_PROVIDER=claude" in w.value for w in at.warning)
+
+    saved = discovery.Discovery(posting_id=new[0], gaps=[{"duty": "d", "topic": None, "why": "w"}],
+                                candidates=[discovery.Candidate(url="https://nrega.nic.in/c.pdf", title="C",
+                                                                query="q")])
+    discovery.save(tmp_path, saved)
+    at.run()
+    box = at.checkbox(key=f"disc_{new[0]}_0")
+    assert "https://nrega.nic.in/c.pdf" in box.label
+    go = next(b for b in at.button if b.label == "Fetch approved links and ingest them")
+    assert go.disabled  # nothing approved yet

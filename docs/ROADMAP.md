@@ -17,7 +17,7 @@
 | LLM answer understanding: Reader turns free-form answers into quoted claims, checked by the parser and vocabulary; Verifier grades exact words first, reading fills gaps | ✅ tested with fake LLMs; needs a key for real (`hia/agents/reader.py`) |
 | Workflow 0 ingest: Librarian catalogues a local repository (circulars → research, postings → interviewable jobs), with rule checks on metadata | ✅ working offline with front matter; LLM reads untagged documents (`hia/graphs/ingest.py`) |
 | Web research: fetch given URLs from official domains (https, `.gov.in`/`.nic.in` allowlist, redirect checks, HTML/PDF → text, provenance), cache them, ingest | ✅ working (`ingest --url` / `--url-file`, `hia/tools/sources.py::WebSource`) |
-| Web *search* (finding URLs automatically) | ⬜ next step 6: needs a search API key (`SearchProvider` stub) |
+| Web *search* (finding URLs automatically) | ✅ new jobs: Claude web search on official domains, human-approved (`hia/discovery.py`) |
 | Real-policy benchmark (10 official sources, 52 cited facts, 35 items / 119 labelled answers; `benchmark` command) | ✅ 53/61 rule-gradable answers correct (87%), 47/61 without supersession; 18 items need the LLM Reader |
 | Vector database (Chroma / FAISS) for the fact and question bank | ⬜ next step 4: TODO once the bank is large enough; today's keyword scan is exact at this size |
 | Live interview robustness: empty line = no answer (repeat); Ctrl-D / Ctrl-C keeps findings, records the question in progress as interrupted, lists the rest as not asked | ✅ working |
@@ -80,8 +80,8 @@
    search from Assignment 4 (angle → facts given → final question) with a 15-node budget.
 6. **Real data and web research:** `ingest --url` already fetches from an allowlist of
    official domains, keeps the URL and fetch date, and hands the text to the Librarian.
-   Next: a `SearchProvider` (search API key in `.env`) that finds candidate URLs for a
-   query and keeps only allowlisted results, and OCR for scanned PDFs.
+   Done: new-job discovery (`hia/discovery.py`) finds candidate URLs with Claude web search,
+   keeps only allowlisted results and fetches only approved ones. Next: OCR for scanned PDFs.
 
    With an LLM key the Librarian can then also turn real job listings into
    interviewable postings. Add PDF text extraction and OCR for scanned circulars.

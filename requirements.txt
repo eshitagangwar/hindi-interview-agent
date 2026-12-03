@@ -11,3 +11,6 @@ anthropic>=2.14,<3   # 2.14 is the first tested release with output_config + ser
 # openai>=1.40        # uncomment for LLM_PROVIDER=openai or any OpenAI-compatible server (not tested here)
 # Optional: PDF text for `ingest --url` (tested with pypdf 7.2.0); scanned PDFs still need OCR
 pypdf>=7,<8
+# PDF upload/ingest: PyMuPDF reads Hindi (Devanagari) far better than pypdf, which stays as the fallback.
+# Tested with pymupdf 2.2. Licence: AGPL-3.0 (fine for coursework; a closed commercial product needs Artifex's licence).
+pymupdf>=1.24,<3

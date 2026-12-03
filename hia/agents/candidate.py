@@ -22,6 +22,10 @@ class ScriptedCandidate:
         data = json.loads(path.read_text(encoding="utf-8"))
         self.candidate_id = data.get("candidate_id", path.stem)
         self._queues = {k: list(v) for k, v in data["answers"].items()}
+        # Part 2 of a session (general awareness) only if the file scripts answers for it.
+        self.takes_awareness = "general_awareness" in self._queues
+        # Which sample questions Part 2 asks (fixed, so the scripted answers fit them); see hia/session.py.
+        self.awareness_qids = list(data.get("awareness_qids", []))
 
     def respond(self, q: Question, mode: str, prompt_hi: str) -> tuple[str, float]:
         queue = self._queues.get(q.topic, [])

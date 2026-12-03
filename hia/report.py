@@ -162,6 +162,11 @@ def render_report(ctx: RunContext, posting: dict, candidate_id: str,
             lines += ["**Candidate said (Hindi, verbatim → English):**", ""]
             lines += [f"- “{hi}” → {en}" for hi, en in zip(f.answers_hi, f.translations_en)]
         lines.append("")
+        if f.clarifications:
+            lines += [f"**Asked for clarification ({len(f.clarifications)}×, not graded):**", ""]
+            lines += [f"- Candidate: “{c['request']}” → Interviewer ({c['decided_by']}): {c['reply_en']}"
+                      for c in f.clarifications]
+            lines.append("")
         fact = ctx.bank.get(f.fact_id) if f.kind == "factual" and f.verdict != "stale" else None
         if fact is not None:
             lines += [f"**Reference answer (rule in force):** {fact.display_value()} ({fact.unit})", "",
