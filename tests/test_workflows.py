@@ -64,6 +64,7 @@ def test_interview_verdicts(ctx, postings):
     run_research(ctx, load_passages(DATA_DIR / "circulars"))
     prep = run_prepare(ctx, postings["housing_field_officer"], list(postings.values()))
     candidate = ScriptedCandidate(DATA_DIR / "candidates" / "candidate_a_housing.json")
+    ctx.settings.confirm_answers = True  # this candidate's script includes a reply to a confirmation request
     state = run_interview(ctx, prep["questions"], candidate)
     verdicts = {f.topic: f.verdict for f in state["findings"]}
     assert verdicts == {

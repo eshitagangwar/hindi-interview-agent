@@ -69,7 +69,9 @@
       "label_hi": "वार्षिक आय सीमा",
       "hi": [
         "आय सीमा",
-        "वार्षिक आय"
+        "वार्षिक आय",
+        "annual income",
+        "annual family income"
       ],
       "en": [
         "household income",
@@ -90,7 +92,10 @@
       "label_en": "assistance amount",
       "label_hi": "सहायता राशि",
       "hi": [
-        "सहायता राशि"
+        "सहायता राशि",
+        "financial assistance",
+        "one-time assistance",
+        "grant of"
       ],
       "en": [
         "financial assistance",
@@ -130,7 +135,10 @@
       "hi": [
         "प्रति माह",
         "मासिक पेंशन",
-        "पेंशन राशि"
+        "पेंशन राशि",
+        "pension of",
+        "monthly pension",
+        "pension amount"
       ],
       "en": [
         "monthly pension",
@@ -148,7 +156,9 @@
       "label_en": "minimum age",
       "label_hi": "न्यूनतम आयु",
       "hi": [
-        "न्यूनतम आयु"
+        "न्यूनतम आयु",
+        "age of",
+        "minimum age"
       ],
       "en": [
         "minimum age",
@@ -170,7 +180,8 @@
       "hi": [
         "guaranteed wage employment",
         "रोज़गार की गारंटी",
-        "रोजगार की गारंटी"
+        "रोजगार की गारंटी",
+        "guaranteed employment"
       ],
       "weak_hi": [
         "work entitlement"
@@ -264,6 +275,12 @@
       "hi": "महात्मा गांधी राष्ट्रीय ग्रामीण रोज़गार गारंटी योजना (मनरेगा)",
       "en": "MGNREGA (Mahatma Gandhi National Rural Employment Guarantee scheme)",
       "provenance": "real"
+    },
+    "vbgramg": {
+      "hi": "विकसित भारत – रोज़गार और आजीविका गारंटी मिशन (ग्रामीण) (वीबी-जी राम जी)",
+      "en": "VB-G RAM G (Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin))",
+      "provenance": "real",
+      "note": "VB-G RAM G Act, 2025; replaced MGNREGA from 1 July 2026 (125 guaranteed days instead of 100)"
     }
   },
   "jurisdictions": {

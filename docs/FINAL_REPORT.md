@@ -128,10 +128,12 @@ I evaluated the system three ways. All results are **offline (rules only)**.
 
 | Measure | Full system | One-way |
 |---|---|---|
-| Final interview outcome matches the label | **32/34 (94%)** | 18/34 (53%) |
+| Final interview outcome matches the label | **28/34 (82%)** | 18/34 (53%) |
 | First-answer grade matches the label | 31/33 (94%) | 24/33 (73%) |
 | Fact bank matches gold facts (file order / reverse order) | 8/8 / 8/8 | 6/8 / 7/8 |
-| Messages on the bus (coordination cost) | 342 | 170 |
+| Messages on the bus (coordination cost) | 298 | 170 |
+
+The "do you confirm?" question after a doubted answer is now off by default, because it was repetitive and took time. With it on, the final outcome is 32/34 (94%) but the 34 cases take 60 candidate turns instead of 49; the 4 extra cases are candidates who corrected a slip when asked to confirm.
 
 The Critic rejected 5 of 11 drafts. Its reasons were "too generic" (5) and "reveals the answer" (1); one draft can fail both checks.
 

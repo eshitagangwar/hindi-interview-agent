@@ -1,0 +1,51 @@
+id,scheme,topic,gold,sentence,correct (y/n)
+MS2306-pension_amount,myScheme:Indira Gandhi National Vrdhavastha Pension Yojana,pension_amount,1000.0,Pension amount: ₹ 1000 /- per month.,
+MS3708-income_limit,myScheme:Kalakar Kritadnyata Nidhi: Lumpsum Grant,income_limit,25000.0,"The annual income of the family of the deceased artist (from all the sources) must be less than ₹25,000/- per annum.",
+MS1049-pension_amount,myScheme:Indira Gandhi National Disability Pension Scheme (Maharashtra),pension_amount,600.0,A monthly pension of ₹600/-.,
+MS1234-assistance_amount,myScheme:Samriddhi – Scheme for Scheduled Caste/Scheduled Tribe Students for Setting Start-Ups,assistance_amount,2000000.0,"Limited one-time financial assistance of ₹20,00,000/- is provided to the Institute.",
+MS2133-pension_amount,myScheme:Haryana Divyang Pension Scheme,pension_amount,3000.0,"Under this scheme, financial assistance of ₹3,000/- per month is provided as a pension to disabled persons with a minimum of 60% disability.",
+MS2386-income_limit,myScheme:Bharati Scheme for Education - Professional Education Course,income_limit,300000.0,"The annual family income of parents/guardians should not exceed ₹3,00,000/-.",
+MS1316-income_limit,myScheme:Pragati Scholarship (81 for Uttarakhand girl students (Diploma) and 50 for Graduation),income_limit,800000.0,"The applicant’s annual family income must not exceed ₹8,00,000/-.",
+MS1811-income_limit,myScheme:Food Bill Assistance,income_limit,450000.0,"The applicant’s annual family income must be ₹4,50,000/- or less.",
+MS2363-eligibility_age,myScheme:Pension Scheme - Folk Artist,eligibility_age,60.0,"The applicant's age should be 60 years or above. ",
+MS3999-assistance_amount,myScheme:New Generation Innovation Network,assistance_amount,1000000.0,"The host institute will be provided a one-time grant of ₹10 lakhs to set up the required infrastructure for the implementation of the scheme and also provide the following expenses:",
+MS251-assistance_amount,myScheme:Scheme of Financial Assistance for Dance and Drama Troupes/Associations,assistance_amount,2000.0,"Grant of ₹2,000/- given to the dance and drama troupes/associations.",
+MS1572-pension_amount,myScheme:Jai Johar (Old Age Pension) Scheme,pension_amount,1000.0,"A monthly pension of ₹1,000/- is transferred directly to the individual bank account of the beneficiary.",
+MS2254-income_limit,myScheme:Uttar Pradesh Mukhyamantri Bal Seva Yojana (Genearal),income_limit,300000.0,"The annual income of the family of all the categories of children should be less than  ₹3,00,000/- but the condition of income limit will not apply to those where both mother and father have died. **Institutional Children:**",
+MS422-pension_amount,myScheme:Samajik Sewa Bhatta Scheme,pension_amount,1500.0,"A monthly pension of ₹1,500/- is provided to traditional faith healers such as Dhami, Jhakri, Bijjuwa, Bhungthing, Mangpa, Phedengba, Paw, Baidang, Janapa, Yeba, Yema, Sambas, and Pheriwala.",
+MS4581-assistance_amount,myScheme:Pradhan Mantri Matsya Sampada Yojana (PMMSY-Inland): Backyard Ornamental Fish Rearing Unit - Gujarat,assistance_amount,300000.0,"This scheme provides financial assistance for setting up a Backyard Ornamental Fish Rearing Unit, with a project cost of ₹3,00,000/- per unit.",
+MS867-income_limit,myScheme:Supply of Sarees and Dhoties to Differently Abled Persons,income_limit,75000.0,"The annual income of the applicant should not exceed ₹ 75,000/- per annum.",
+MS1099-eligibility_age,myScheme:Kisan Samriddhi Yojana Jharkhand,eligibility_age,18.0,The applicant should be aged 18 years or above.,
+MS20-pension_amount,myScheme:Old Age Samman Allowance,pension_amount,3000.0,"Pension of ₹3,000/- per month.",
+MS4635-eligibility_age,myScheme:Sanctioning of Touch Phone to Hearing Challenged – Speech Impaired,eligibility_age,18.0,"The applicant's age should be 18 years and above. ",
+MS1121-income_limit,myScheme:Mukhyamantri Vishesh Yogyajan Swaraozgar Yojana,income_limit,200000.0,"The annual income of the applicant’s family should not exceed ₹2,00,000/- from all sources.",
+MS1642-assistance_amount,myScheme:Maternity Assistance Scheme (PBAOCWWB),assistance_amount,5000.0,"Financial Assistance of ₹5,000/- credited within 15 days through DBT.",
+MS590-assistance_amount,myScheme:Special Financial Assistance Scheme for Meritorious Students of the State for Preparation of Competitive Examinations,assistance_amount,50000.0,"A one-time grant of ₹50,000/- per candidate is provided to eligible candidate.",
+MS141-eligibility_age,myScheme:Widow Pension-West Bengal,eligibility_age,60.0,"The beneficiary should attain the age of 60 years or more.",
+MS1683-pension_amount,myScheme:Pension Scheme (HBOCWWB),pension_amount,3250.0,"Under this scheme, a registered construction worker is given a pension of ₹3,250/- per month after the age of 60 years.",
+MS2939-assistance_amount,myScheme:Marriage Assistance (A.B.O.C.W.W.B),assistance_amount,25000.0,"The financial assistance of ₹25,000/- shall be given to registered workers for the marriage of their children.",
+MS441-pension_amount,myScheme:Retired Sportsperson Pension Scheme,pension_amount,3000.0,"A Pension of ₹3,000/- per month.",
+MS327-pension_amount,myScheme:Indira Gandhi National Disabled Pension Scheme (Madhya Pradesh),pension_amount,600.0,The beneficiary will receive a monthly pension of ₹600/-.,
+MS412-pension_amount,myScheme:Indira Gandhi National Disability Pension Scheme (Punjab),pension_amount,500.0,Pension is Rs. 500/- per month (age 80 and above year),
+MS2356-eligibility_age,myScheme:Destitute Agricultural Labourers Pension Scheme,eligibility_age,20.0,The applicant should not be supported by a son or son's son aged 20 years or above.,
+MS3419-income_limit,"myScheme:Distance Education Scholarship–Scholarship For Disabled Students Pursuing Degree, PG Courses",income_limit,100000.0,"The annual family income of the student should not exceed ₹1,00,000/-.",
+MS178-pension_amount,myScheme:Pension Benefit (ANBOCWWB),pension_amount,1000.0,"Under the scheme, the registered construction worker, who has completed 55 years of age, is eligible for pension @ ₹1,000/- per month.",
+MS4007-assistance_amount,myScheme:The Prime Minister’s Awards for Excellence in Public Administration,assistance_amount,2000000.0,"Financial incentive of ₹20,00,000 per awardee.",
+MS3264-eligibility_age,myScheme:Scheme for the Welfare of Schedule Caste Families in Fisheries Sector: Subsidy on 1st Year Lease Money,eligibility_age,18.0,"The applicant's age should be 18 years or above.",
+MS270-assistance_amount,myScheme:Bharati Scheme for Education - Graduation,assistance_amount,15000.0,"Financial Assistance for the graduation student: ₹15,000/-.",
+MS729-income_limit,myScheme:Tailoring Training To Scheduled Caste & Backward Classes Widows/Destitute Women/Girls,income_limit,250000.0,The applicant's annual family income should be less than ₹2.5 lakhs.,
+MS3095-income_limit,myScheme:Mukhyamantri - Majhi Ladki Bahin Yojana,income_limit,250000.0,"The annual income of the applicant's family should not exceed ₹2,50,000/-. ",
+MS432-assistance_amount,myScheme:Sindhu Darshan Scheme,assistance_amount,15000.0,"One-time grant of ₹15,000/- per pilgrim.",
+MS941-income_limit,myScheme:SC/ST Pre Matric Scholarship - Uttar Pradesh,income_limit,250000.0,"Component 1: Beneficiaries' parents' annual income should not be more than ₹2,50,000/-.",
+MS3588-income_limit,myScheme:Zupda Vijlikaran Yojana,income_limit,150000.0,"The applicant's family annual income should not exceed ₹1,50,000/-.",
+MS761-assistance_amount,myScheme:Innovation In Science Pursuit For Inspired Research (INSPIRE) - Fellowship,assistance_amount,20000.0,"The limit of the contingency grant is ₹20,000/annum.",
+MS3545-assistance_amount,myScheme:Financial Assistance in Marriage of Women Workers or Daughters of Workers- Haryana Labour Welfare Board,assistance_amount,51000.0,"Under this scheme, financial assistance of ₹51,000/- is provided to the workers employed in the industrial and commercial establishments of Haryana state for the marriage of their daughters and to the working female workers for their own marriage in the form of Kanyadan.",
+MS738-assistance_amount,myScheme:Incentive For The Simple Marriage,assistance_amount,50000.0,"Financial Incentives: The scheme provides a financial incentive of Rs. 50,000.00 to eligible Simple Married Couples belonging to the SC community.",
+MS3059-eligibility_age,myScheme:Financial Assistance to Indigent Artistes,eligibility_age,50.0,"The applicant's age should be 50 years and above. ",
+MS289-assistance_amount,myScheme:Scheme for Funeral Assistance in Case of Death of Registered Construction Worker,assistance_amount,10000.0,"A one-time grant of ₹10,000/- is provided for the expenses of the funeral ceremony.",
+MS1699-income_limit,myScheme:Shilp Sampada Term Loan Scheme for Backward Classes- Haryana,income_limit,300000.0,"The applicant's annual family income should not exceed ₹3,00,000/- in rural and urban areas.",
+MS2250-assistance_amount,myScheme:Grant of Financial Assistance for Performance of Marriage of Poor Brides Living Below Poverty Line,assistance_amount,25000.0,"Financial assistance of ₹25,000 for marriage expenses.",
+MS665-income_limit,myScheme:Loan For Foreign Study (S.E.B.C.),income_limit,1000000.0,"The applicant's family annual income must be less than ₹10,00,000/- (Rupees Ten Lakh).",
+MS3607-income_limit,myScheme:Grant of Incentive for Marriage Between Differently Abled Person,income_limit,75000.0,"The applicant should have an annual income not exceeding ₹75,000/- per annum.",
+MS2135-eligibility_age,myScheme:Indira Gandhi National Disability Pension Scheme - Sikkim,eligibility_age,18.0,"The applicant should have attained the age of 18 years and above.",
+MS1616-pension_amount,myScheme:Pension to the Persons who lost 100% eye sight,pension_amount,2000.0,"Pension of ₹2,000/- per month.",

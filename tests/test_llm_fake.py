@@ -38,6 +38,8 @@ def _passage_text(user: str) -> str:
 def good_reply(user: str, schema: dict) -> dict:
     """A schema-valid, sensible reply for each agent's schema."""
     keys = set(schema["properties"])
+    if keys == {"topic", "reason"}:  # Curator, duty → topic: "none" keeps the plan equal to the offline run
+        return {"topic": "none", "reason": "no topic fits this duty"}
     if "topic" in keys:  # Researcher: pick the topic the passage terms support
         top = tied_top(topic_scores(GLOSSARY_TOPICS, _passage_text(user)))
         topic = top[0] if len(top) == 1 else "none"
@@ -58,6 +60,14 @@ def good_reply(user: str, schema: dict) -> dict:
         import re
         qid = re.search(r"would ask (\S+) \(", user).group(1)
         return {"qid": qid, "reason": "agree with the rules"}
+    if keys == {"phrase"}:  # Prober: no vague step to dig into
+        return {"phrase": ""}
+    if keys == {"wordings"}:  # Prober: one open wording and one that gives the answer away (pruned)
+        return {"wordings": [{"text_hi": "उसके बाद भी काम न मिले, तो आप आगे किससे बात करेंगे?",
+                              "text_en": "If there is still no work after that, whom would you speak to next?"},
+                             {"text_hi": "क्या आप शिकायत दर्ज करेंगे?", "text_en": "Would you file a complaint?"}]}
+    if keys == {"scores"}:  # Prober: rank the survivors
+        return {"scores": [4] * user.count("\n") }
     raise AssertionError(f"unexpected schema {keys}")
 
 
@@ -73,12 +83,24 @@ MALFORMED = {
     "figures": [{"figures": "250000"}, {"figures": [{"quote": "x", "value": "2 lakh", "role": "asserted"}]},
                 {"figures": [], "items": [], "conclusion": "maybe", "conclusion_quote": "", "hedged": False,
                  "hedge_quote": "", "dont_know": False}],
-    "qid": [{"qid": 7, "reason": ""}, {"reason": "no qid"}, {"qid": "Q-invented", "reason": "not allowed"}],
+    # (a well-formed reply naming an unknown qid is a planner check, tested in test_planner.py)
+    "qid": [{"qid": 7, "reason": ""}, {"reason": "no qid"}, {"qid": ["Q1"], "reason": "a list, not a qid"}],
+    "phrase": [{"phrase": 3}, {}, {"phrase": None}],
+    "wordings": [{"wordings": "x"}, {"wordings": [{"text_hi": 1}]}, {}],
+    "scores": [{"scores": "5"}, {"scores": ["a"]}, {}],
 }
 
 
+_SEEN: dict[tuple, int] = {}
+
+
 def malformed_reply(n: int, schema: dict):
-    """The n-th broken reply for this schema; every 4th one is not even a dict."""
+    """A broken reply for this schema; every 4th one is not even a dict.
+
+    Counted per schema (not per call), so adding LLM calls in one agent does not change
+    which broken reply another agent receives."""
+    sig = tuple(sorted(schema["properties"]))
+    n = _SEEN[sig] = _SEEN.get(sig, -1) + 1
     if n % 4 == 3:
         return ["not", "a", "dict"] if n % 8 == 3 else "plain text"
     key = next(k for k in MALFORMED if k in schema["properties"])
@@ -148,6 +170,7 @@ def run_all(ctx: RunContext) -> dict:
 
 
 def make_ctx(tmp_path: Path, llm: LLMClient) -> RunContext:
+    _SEEN.clear()  # each run starts the per-schema counters again
     return RunContext.create(Settings(), llm, MessageBus(), store_dir=tmp_path)
 
 
@@ -194,7 +217,8 @@ def test_schemas_meet_strict_mode_rules():
         if schema.get("type") == "array" and "items" in schema:
             check(schema["items"])
     for s in (prompts.RESEARCHER_SCHEMA, prompts.CURATOR_SCHEMA, prompts.CRITIC_SCHEMA,
-              prompts.GRADER_SCHEMA, prompts.TRANSLATOR_SCHEMA, prompts.READER_SCHEMA, prompts.PLANNER_SCHEMA):
+              prompts.GRADER_SCHEMA, prompts.TRANSLATOR_SCHEMA, prompts.READER_SCHEMA, prompts.PLANNER_SCHEMA,
+              prompts.PROBE_FOCUS_SCHEMA, prompts.PROBE_WORDINGS_SCHEMA, prompts.PROBE_RANK_SCHEMA):
         check(s)
 
 
@@ -205,7 +229,7 @@ def test_good_llm_runs_every_agent_and_is_credited(tmp_path, offline_run):
     ctx = make_ctx(tmp_path, llm)
     run = run_all(ctx)
     callers = {m.receiver for m in ctx.bus.messages if m.kind == "llm_call"}
-    assert callers == {"researcher", "curator", "critic", "verifier", "interviewer", "reader", "planner"}
+    assert callers == {"researcher", "curator", "critic", "verifier", "interviewer", "reader", "planner"}  # the Prober's search is off by default
     assert all(m.payload["ok"] for m in ctx.bus.messages if m.kind == "llm_call")
     assert llm.enabled and not llm.disabled_reason
     assert run["facts"] == offline_run["facts"]  # the LLM picked topics; the rules still checked figures

@@ -29,6 +29,7 @@ OWNER_STYLE = {
     "interviewer": "fill:#fce7f3,stroke:#be185d",
     "candidate": "fill:#ede9fe,stroke:#6d28d9,stroke-dasharray:4 2",
     "planner": "fill:#cffafe,stroke:#0e7490",
+    "prober": "fill:#fae8ff,stroke:#a21caf",
     "librarian": "fill:#e0e7ff,stroke:#4338ca",
     "controller": "fill:#f3f4f6,stroke:#6b7280",
 }
@@ -82,7 +83,8 @@ EDGE_LABELS = {
         ("plan", "stop"): "time budget spent",
         ("grade", "record"): "matched / recorded / after confirm",
         ("grade", "followup"): "missing / partial",
-        ("grade", "confirm"): "wrong / outdated / ambiguous / wrong item",
+        ("grade", "confirm"): "wrong / outdated / ambiguous / wrong item (if confirm_answers)",
+        ("grade", "probe"): "behavioural, checklist points unmentioned (Tree-of-Thoughts search)",
         ("grade", "repeat"): "low transcript confidence",
         ("grade", "clarify"): "candidate asks instead of answering",
         ("grade", "time_up"): "time budget spent",

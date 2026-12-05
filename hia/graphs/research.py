@@ -108,7 +108,8 @@ def build_research_graph(ctx: RunContext):
         if proposal is None:
             bus.send(researcher.name, controller, "skip", f"{p.pid}: no checkable fact", task=task, attempt=n)
             return {"proposal": None}
-        shown = (f"{_fmt(proposal['value'])} {proposal.get('unit', '')}".strip()
+        shown = ("(no figure found)" if proposal["kind"] == "number" and proposal["value"] is None else
+                 f"{_fmt(proposal['value'])} {proposal.get('unit', '')}".strip()
                  if proposal["kind"] == "number" else proposal["items"])
         note = f"attempt {state['attempt'] + 1}"
         if state["attempt"]:

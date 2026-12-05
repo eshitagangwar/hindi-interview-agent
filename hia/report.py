@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from .agents.context import RunContext
 from .agents.interviewer import NO_TRANSLATION_OFFLINE
 from .disclaimer import provenance, report_banner
+from .display import REPORT_LABEL
 from .models import Finding, Question
 
 _VERDICT_TEXT = {
@@ -60,7 +61,7 @@ def how_it_got_there(f: Finding, answer_type: str = "") -> str:
         return ""
     (_, first), rest = f.trail[0], f.trail[1:]
     if not rest:
-        return "first answer, no follow-up, confirmation or repeat (unprompted)"
+        return "first answer, no follow-up or repeat (unprompted)"
     parts, before = [f"first answer {_SHORT.get(first, first)}"], first
     for mode, verdict in rest:
         asked = _ASKED.get(mode, mode)
@@ -93,7 +94,8 @@ def render_report(ctx: RunContext, posting: dict, candidate_id: str,
     lines = [
         f"# Interview report — {posting['title_en']}",
         "",
-        f"Candidate: **{candidate_id}**{when} · LLM: `{ctx.llm.name}`{_llm_usage(ctx)}",
+        f"Candidate: **{candidate_id}**{when} · LLM: `{ctx.llm.name}`{_llm_usage(ctx)}"
+        f" · Questions shown in: {REPORT_LABEL.get(ctx.settings.interview_language, 'Hindi + English')}",
         "",
         report_banner(provenance({posting.get("scheme", "")} | {f.scheme for f in ctx.bank.all()
                                                                   if any(fd.fact_id == f.fact_id for fd in findings)},
@@ -101,7 +103,7 @@ def render_report(ctx: RunContext, posting: dict, candidate_id: str,
         "",
         "## Summary",
         "",
-        "*First answer* is the grade before any follow-up, confirmation or repeat; *Final* is what was "
+        "*First answer* is the grade before any follow-up or repeat; *Final* is what was "
         "recorded. A final \"correct\" that differs from the first answer was prompted (see each question).",
         "",
         "| Outcome | First answer | Final |",
@@ -167,6 +169,30 @@ def render_report(ctx: RunContext, posting: dict, candidate_id: str,
             lines += [f"- Candidate: “{c['request']}” → Interviewer ({c['decided_by']}): {c['reply_en']}"
                       for c in f.clarifications]
             lines.append("")
+        if f.probe and f.probe.get("strategy") == "fixed":
+            lines += [f"**Follow-up:** “{f.probe['text_hi']}” — {f.probe.get('text_en', '')} (the fixed open question; "
+                      "asked because checklist points were unmentioned)", ""]
+        elif f.probe:
+            p = f.probe
+            how = (f"probed “{p['target']}”" if p.get("target") else "no searched wording passed the checks, so the "
+                   "fixed follow-up was asked")
+            lines += [f"**Deeper follow-up** (Tree-of-Thoughts search, {p.get('decided_by', '')}): “{p['text_hi']}”"
+                      + (f" — {p['text_en']}" if p.get("text_en") else ""), "",
+                      f"*Why this one:* {how}; {len(p.get('options', []))} option(s) considered, "
+                      f"{len(p.get('rejected', []))} wording(s) rejected"
+                      + (f", backtracked {p['backtracks']}×" if p.get("backtracks") else "") + ".", ""]
+            for r in p.get("rejected", [])[:4]:
+                lines.append(f"- rejected “{r['text_hi']}” — {'; '.join(r['reasons'])}")
+            if p.get("rejected"):
+                lines.append("")
+        if f.checklist:
+            got, n = sum(c["covered"] for c in f.checklist), len(f.checklist)
+            lines += [f"**Checklist — covered {got} of {n} points** (a guide for the interviewer, not a score):", ""]
+            for c in f.checklist:
+                lines.append(f"- {'✅' if c['covered'] else '⬜'} {c['point']}"
+                             + (" *(after the follow-up)*" if c.get("prompted") else "")
+                             + (f" — {c['how']}: “{c['evidence']}”" if c["covered"] else " — not mentioned"))
+            lines += ["", "A point not mentioned is not an error: the candidate may know it and not have said it.", ""]
         fact = ctx.bank.get(f.fact_id) if f.kind == "factual" and f.verdict != "stale" else None
         if fact is not None:
             lines += [f"**Reference answer (rule in force):** {fact.display_value()} ({fact.unit})", "",

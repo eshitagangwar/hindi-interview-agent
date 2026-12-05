@@ -32,6 +32,7 @@ import csv
 import random
 import re
 import statistics
+import json
 from pathlib import Path
 from typing import Any
 
@@ -440,3 +441,49 @@ def summarise_ratings(paths: list[Path]) -> dict:
     allv = {c: [v for cs in per_q.values() for v in cs[c]] for c in CRITERIA}
     return {"raters": raters, "by_question": by_q,
             "mean": {c: statistics.mean(v) for c, v in allv.items() if v}}
+
+
+# ---- duty → topic matching (the first step of preparing a job) --------------------------------
+DUTY_CASES = Path(__file__).resolve().parents[1] / "data" / "eval" / "duty_topics.json"
+
+
+def duty_matching(ctx: RunContext, path: Path = DUTY_CASES) -> dict:
+    """Score the Curator's duty → topic step on hand-labelled duties.
+
+    Two columns: keywords only (the offline rules) and the full matcher (keywords, then the
+    LLM when no keyword matches). A null label means "no topic fits"; picking one is a stretch."""
+    from .agents.curator import CuratorAgent
+    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    curator, rows = CuratorAgent(ctx), []
+    for c in cases:
+        lowered = c["duty"].lower()
+        kw = max(((len(t), s["topic"]) for s in ctx.glossary.topics for t in s["en"] + s.get("hi", [])
+                  if t.lower() in lowered), default=(0, None))[1]
+        full, how = curator.match_duty(c["duty"])
+        rows.append({"duty": c["duty"], "want": c["topic"], "keywords": kw, "full": full, "how": how})
+
+    def tally(col: str) -> dict:
+        topic_rows = [r for r in rows if r["want"]]
+        return {"correct": sum(r[col] == r["want"] for r in rows), "total": len(rows),
+                "covered": sum(r[col] == r["want"] for r in topic_rows), "with_topic": len(topic_rows),
+                "stretched": sum(r[col] is not None and r[col] != r["want"] for r in rows)}
+
+    return {"rows": rows, "keywords": tally("keywords"), "full": tally("full"), "llm": ctx.llm.name}
+
+
+def render_duty_matching(result: dict) -> str:
+    k, f = result["keywords"], result["full"]
+    lines = ["# Duty → topic matching", "",
+             f"{k['total']} hand-labelled duties (`data/eval/duty_topics.json`), worded as real job ads word "
+             f"them; {k['total'] - k['with_topic']} have no fitting topic.", "",
+             "| Matcher | Correct | Duties with a topic found | Wrong topic picked |", "|---|---|---|---|",
+             f"| Keywords only (offline) | {k['correct']}/{k['total']} | {k['covered']}/{k['with_topic']} | "
+             f"{k['stretched']} |",
+             f"| Keywords + {result['llm']} | {f['correct']}/{f['total']} | {f['covered']}/{f['with_topic']} | "
+             f"{f['stretched']} |", "",
+             "| Duty | Expected | Keywords | Keywords + LLM | How |", "|---|---|---|---|---|"]
+    for r in result["rows"]:
+        mark = "" if r["full"] == r["want"] else " ✗"
+        lines.append(f"| {r['duty']} | {r['want'] or '—'} | {r['keywords'] or '—'} | {r['full'] or '—'}{mark} | "
+                     f"{r['how']} |")
+    return "\n".join(lines) + "\n"

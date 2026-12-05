@@ -1,0 +1,33 @@
+{
+  "_comment": "Job duties worded as real advertisements word them (not the glossary's phrasing), each labelled with the glossary topic a field officer needs to perform it, or null when no topic fits. Used by `python -m hia.cli duties` to measure duty → topic matching: keywords only vs keywords + LLM. Hand-labelled for this capstone; the null cases check that the matcher does not stretch.",
+  "cases": [
+    {"duty": "Check that applicants are old enough to qualify for the pension", "topic": "eligibility_age"},
+    {"duty": "Confirm the age of elderly applicants before approving their pension", "topic": "eligibility_age"},
+    {"duty": "Tell beneficiaries how much pension they will receive every month", "topic": "pension_amount"},
+    {"duty": "Inform pensioners about the amount credited to them each month", "topic": "pension_amount"},
+    {"duty": "Assess whether a family's annual earnings are below the permitted ceiling", "topic": "income_limit"},
+    {"duty": "Screen applicants on the basis of family earnings", "topic": "income_limit"},
+    {"duty": "Ensure each application carries the supporting certificates", "topic": "required_documents"},
+    {"duty": "Scrutinise the papers submitted with each application", "topic": "required_documents"},
+    {"duty": "Explain to families how much money they get to build a house", "topic": "assistance_amount"},
+    {"duty": "Brief beneficiaries on the subsidy released for house construction", "topic": "assistance_amount"},
+    {"duty": "Make sure forms reach the block office before the last date", "topic": "application_window_days"},
+    {"duty": "Track deadlines for submitting housing applications", "topic": "application_window_days"},
+    {"duty": "Make households aware of their entitlement to 100 days of wage work a year", "topic": "guaranteed_days"},
+    {"duty": "Explain the annual work entitlement of rural households under the Act", "topic": "guaranteed_days"},
+    {"duty": "Ensure work is allotted within the prescribed period after a demand is made", "topic": "work_provision_days"},
+    {"duty": "Arrange employment for workers soon after they ask for it", "topic": "work_provision_days"},
+    {"duty": "Enrol households and hand over their employment cards on time", "topic": "job_card_issue_days"},
+    {"duty": "Process registration requests and distribute worker cards", "topic": "job_card_issue_days"},
+    {"duty": "Help labourers apply for at least two weeks of work at a stretch", "topic": "minimum_work_days"},
+    {"duty": "पेंशन के आवेदकों की न्यूनतम आयु की जाँच करना", "topic": "eligibility_age"},
+    {"duty": "लाभार्थियों को मासिक पेंशन की जानकारी देना", "topic": "pension_amount"},
+    {"duty": "15 दिन के भीतर जॉब कार्ड जारी करना", "topic": "job_card_issue_days"},
+    {"duty": "Handle citizen grievances about delays", "topic": null},
+    {"duty": "Maintain muster rolls at the worksite", "topic": null},
+    {"duty": "Organise social audits in the gram sabha", "topic": null},
+    {"duty": "Prepare monthly progress reports for the block office", "topic": null},
+    {"duty": "Upload geo-tagged photos of houses at each construction stage", "topic": null},
+    {"duty": "Coordinate with bank officials for timely payment of wages", "topic": null}
+  ]
+}

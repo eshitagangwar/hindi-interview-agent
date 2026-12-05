@@ -189,9 +189,11 @@ def test_missing_and_wrong(ctx):
 
 
 def test_interview_graph_routes_ambiguous_to_confirm(ctx):
-    """A hedged answer gets one confirmation request, then is recorded."""
+    """With confirm_answers on, a hedged answer gets one confirmation request, then is recorded."""
     from hia.graphs.interview import run_interview
     from hia.models import Question
+
+    ctx.settings.confirm_answers = True
 
     ctx.bank_writer("research_controller").add(CURRENT)
 

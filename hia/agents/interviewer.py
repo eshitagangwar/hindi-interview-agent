@@ -73,6 +73,9 @@ class InterviewerAgent:
             return self.followup(q, memory.get("grade") or {}, memory.get("matched") or [])
         if mode == "confirm":
             return self.confirm(q, memory.get("grade") or {})
+        if mode == "probe":  # chosen by the Prober's search (agents/prober.py)
+            probe = memory.get("probe") or {}
+            return probe.get("text_hi", ""), probe.get("text_en", "")
         return REPEAT
 
     # ---- follow-ups that use memory ----------------------------------------

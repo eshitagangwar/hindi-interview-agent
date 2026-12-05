@@ -1,0 +1,33 @@
+---
+type: posting
+posting_id: gram_rozgar_sahayak_bhopalpatnam_2026
+scheme: vbgramg
+jurisdiction: India   # the 125-day guarantee is national; the post itself is in Bhopalpatnam block, Bijapur district, Chhattisgarh
+title_en: Gram Rozgar Sahayak — VB-G RAM G, Janpad Panchayat Bhopalpatnam, Bijapur, Chhattisgarh (REAL notice, Nov 2026; duties compiled)
+title_hi: ग्राम रोज़गार सहायक — वीबी-जी राम जी, जनपद पंचायत भोपालपटनम
+source_url: https://govtjobsalert.in/bhopalpatnam-gram-rozgar-sahayak-recruitment-2026/
+---
+WHAT IS REAL AND WHAT IS COMPILED (read before using this in a demo or report).
+REAL, from the advertisement of the Office of the Chief Executive Officer, Janpad Panchayat Bhopalpatnam,
+dated 06 November 2026 (read through the job site above; the official Hindi notice is a PDF, and PDF
+reading is switched off in this project): 14 posts of Gram Rozgar Sahayak under the VB-G RAM G mission,
+one per Gram Panchayat; consolidated honorarium Rs 9,960 per month; one-year contract; age 21 to 35 on
+01 July 2026; 12th pass (10th pass for ST/SC); resident of the same Gram Panchayat; merit list of 100
+marks (70 education, 15 experience, 15 computer diploma); last date 30 November 2026 (now closed).
+COMPILED: the notice lists no duties. The duties below are what the post implements under the VB-G RAM G
+Act, 2025, which replaced MGNREGA from 1 July 2026, taken from the Rural Development Department,
+Government of Haryana page on the Act (https://haryanarural.gov.in/vbgramg/), plus the record keeping and
+registration work of a village employment assistant. They are not quoted from the notice.
+Duties:
+- Explain the guaranteed days of employment under the new Act to rural households
+- Register households and issue job cards
+- Make sure work is provided on time after a household applies for work
+- Inform workers of the agricultural-season break announced by the state government
+- Handle unemployment allowance claims when work is not provided
+- Maintain muster rolls and support the weekly public disclosure and social audit
+Behavioural:
+- अगर कोई मज़दूर कहे कि मनरेगा में तो 100 दिन मिलते थे, अब नए क़ानून में कितने मिलेंगे और काम कब मिलेगा, तो आप उसे कैसे समझाएँगे? | If a worker says MGNREGA gave 100 days and asks how many the new law gives and when work will come, how would you explain it?
++ Says the new law guarantees {value} days a year | rule: guaranteed_days | keywords: एक सौ पच्चीस; 125 days
++ Says MGNREGA was replaced by the new law (from 1 July 2026) | keywords: 1 जुलाई; जगह; बदल; replaced; july; jagah
++ Explains how to ask for work (application at the Gram Panchayat) | keywords: आवेदन; ग्राम पंचायत; पंचायत; apply; application; panchayat
++ Says work comes within a fixed time, or an allowance is paid | keywords: पंद्रह दिन; 15 दिन; भत्ता; allowance; 15 days; bhatta

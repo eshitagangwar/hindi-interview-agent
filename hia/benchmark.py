@@ -38,7 +38,8 @@ from .models import Fact
 
 BENCH = DATA_DIR / "benchmark" / "real_policy_v1.json"
 LABEL_TO_VERDICT = {"correct": "matched", "correct_number_words": "matched", "outdated": "outdated",
-                    "wrong": "wrong", "partial": "partial", "missing": "missing", "hedged": "ambiguous"}
+                    "wrong": "wrong", "partial": "partial", "missing": "missing", "hedged": "ambiguous",
+                    "correct_romanised": "matched", "hedged_romanised": "ambiguous"}
 _PLAIN_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
 
@@ -89,11 +90,24 @@ def run_benchmark(path: Path = BENCH, llm: LLMClient | None = None) -> dict:
                 continue
             full = verifier.grade(fact, history, a["text"], [], question_hi=item.get("question_hi", ""))["verdict"]
             plain = verifier.grade(fact, [], a["text"], [], question_hi=item.get("question_hi", ""))["verdict"]
+            typed = _without_romanised(verifier, fact, history, a["text"], item) if "romanised" in a["label"] else None
             rows.append({"item": item["id"], "scheme": item["scheme"], "topic": item["topic"], "label": a["label"],
                          "want": want, "full": full, "no_history": plain, "text": a["text"],
-                         "reference": fact.display_value(), "has_history": bool(history)})
+                         "reference": fact.display_value(), "has_history": bool(history), "no_romanised": typed})
     return {"rows": rows, "skipped": skipped, "llm": ctx.llm.name, "sources": data["sources"],
-            "n_items": len(data["benchmark"]), "n_facts": len(data["facts"]), "caveats": data.get("caveats", [])}
+            "n_items": len(data["benchmark"]), "n_facts": len(data["facts"]), "caveats": data.get("caveats", []),
+            "title": data.get("title"), "blurb": data.get("blurb"), "scope": data.get("scope")}
+
+
+def _without_romanised(verifier, fact, history, text, item) -> str:
+    """The verdict if romanised Hindi were not converted (the ablation for that feature)."""
+    from .agents import verifier as vmod
+    real = vmod.to_devanagari
+    vmod.to_devanagari = lambda t: t
+    try:
+        return verifier.grade(fact, history, text, [], question_hi=item.get("question_hi", ""))["verdict"]
+    finally:
+        vmod.to_devanagari = real
 
 
 def _acc(rows: list[dict], key: str) -> tuple[int, int]:
@@ -108,11 +122,13 @@ def render(r: dict) -> str:
     for x in rows:
         by_label[x["label"]].append(x)
     out = [
-        "# Benchmark on real policy documents (v1)", "",
-        "> Built from **real, public Indian government documents** (PMAY-G, NSAP, MGNREGA): see "
-        "`data/benchmark/README.md`. An AI research agent collected the facts and confirmed each one against "
-        "the fetched page; many pages were read from Internet Archive snapshots. The Hindi questions and "
-        "sample answers are translations, not official text. Benchmarking only; not legal advice.", "",
+        f"# {r.get('title') or 'Benchmark on real policy documents (v1)'}", "",
+        "> " + (r.get("blurb") or
+                "Built from **real, public Indian government documents** (PMAY-G, NSAP, MGNREGA): see "
+                "`data/benchmark/README.md`. An AI research agent collected the facts and confirmed each one "
+                "against the fetched page; many pages were read from Internet Archive snapshots. The Hindi "
+                "questions and sample answers are translations, not official text. Benchmarking only; not "
+                "legal advice."), "",
         f"LLM: `{r['llm']}` · {r['n_items']} items, {r['n_facts']} facts, "
         f"{len(r['sources'])} sources ({sum(bool(s.get('fetched_ok')) for s in r['sources'])} read successfully).", "",
         "## Headline", "",
@@ -123,18 +139,26 @@ def render(r: dict) -> str:
         f"({sum(s['answers'] for s in r['skipped'])} sample answers) |",
         f"| All labelled answers graded correctly (gradable or not) | {ok}/{n + sum(s['answers'] for s in r['skipped'])} "
         f"({100*ok/max(n + sum(s['answers'] for s in r['skipped']),1):.0f}%) |", "",
+        r.get("scope") or
         "Scope: this benchmark tests **only the Verifier** (the real facts are handed to it directly; research "
         "and prepare do not run on this data). The labels were written by the same AI research agent that "
         "collected the facts, not by an independent reviewer, and some grader errors were fixed against these "
         "cases, so treat it as a **development set**. All results are offline rules.", "",
         "## By label", "", "| Label | Correct (full) | Correct (no history) |", "|---|---|---|",
     ]
-    for label in ("correct", "correct_number_words", "outdated", "wrong", "hedged", "missing", "partial"):
+    for label in ("correct", "correct_number_words", "correct_romanised", "outdated", "wrong", "hedged",
+                  "hedged_romanised", "missing", "partial"):
         xs = by_label.get(label, [])
         if xs:
             a, m = _acc(xs, "full")
             b, _ = _acc(xs, "no_history")
             out.append(f"| {label} | {a}/{m} | {b}/{m} |")
+    rom = [x for x in rows if x.get("no_romanised")]
+    if rom:
+        a, m = _acc(rom, "full")
+        b, _ = _acc(rom, "no_romanised")
+        out += ["", f"Romanised Hindi answers (“do lakh pachas hazaar rupaye”, “shayad 3000 rupaye”): **{a}/{m}** "
+                    f"graded correctly; {b}/{m} without the romanised reading (`hia/tools/romanised.py`)."]
     conf = Counter((x["want"], x["full"]) for x in rows)
     verdicts = ["matched", "outdated", "wrong", "ambiguous", "missing", "partial"]
     out += ["", "## Confusion (full system)", "", "| label ↓ / got → | " + " | ".join(verdicts) + " |",
@@ -146,8 +170,10 @@ def render(r: dict) -> str:
     errors = [x for x in rows if x["full"] != x["want"]]
     out += ["", f"## Errors ({len(errors)}) — each one is a concrete improvement target", ""]
     out += [f"- `{x['item']}` {x['scheme']} · {x['topic']} — label **{x['label']}**, got **{x['full']}** "
-            f"(reference {x['reference']}): “{x['text']}”" for x in errors] or ["- none"]
+            f"(reference {x['reference']}): “{x['text']}”" for x in errors[:60]] or ["- none"]
+    if len(errors) > 60:
+        out.append(f"- … and {len(errors) - 60} more")
     out += ["", "## Not rule-gradable yet", ""]
     out += [f"- `{s['id']}` {s['topic']} ({s['answers']} answers): {s['why']}" for s in r["skipped"]]
-    out += ["", "## Caveats from the research agent", ""] + [f"- {c}" for c in r["caveats"]]
+    out += ["", "## Caveats", ""] + [f"- {c}" for c in r["caveats"]]
     return "\n".join(out) + "\n"

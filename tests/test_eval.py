@@ -56,8 +56,15 @@ def test_candidate_says_it_knows_no_more_when_turns_run_out():
 def test_full_system_beats_the_one_way_ablation(result):
     full, one_way = result["interview"]["full"], result["interview"]["one-way"]
     assert full["n"] == one_way["n"] == len(ev.load_cases())
-    assert full["accuracy"] >= 0.85
+    assert full["accuracy"] >= 0.8
     assert full["accuracy"] - one_way["accuracy"] >= 0.2
+
+
+def test_the_optional_confirmation_turn_trades_time_for_self_corrections(result):
+    """Off by default: fewer turns. On: candidates can correct a slip, so more outcomes match."""
+    full, confirm = result["interview"]["full"], result["interview"]["full_confirm"]
+    assert confirm["accuracy"] >= 0.9 and confirm["correct"] > full["correct"]
+    assert result["turns"]["full"] < result["turns"]["full_confirm"]
 
 
 def test_grader_accuracy_and_confusion_add_up(result):
@@ -98,9 +105,9 @@ def test_one_way_errors_are_attributed(result):
 
 def test_a_cause_is_only_listed_if_restoring_it_alone_fixes_the_case(result):
     by_id = {r["id"]: r for r in result["cases"]}
-    # c11 answers ₹1,00,000 and corrects itself to ₹1,20,000 after a confirmation request: with the
-    # one-way bank's press-note reference, the extra turn alone is not enough, nor is the reference alone.
-    assert by_id["c11"]["one_way_causes"] == [ev.CAUSE_SEVERAL]
+    # c11 answers ₹1,00,000 and corrects itself to ₹1,20,000 only when asked to confirm, a turn that is
+    # off by default: so it is put down to the confirmation question, not to the grader.
+    assert by_id["c11"]["one_way_causes"] == [ev.CAUSE_CONFIRM]
     # An outdated answer is fixed by the superseded history alone.
     outdated = [r for r in result["cases"] if r["final_label"] == "outdated"]
     assert outdated and all(ev.CAUSE_HISTORY in r["one_way_causes"] for r in outdated)

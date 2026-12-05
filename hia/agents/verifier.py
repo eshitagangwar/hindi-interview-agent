@@ -22,6 +22,7 @@ import re
 from ..llm.base import RULES_LABEL, validated
 from ..models import Fact, Passage
 from ..tools.numbers import FIGURE_KINDS, clause_at, is_hedged, normalise, parse_numbers, values
+from ..tools.romanised import to_devanagari
 from . import prompts
 from .context import RunContext
 from .researcher import tied_top, topic_scores, unit_fits
@@ -95,7 +96,7 @@ def expected_conclusion(question_hi: str, limit: float | None, rule: str | None)
 
 
 def is_non_answer(answer: str) -> bool:
-    text = normalise(answer).lower()
+    text = normalise(to_devanagari(answer)).lower()
     return not text.strip(" ।.") or any(p in text for p in _DONT_KNOW)
 
 
@@ -118,7 +119,9 @@ def _same(a: float | None, b: float | None) -> bool:
     return a is not None and b is not None and abs(a - b) < 0.5
 
 
-def _fmt(v: float) -> str:
+def _fmt(v: float | None) -> str:
+    if v is None:  # the Researcher picked a number topic but found no figure; the Verifier rejects it
+        return "(no figure found)"
     return f"{v:,.0f}" if float(v).is_integer() else str(v)
 
 
@@ -253,6 +256,14 @@ class VerifierAgent:
             The candidate's पात्र / पात्र नहीं is graded as a second item.
         """
         earlier = earlier or {}
+        typed, answer = answer, to_devanagari(answer)  # "dhai lakh rupaye" → "ढाई लाख रुपये"
+        result = self._grade(fact, superseded, answer, matched_so_far, question_hi, earlier, expected_eligible)
+        if answer != typed:
+            result["read_as"] = answer  # shown in the trace and report: how a romanised answer was read
+        return result
+
+    def _grade(self, fact: Fact, superseded: list[Fact], answer: str, matched_so_far: list[str],
+               question_hi: str, earlier: dict, expected_eligible: bool | None) -> dict:
         if fact.kind == "list":
             return self._grade_list(fact, answer, matched_so_far, earlier)
         figure = self._grade_number(fact, superseded, answer, question_hi, earlier.get("figure"))

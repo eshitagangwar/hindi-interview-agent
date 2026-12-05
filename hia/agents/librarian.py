@@ -263,6 +263,8 @@ class LibrarianAgent:
         return problems
 
     def posting(self, doc: RawDocument, meta: dict) -> tuple[dict | None, list[str]]:
+        """A job file: Duties, then Behavioural questions ("- हिंदी | English"); a "+" line under a
+        behavioural question adds a checklist point: "+ point | keywords: a; b; c | rule: topic"."""
         duties, behavioural, section = [], [], ""
         converted = doc.meta.get("_format") in ("pdf", "docx")  # bullets may have been pictures, not text
         for line in (ln.strip() for ln in doc.body.splitlines()):
@@ -272,6 +274,9 @@ class LibrarianAgent:
                 continue
             if low in ("behavioural", "behavioral", "situational", "परिस्थिति"):
                 section = "behavioural"
+                continue
+            if line.startswith("+") and section == "behavioural" and behavioural:
+                behavioural[-1].setdefault("checklist", []).append(_checklist_point(line[1:]))
                 continue
             if not line.startswith(("-", "*", "•")):
                 if converted and section and line and not line.endswith(":") and not _PAGE.match(line):
@@ -301,3 +306,17 @@ class LibrarianAgent:
         if not duties:
             problems.append("no duties found (list them as '- ...' lines under 'Duties:')")
         return record, problems
+
+
+def _checklist_point(text: str) -> dict:
+    """"Says the worker gets an allowance | keywords: भत्ता; allowance | rule: guaranteed_days" → a point."""
+    head, *rest = [p.strip() for p in text.split("|")]
+    point: dict = {"point": head}
+    for part in rest:
+        key, _, val = part.partition(":")
+        key = key.strip().lower()
+        if key in ("keywords", "keyword", "शब्द"):
+            point["keywords"] = [k.strip() for k in val.split(";") if k.strip()]
+        elif key in ("rule", "topic"):
+            point["topic"] = val.strip()
+    return point

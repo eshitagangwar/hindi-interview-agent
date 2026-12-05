@@ -12,3 +12,7 @@ Duties:
 - Check required documents before forwarding applications
 Behavioural:
 - अगर कोई परिवार दूसरी किस्त देर से मिलने की शिकायत करे, तो आप क्या करेंगे? | If a family complains that the second instalment is late, what would you do?
++ Checks the construction stage (inspection / geo-tagged photo) | keywords: निरीक्षण; जियो; फोटो; inspection; geo; photo; nirikshan
++ Checks the payment status (bank account, Aadhaar link) | keywords: बैंक; खाता; आधार; pfms; bank; account; khata
++ Records the complaint and escalates to the block office | keywords: शिकायत; ब्लॉक; complaint; block; shikayat
++ Keeps the family informed of when to follow up | keywords: सूचित; बताऊँगा; बताऊंगा; inform; follow up; update; bataunga

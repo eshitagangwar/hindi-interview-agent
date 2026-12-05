@@ -43,11 +43,11 @@ def test_a_full_chat_interview_ends_with_a_report(tmp_path):
 def test_ending_early_keeps_findings_and_lists_the_rest(tmp_path):
     s = session(tmp_path)
     s.wait_for_turn()
-    s.answer("सीमा दो लाख है")      # outdated → confirm request
+    s.answer("सीमा दो लाख है")      # outdated → recorded at once; the next question is asked
     s.end()
     assert s.finished and not s.error
-    [f] = s.state["findings"]
-    assert f.verdict == "outdated"
+    f = s.state["findings"][0]
+    assert f.verdict == "outdated" and f.confirms == 0
     assert s.state["not_asked"] and "candidate ended the session" in s.report
 
 
