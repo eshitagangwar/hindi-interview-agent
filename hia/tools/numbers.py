@@ -225,9 +225,9 @@ def _atoms(text: str, masked: list[tuple[int, int]]) -> list[dict]:
             word = m.group("mword")
             if word is None and _nfc(m.group("mod")) != _nfc("सवा"):
                 continue  # "साढ़े" / "पौने" need a number after them
-            base = (_WORDS[_nfc(word)] if word else Decimal(1)) + _MODIFIERS[_nfc(m.group("mod"))]
+            base = (_WORDS[_nfc(word.lower())] if word else Decimal(1)) + _MODIFIERS[_nfc(m.group("mod"))]
         else:
-            base = _WORDS[_nfc(m.group("word"))]
+            base = _WORDS[_nfc(m.group("word").lower())]
         mult = m.group("mult")
         after = _word_after(text, m.end())
         unit = next((u for u, words in _UNIT_AFTER.items() if after in words), "")
@@ -273,14 +273,21 @@ def parse_numbers(text: str, kinds: tuple[str, ...] | None = None) -> list[Parse
     # The second part must carry its own, smaller multiplier and the same (or no)
     # unit, so "2 लाख 2024 में" (a year), "ढाई लाख और 30 दिन" (a day count) and
     # "2 लाख 50" (a bare number) stay separate figures.
+    # A Hindi number word right after "सौ" ends the figure: तीन सौ पचहत्तर → 375,
+    # दो हज़ार सात सौ पचास → 2,750 (words only, so "500 50" stays two figures).
     groups: list[list[dict]] = []
     for a in atoms:
         prev = groups[-1][-1] if groups else None
         group_unit = next((g["unit"] for g in groups[-1] if g["unit"]), "") if groups else ""
-        if (prev and prev["mult"] and a["mult"] and a["mult"] < prev["mult"]
+        smaller = (a["mult"] and prev and prev["mult"] and a["mult"] < prev["mult"]) or (
+            not a["mult"] and prev and prev["mult"] == 100 and prev["is_word"] and a["is_word"]
+            and a["base"] < 100 and not prev["unit"])
+        word_after_sau = not a["mult"] and prev is not None and prev["mult"] == 100
+        if (smaller
                 and t[prev["end"]:a["start"]].strip() in ("", "और")
                 and not a["cur"] and a["kind"] == "number"
-                and a["unit"] in ("", group_unit or a["unit"]) and a["unit"] in ("", "INR")):
+                and a["unit"] in ("", group_unit or a["unit"])
+                and (a["unit"] in ("", "INR") or word_after_sau)):  # "एक सौ पच्चीस दिन" = 125 days
             groups[-1].append(a)
         else:
             groups.append([a])

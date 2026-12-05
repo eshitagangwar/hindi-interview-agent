@@ -10,25 +10,29 @@ The one-way variant uses the same agents and tools, but every hand-off happens o
 
 | Measure | Full system | One-way |
 |---|---|---|
-| Interview outcome matches the final label | **32/34 (94%)** | 18/34 (53%) |
+| Interview outcome matches the final label | **28/34 (82%)** | 18/34 (53%) |
 | First-turn grade matches the first-turn label | 31/33 (94%) | 24/33 (73%) |
 | Fact bank matches the gold facts (file order) | 8/8 (100%) | 6/8 (75%) |
 | Fact bank matches the gold facts (reverse order) | 8/8 (100%) | 7/8 (88%) |
-| Bus messages for the 34 interview cases (all parties, counted on the bus) | 342 | 170 |
+| Candidate turns for the 34 cases (questions answered) | 49 | 34 |
+| Bus messages for the 34 interview cases (all parties, counted on the bus) | 298 | 170 |
 
 Two labels per case: the *first-turn* label is what the first answer alone deserves; the *final* label is what a careful examiner records after the whole exchange. Some final labels need a turn the one-way variant does not have (a follow-up, a confirmation or a repeat), so the first-turn row is the fairer comparison of the grading itself, and the final row shows what the extra turns add.
 
-The messages row is the cost of the extra coordination: the full system sends 2.0× as many messages. Both columns are counted on a real bus (ask, answer, grade request, grade, record; plus every follow-up, confirmation and repeat in the full system), and include the candidate's answers and the report records.
+**Confirmation question (optional, off by default).** The full system no longer asks “do you confirm?” after a wrong, outdated or unsure answer: it was repetitive and cost time. With it switched on (`confirm_answers`), the interview outcome is 32/34 (94%) with 60 candidate turns, against 28/34 (82%) with 49 turns without it. The difference is candidates who corrected a slip when asked to confirm; without the question, their first answer is recorded.
+
+The messages row is the cost of the extra coordination: the full system sends 1.8× as many messages. Both columns are counted on a real bus (ask, answer, grade request, grade, record; plus every follow-up, confirmation and repeat in the full system), and include the candidate's answers and the report records.
 
 Why the one-way variant got cases wrong. Each missing step (a checked reference fact, the superseded history, the extra turns) is put back on its own and the case is re-run; a step is listed if that alone fixes the case, so a case can appear in more than one row:
 
 | Missing step | Cases |
 |---|---|
-| needed a second turn (no follow-up / confirm / repeat) | 6: c07, c16, c18, c22, c23, c25 |
+| needed the confirmation question (optional, off by default in both variants) | 4: c07, c11, c16, c18 |
+| needed a second turn (no follow-up / repeat) | 3: c22, c23, c25 |
 | outdated answer called wrong (no supersession history) | 3: c06, c08, c20 |
 | wrong reference fact (no Verifier at research time) | 3: c13, c14, c31 |
 | grader error (same in both variants) | 2: c27, c28 |
-| needs more than one of the missing steps at once | 2: c11, c15 |
+| needs more than one of the missing steps at once | 1: c15 |
 
 ## 1. Grader accuracy (Verifier, first turn only)
 
@@ -54,7 +58,7 @@ Grader errors (known gaps, left in on purpose):
 
 | label ↓ / got → | matched | partial | outdated | wrong | ambiguous | missing | unverified |
 |---|---|---|---|---|---|---|---|
-| matched | **20** | · | · | · | · | · | 2 |
+| matched | **16** | · | 1 | 1 | 2 | · | 2 |
 | partial | · | **2** | · | · | · | · | · |
 | outdated | · | · | **3** | · | · | · | · |
 | wrong | · | · | · | **3** | · | · | · |
@@ -78,17 +82,17 @@ Grader errors (known gaps, left in on purpose):
 
 | Category | n | Full | One-way |
 |---|---|---|---|
-| ambiguous | 3 | 3 | 1 |
+| ambiguous | 3 | 2 | 1 |
 | compound_amount | 2 | 2 | 2 |
 | correct | 7 | 7 | 6 |
-| hedged | 2 | 2 | 1 |
+| hedged | 2 | 1 | 1 |
 | hindi_number_words | 5 | 5 | 3 |
 | list_variant | 2 | 0 | 0 |
 | low_confidence | 1 | 1 | 0 |
 | missing | 3 | 3 | 1 |
-| outdated | 3 | 3 | 0 |
+| outdated | 3 | 2 | 0 |
 | partial | 3 | 3 | 2 |
-| wrong | 3 | 3 | 2 |
+| wrong | 3 | 2 | 2 |
 
 <details><summary>Every case</summary>
 
@@ -99,21 +103,21 @@ Grader errors (known gaps, left in on purpose):
 | c03 | compound_amount | दो लाख पचास हज़ार रुपये। | matched → matched | matched (1) | matched |
 | c04 | compound_amount | 2 लाख 50 हज़ार रुपये तक की आय। | matched → matched | matched (1) | matched |
 | c05 | correct | सीमा अब 2.5 लाख है। | matched → matched | matched (1) | matched |
-| c06 | outdated | आय सीमा दो लाख रुपये है। | outdated → outdated | outdated (2) | wrong ✗ |
-| c07 | outdated | ₹2,00,000 की सीमा है। | outdated → matched | matched (2) | wrong ✗ |
-| c08 | outdated | आय सीमा दो लाख रुपये है, इसलिए ₹2,40,000 वाला परिवार पात्र नहीं है। | outdated → outdated | outdated (2) | wrong ✗ |
+| c06 | outdated | आय सीमा दो लाख रुपये है। | outdated → outdated | outdated (1) | wrong ✗ |
+| c07 | outdated | ₹2,00,000 की सीमा है। | outdated → matched | outdated ✗ (1) | wrong ✗ |
+| c08 | outdated | आय सीमा दो लाख रुपये है, इसलिए ₹2,40,000 वाला परिवार पात्र नहीं है। | outdated → outdated | outdated (1) | wrong ✗ |
 | c09 | correct | सीमा ढाई लाख है, इसलिए ₹2,40,000 वाला परिवार पात्र है। | matched → matched | matched (1) | matched |
-| c10 | wrong | आय सीमा तीन लाख रुपये है। | wrong → wrong | wrong (2) | wrong |
-| c11 | wrong | सहायता राशि ₹1,00,000 है। | wrong → matched | matched (2) | wrong ✗ |
-| c12 | hindi_number_words | सवा लाख रुपये मिलते हैं। | wrong → wrong | wrong (2) | wrong |
+| c10 | wrong | आय सीमा तीन लाख रुपये है। | wrong → wrong | wrong (1) | wrong |
+| c11 | wrong | सहायता राशि ₹1,00,000 है। | wrong → matched | wrong ✗ (1) | wrong ✗ |
+| c12 | hindi_number_words | सवा लाख रुपये मिलते हैं। | wrong → wrong | wrong (1) | wrong |
 | c13 | correct | ₹१,२०,००० तीन किस्तों में। | matched → matched | matched (1) | wrong ✗ |
 | c14 | hindi_number_words | एक लाख बीस हज़ार रुपये। | matched → matched | matched (1) | wrong ✗ |
 | c15 | low_confidence | सहायता ₹1,02,000 है। | — → matched | matched (2) | wrong ✗ |
-| c16 | hedged | शायद 30 दिन। | ambiguous → matched | matched (2) | ambiguous ✗ |
-| c17 | hedged | शायद 45 दिन। | ambiguous → ambiguous | ambiguous (2) | ambiguous |
-| c18 | ambiguous | दो लाख या ढाई लाख, पक्का नहीं। | ambiguous → matched | matched (2) | ambiguous ✗ |
-| c19 | ambiguous | दो से तीन लाख के बीच कुछ है। | ambiguous → ambiguous | ambiguous (2) | ambiguous |
-| c20 | ambiguous | ढाई लाख नहीं, दो लाख। | outdated → outdated | outdated (2) | wrong ✗ |
+| c16 | hedged | शायद 30 दिन। | ambiguous → matched | ambiguous ✗ (1) | ambiguous ✗ |
+| c17 | hedged | शायद 45 दिन। | ambiguous → ambiguous | ambiguous (1) | ambiguous |
+| c18 | ambiguous | दो लाख या ढाई लाख, पक्का नहीं। | ambiguous → matched | ambiguous ✗ (1) | ambiguous ✗ |
+| c19 | ambiguous | दो से तीन लाख के बीच कुछ है। | ambiguous → ambiguous | ambiguous (1) | ambiguous |
+| c20 | ambiguous | ढाई लाख नहीं, दो लाख। | outdated → outdated | outdated (1) | wrong ✗ |
 | c21 | missing | मुझे याद नहीं। | missing → missing | missing (3) | missing |
 | c22 | missing | जल्दी जमा करना होता है। | missing → matched | matched (2) | missing ✗ |
 | c23 | missing | आवेदन ग्राम पंचायत कार्यालय में जमा होता है। | missing → unverified | unverified (3) | missing ✗ |
@@ -122,8 +126,8 @@ Grader errors (known gaps, left in on purpose):
 | c26 | partial | सिर्फ़ आधार कार्ड। | partial → partial | partial (3) | partial |
 | c27 | list_variant | आधार-कार्ड, आय प्रमाण-पत्र, राशन-कार्ड। | matched → matched | unverified ✗ (3) | missing ✗ |
 | c28 | list_variant | Aadhaar card, income certificate aur ration card. | matched → matched | unverified ✗ (3) | missing ✗ |
-| c29 | wrong | पैन कार्ड और बिजली बिल। | wrong → wrong | wrong (2) | wrong |
-| c30 | partial | आधार कार्ड और पैन कार्ड। | partial → partial | partial (2) | partial |
+| c29 | wrong | पैन कार्ड और बिजली बिल। | wrong → wrong | wrong (1) | wrong |
+| c30 | partial | आधार कार्ड और पैन कार्ड। | partial → partial | partial (3) | partial |
 | c31 | hindi_number_words | हर महीने एक हज़ार रुपये। | matched → matched | matched (1) | wrong ✗ |
 | c32 | hindi_number_words | कम से कम साठ वर्ष। | matched → matched | matched (1) | matched |
 | c33 | correct | सूचना के 45 दिन के भीतर तहसील में। | matched → matched | matched (1) | matched |

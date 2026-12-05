@@ -18,3 +18,7 @@ Duties:
 - Handle unemployment allowance claims when work is not provided
 Behavioural:
 - अगर कोई मज़दूर कहे कि उसने 20 दिन पहले काम माँगा था और अब तक काम नहीं मिला, तो आप क्या करेंगे? | If a worker says they asked for work 20 days ago and still have none, what would you do?
++ Says work must be given within {value} days of applying | rule: work_provision_days | keywords: पंद्रह दिन; 15 days; fifteen days
++ Says the worker is owed an unemployment allowance | keywords: बेरोज़गारी भत्ता; बेरोजगारी भत्ता; भत्ता; unemployment allowance; allowance; bhatta
++ Checks the dated receipt for the work application | keywords: रसीद; पावती; receipt; raseed
++ Escalates or records a complaint (Programme Officer, block office) | keywords: कार्यक्रम अधिकारी; प्रोग्राम ऑफिसर; शिकायत; ब्लॉक; programme officer; program officer; complaint; shikayat; block

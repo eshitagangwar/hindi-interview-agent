@@ -62,11 +62,19 @@ class Settings:
     max_draft_revisions: int = 1       # Curator redrafts per topic after the Critic rejects every draft
     beam_width: int = 2                # drafts kept after the Critic ranks them (the rest are ranked out)
     max_followups: int = 2             # Interviewer follow-ups per question (missing / partial answers)
+    probe_followups: bool = True       # one follow-up after a behavioural answer that left checklist points unmentioned
+    # How that follow-up is chosen: "fixed" asks "what other steps would you take?" (default: it recovered as many
+    # or more points in every probe-eval run); "tree" runs the Tree-of-Thoughts search (agents/prober.py).
+    probe_strategy: str = "fixed"
+    probe_breadth: int = 3             # wordings tried per probe option (level 2 of the search)
+    probe_beam: int = 2                # probe options kept from level 1 (the search backtracks through them)
+    confirm_answers: bool = False      # ask "do you confirm?" after a wrong / outdated / unsure answer (off: record it)
     max_repeats: int = 1               # "please repeat" requests per question on a low-confidence transcript
     max_clarifications: int = 2        # "I don't understand" turns per question answered by a rephrasing
     min_transcript_confidence: float = 0.6
     interview_time_budget_s: int = 20 * 60   # Part 1 of a session: job policy questions
     awareness_questions: int = 3             # Part 2: general-awareness questions (0 = no Part 2)
+    interview_language: str = "hi+en"        # what the candidate sees: "hi", "hi+en" or "en" (hia/display.py)
     awareness_show_options: bool = True      # Part 2: show the numbered options (1-4) (most MILU questions need them)
     awareness_time_budget_s: int = 10 * 60   # Part 2's own budget, so Part 1 can never crowd it out
 
@@ -78,4 +86,6 @@ class Settings:
 def get_settings(provider_override: str | None = None) -> Settings:
     load_env_file()
     provider = provider_override or os.getenv("LLM_PROVIDER", "offline")
-    return Settings(llm_provider=provider.strip().lower())
+    strategy = os.getenv("PROBE_STRATEGY", "fixed").strip().lower()
+    return Settings(llm_provider=provider.strip().lower(), probe_strategy=strategy if strategy in ("fixed", "tree")
+                    else "fixed")

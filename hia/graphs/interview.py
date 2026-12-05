@@ -2,7 +2,8 @@
 
     plan (Planner) ─▶ ask (Interviewer) ─▶ answer (Candidate) ─▶ grade (Verifier [+ Reader]) ─┬─ matched / behavioural ─▶ record ─▶ plan
        │         ▲                                              ├─ missing / partial ─▶ followup (≤ max_followups)
-       │         └──── followup / confirm / repeat / clarify ◀──┤─ wrong / outdated / ambiguous / wrong item ─▶ confirm (once)
+       │         └──── followup / confirm / repeat / clarify ◀──┤─ wrong / outdated / ambiguous / wrong item ─▶ record
+       │                                                        │     (or confirm once, if settings.confirm_answers)
        │                                                        ├─ low transcript confidence ─▶ repeat (no judgement)
        │                                                        ├─ candidate asks instead ("समझ नहीं आया") ─▶ clarify ─▶ ask the same question, rephrased (≤ max_clarifications, not graded)
        │                                                        ├─ after a confirm turn ─▶ record (always)
@@ -41,15 +42,17 @@ from typing import Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
+from .. import checklist
 from ..agents import InterviewerAgent, PlannerAgent, ReaderAgent, RunContext, VerifierAgent
 from ..agents.candidate import CandidateLeft
+from ..agents.prober import ProberAgent
 from ..agents.verifier import is_non_answer
 from ..models import Finding, Question
 
 
 # Which party owns each node; used for the Mermaid diagrams.
 NODE_OWNERS = {"plan": "planner", "stale": "verifier", "stop": "interviewer", "ask": "interviewer",
-               "answer": "candidate", "grade": "verifier", "followup": "interviewer", "confirm": "interviewer",
+               "answer": "candidate", "grade": "verifier", "followup": "interviewer", "confirm": "interviewer", "probe": "prober",
                "repeat": "interviewer", "clarify": "interviewer", "time_up": "controller",
                "record": "interviewer"}
 
@@ -84,12 +87,14 @@ class InterviewState(TypedDict, total=False):
     stopped_early: bool
     not_asked: list[Question]
     stop_reason: str  # why not_asked is non-empty: 'time budget' or 'candidate ended the session'
+    probe: dict       # behavioural: the deeper follow-up the Prober chose ({} if none)
+    probe_at: int     # behavioural: how many answers came before that follow-up
 
 
 def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], float] = time.monotonic):
     """clock: seconds as a float. Tests inject a fake clock to exercise the time budget."""
     interviewer, verifier, bus, s = InterviewerAgent(ctx), VerifierAgent(ctx), ctx.bus, ctx.settings
-    planner, reader = PlannerAgent(ctx), ReaderAgent(ctx)
+    planner, reader, prober = PlannerAgent(ctx), ReaderAgent(ctx), ProberAgent(ctx)
 
     def current(state: InterviewState) -> Question:
         return state["questions"][state["qi"]]
@@ -102,7 +107,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         reset: InterviewState = {"mode": "question", "followups": 0, "confirmed": False, "repeats": 0,
                                  "clarifications": [], "clarify_reply": {},
                                  "answers": [], "matched_items": [], "grade": {}, "first_verdict": "",
-                                 "trail": [], "last_judged": {}, "cut_short": False, "claims": []}
+                                 "trail": [], "last_judged": {}, "cut_short": False, "claims": [],
+                                 "probe": {}, "probe_at": 0}
         if state.get("stopped_early") or over_budget(state):
             return {**reset, "next": "stop"}
         if not state["remaining"]:
@@ -158,7 +164,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         if pending:  # answer the candidate's clarification request, then the same question stands
             mode, text_hi, text_en = "clarify", pending["reply_hi"], pending["reply_en"]
         else:
-            memory = {"grade": state.get("last_judged") or state["grade"], "matched": state["matched_items"]}
+            memory = {"grade": state.get("last_judged") or state["grade"], "matched": state["matched_items"],
+                      "probe": state.get("probe")}
             mode, (text_hi, text_en) = state["mode"], interviewer.prompt(q, state["mode"], memory)
         last_grade = bus.latest(interviewer.name, task_of(q), kinds=("grade",))  # a follow-up replies to the grade
         bus.send(interviewer.name, candidate.name, "ask", f"({mode}) {text_hi}", task=task_of(q),
@@ -170,6 +177,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         """Candidate: reads the question from its inbox on the bus and answers."""
         q = current(state)
         asked = bus.latest(candidate.name, task_of(q), kinds=("ask",))
+        if hasattr(candidate, "prompt_en"):  # the English of THIS prompt (a follow-up differs from q.text_en)
+            candidate.prompt_en = asked.payload.get("en", "")
         reply, confidence = candidate.respond(q, asked.payload["mode"], asked.payload["text_hi"])
         bus.send(candidate.name, interviewer.name, "answer", f"{reply}  [conf {confidence:.2f}]",
                  reply_to=asked, attempt=asked.attempt, qid=q.qid, answer_hi=reply, confidence=confidence)
@@ -252,10 +261,15 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
             return "repeat" if state["repeats"] < s.max_repeats else "record"
         if state["mode"] == "confirm":
             return "record"  # a confirmation reply always ends the question
-        if (v in ("wrong", "outdated", "ambiguous") or g.get("wrong_items")) and not state["confirmed"]:
-            return "confirm"  # a claim that contradicts the source is confirmed once before recording
+        if (s.confirm_answers and (v in ("wrong", "outdated", "ambiguous") or g.get("wrong_items"))
+                and not state["confirmed"]):
+            return "confirm"  # optional: a claim that contradicts the source is confirmed once before recording
+        if state["mode"] == "probe":
+            return "record"  # the reply to the deeper follow-up ends the question
         if v in ("missing", "partial"):
             return "followup" if state["followups"] < s.max_followups else "record"
+        if v == "recorded" and g.get("engaged", True) and wants_probe(state):
+            return "probe"
         if v == "recorded" and not g.get("engaged", True):
             return "followup" if state["followups"] < 1 else "record"  # re-ask a behavioural question once
         return "record"
@@ -270,6 +284,24 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         bus.send(interviewer.name, "controller", "stop", f"{current(state).qid}: time budget spent mid-question",
                  task=task_of(current(state)))
         return {"cut_short": True, "stopped_early": True}
+
+    def wants_probe(state: InterviewState) -> bool:
+        """One deeper follow-up, for a real behavioural answer that left checklist points unmentioned."""
+        q = current(state)
+        if not (s.probe_followups and q.checklist and state["followups"] == 0 and not state.get("probe")):
+            return False
+        results = checklist.check(q.checklist, state["answers"], f"{q.text_hi} {q.text_en}")
+        return not all(r["covered"] for r in results)
+
+    def probe(state: InterviewState) -> InterviewState:
+        """The follow-up: the fixed open question (default), or a Tree-of-Thoughts search (probe_strategy "tree")."""
+        q = current(state)
+        if s.probe_strategy == "tree":
+            results = checklist.check(q.checklist, state["answers"], f"{q.text_hi} {q.text_en}")
+            chosen = prober.search(q, state["answers"], results, task=task_of(q))
+        else:
+            chosen = prober.fixed(task=task_of(q))
+        return {"mode": "probe", "probe": chosen, "probe_at": len(state["answers"])}
 
     def followup(state: InterviewState) -> InterviewState:
         return {"mode": "followup", "followups": state["followups"] + 1}
@@ -300,6 +332,8 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
         elif g["verdict"] == "unclear" and state.get("last_judged"):
             g = dict(state["last_judged"])  # fall back to the last reliable grade
             notes = [g.get("reason", ""), "last turn could not be heard reliably; earlier grade kept"]
+        if g.get("read_as"):  # a romanised answer: say how it was read, so a person can check it
+            notes.append(f"romanised Hindi read as “{g['read_as']}”")
         unverified_if_answered(g, state["answers"], notes)
         if state.get("cut_short"):
             notes.append("time budget spent before this question was finished")
@@ -313,6 +347,7 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
     g = StateGraph(InterviewState)
     for name, fn in [("plan", plan), ("stale", stale), ("stop", stop), ("ask", ask), ("answer", answer), ("grade", grade),
                      ("followup", followup), ("confirm", confirm), ("repeat", repeat), ("clarify", clarify),
+                     ("probe", probe),
                      ("time_up", time_up),
                      ("record", record)]:
         g.add_node(name, fn)
@@ -322,9 +357,9 @@ def build_interview_graph(ctx: RunContext, candidate: Any, clock: Callable[[], f
     g.add_edge("stop", END)
     g.add_edge("ask", "answer")
     g.add_edge("answer", "grade")
-    g.add_conditional_edges("grade", route_grade, {"record": "record", "followup": "followup", "confirm": "confirm",
+    g.add_conditional_edges("grade", route_grade, {"record": "record", "followup": "followup", "confirm": "confirm", "probe": "probe",
                                                    "repeat": "repeat", "clarify": "clarify", "time_up": "time_up"})
-    for name in ("followup", "confirm", "repeat", "clarify"):
+    for name in ("followup", "confirm", "repeat", "clarify", "probe"):
         g.add_edge(name, "ask")
     g.add_edge("time_up", "record")
     g.add_edge("record", "plan")
@@ -380,7 +415,20 @@ def make_finding(interviewer: InterviewerAgent, q: Question, state: InterviewSta
         trail=[list(t) for t in state.get("trail", [])],
         clarifications=list(state.get("clarifications", [])),
         asked_because=state.get("asked_because", ""), claims=list(state.get("claims", [])),
+        checklist=behavioural_checklist(q, state),
+        probe=dict(state.get("probe") or {}),
     )
+
+
+def behavioural_checklist(q: Question, state: InterviewState) -> list[dict]:
+    """Checklist over every answer; a point first mentioned after the Prober's follow-up is marked prompted."""
+    if not q.checklist:
+        return []
+    asked = f"{q.text_hi} {q.text_en}"
+    results = checklist.check(q.checklist, list(state["answers"]), asked)
+    at = state.get("probe_at") or 0
+    before = checklist.check(q.checklist, list(state["answers"][:at]), asked) if at else results
+    return [{**r, "prompted": r["covered"] and not b["covered"]} for r, b in zip(results, before)]
 
 
 def interview_step_limit(settings, n_questions: int) -> int:
@@ -390,7 +438,8 @@ def interview_step_limit(settings, n_questions: int) -> int:
     (followup/confirm/repeat → ask → answer → grade) per follow-up, the one
     confirmation and each repeat, then time_up and record.
     """
-    loops = max(0, settings.max_followups) + 1 + max(0, settings.max_repeats) + max(0, settings.max_clarifications)
+    loops = (max(0, settings.max_followups) + 1 + max(0, settings.max_repeats) + max(0, settings.max_clarifications)
+             + 1)  # + the Prober's one deeper follow-up
     return n_questions * (6 + 4 * loops) + 10
 
 

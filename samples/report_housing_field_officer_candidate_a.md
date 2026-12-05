@@ -1,19 +1,20 @@
 # Interview report — Field Officer — Rural Housing Scheme (Kalpanik Pradesh)
 
-Candidate: **candidate_a** · LLM: `offline`
+Candidate: **candidate_a** · LLM: `offline` · Questions shown in: Hindi + English
 
 > ⚠️ **Fictional demo data.** The circulars, figures and scheme names behind this report are fictional, created for the capstone demo ("Kalpanik Pradesh") to exercise the system. They describe no real scheme. This report supports a human interviewer's judgement. It is not a hiring decision, and not legal or eligibility advice.
 
 ## Summary
 
-*First answer* is the grade before any follow-up, confirmation or repeat; *Final* is what was recorded. A final "correct" that differs from the first answer was prompted (see each question).
+*First answer* is the grade before any follow-up or repeat; *Final* is what was recorded. A final "correct" that differs from the first answer was prompted (see each question).
 
 | Outcome | First answer | Final |
 |---|---|---|
-| ✅ Correct — matches the rule currently in force | · | 3 |
+| ✅ Correct — matches the rule currently in force | · | 2 |
 | 🟡 Partly correct — some required items missing or wrong | 1 | · |
 | ⚪ Not answered — the candidate said they did not know | 1 | · |
 | 🕓 Outdated — matches a superseded version of this rule | 1 | 1 |
+| ❓ Ambiguous — hedged, a range, or several figures; candidate did not commit to one | · | 1 |
 | ❔ Not judged — answer could not be heard reliably | 1 | · |
 | 📝 Recorded — behavioural answer, not scored | 1 | 1 |
 
@@ -39,12 +40,11 @@ Candidate: **candidate_a** · LLM: `offline`
 
 **Result:** 🕓 Outdated — matches a superseded version of this rule
 
-**How it got there:** first answer outdated → confirmation request (sent only because the answer was doubted) → outdated
+**How it got there:** first answer, no follow-up or repeat (unprompted)
 
 **Candidate said (Hindi, verbatim; English translation needs an LLM — set LLM_PROVIDER in .env):**
 
 - “आय सीमा दो लाख रुपये है।”
-- “हाँ, मुझे पूरा यकीन है कि सीमा दो लाख ही है।”
 
 **Reference answer (rule in force):** 250,000 (INR per year)
 
@@ -58,7 +58,7 @@ Candidate: **candidate_a** · LLM: `offline`
 
 The candidate holds outdated knowledge rather than invented information.
 
-*Checker note:* matches a superseded version of this rule (KP-GAY-2024-07) (kept after confirmation request)
+*Checker note:* matches a superseded version of this rule (KP-GAY-2024-07)
 
 ### 2. In the Rural Housing Scheme, what is the assistance amount?
 
@@ -114,15 +114,14 @@ Named: आधार कार्ड, आय प्रमाण पत्र, र
 
 *Why this question now (Planner):* next duty in agenda order (agenda)
 
-**Result:** ✅ Correct — matches the rule currently in force
+**Result:** ❓ Ambiguous — hedged, a range, or several figures; candidate did not commit to one
 
-**How it got there:** first answer no answer → follow-up (it asked again) → ambiguous → confirmation request (sent only because the answer was doubted) → correct
+**How it got there:** first answer no answer → follow-up (it asked again) → ambiguous
 
 **Candidate said (Hindi, verbatim; English translation needs an LLM — set LLM_PROVIDER in .env):**
 
 - “मुझे ठीक से याद नहीं, जल्दी जमा करना होता है।”
 - “शायद 45 दिन।”
-- “माफ़ कीजिए, 30 दिन के भीतर।”
 
 **Reference answer (rule in force):** 30 (days)
 
@@ -130,7 +129,7 @@ Named: आधार कार्ड, आय प्रमाण पत्र, र
   > आवेदन सूचना जारी होने के 30 दिन के भीतर ग्राम पंचायत कार्यालय में जमा करना होगा।
   > *Applications must be submitted at the gram panchayat office within 30 days of the notice being issued.*
 
-*Checker note:* matches the rule in force (corrected after confirmation request)
+*Checker note:* candidate did not commit to one figure: hedges the figure (e.g. शायद / लगभग)
 
 ### 5. If a family has no income certificate but appears to be in need, what would you do?
 
@@ -143,8 +142,20 @@ Named: आधार कार्ड, आय प्रमाण पत्र, र
 **Candidate said (Hindi, verbatim; English translation needs an LLM — set LLM_PROVIDER in .env):**
 
 - “मैं पहले पंचायत से आय का स्व-घोषणा पत्र लूँगा और फिर तहसील से प्रमाण पत्र बनवाने में मदद करूँगा।”
+- “पता नहीं।”
 
-*Checker note:* behavioural answer recorded verbatim; not scored
+**Follow-up:** “आप और कौन-कौन से कदम उठाएँगे? थोड़ा विस्तार से बताइए।” — What other steps would you take? Please explain in a little more detail. (the fixed open question; asked because checklist points were unmentioned)
+
+**Checklist — covered 1 of 4 points** (a guide for the interviewer, not a score):
+
+- ⬜ Says the certificate is required (proof of income decides eligibility) — not mentioned
+- ✅ Helps the family get one (tehsil office, Jan Seva Kendra / CSC) — mentions “तहसील”: “मैं पहले पंचायत से आय का स्व-घोषणा पत्र लूँगा और फिर तहसील से प्रमाण पत्र बनवाने में मदद करूँगा”
+- ⬜ Checks the family's income is within the limit of ₹250,000 — not mentioned
+- ⬜ Does not bypass the rule (no application accepted without proof) — not mentioned
+
+A point not mentioned is not an error: the candidate may know it and not have said it.
+
+*Checker note:* behavioural answer recorded verbatim; not scored (answer did not engage with the question)
 
 ## Part 2 · General awareness (not part of the job assessment)
 

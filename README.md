@@ -80,7 +80,7 @@ follow-up/confirm caps stay with the rules. Details: *Adding a model / API key*.
 |---|---|
 | 8 agents, 4 LangGraph workflows, message bus, enforced fact-bank permissions | ✅ working offline |
 | Web UI (Streamlit, local-only) | ✅ working |
-| Eval on fictional data + one-way ablation | ✅ 32/34 full vs 18/34 one-way (`samples/eval_results.md`); a **development set**: labels written by the author with an AI coding assistant, not an independent reviewer; offline only |
+| Eval on fictional data + one-way ablation | ✅ 28/34 full vs 18/34 one-way (32/34 with the optional confirmation turn) (`samples/eval_results.md`); a **development set**: labels written by the author with an AI coding assistant, not an independent reviewer; offline only |
 | Benchmark on real policy facts | ✅ 53/61 rule-gradable answers (87%) with supersession vs 47/61 without; **53/119 of all labelled answers (45%)**, as 18 of 35 items need the LLM Reader (`samples/benchmark_real.md`); tests the Verifier only; labels by the AI research agent |
 | Real data set | 🟡 small: 10 sources, 52 facts, 6 job notices, 1 real interviewable job (MGNREGA). Hindi questions are translations; many pages read from Internet Archive copies |
 | LLM mode | 🟡 built and tested with **fake** LLMs only; needs a real key to measure quality, cost and speed |
@@ -150,7 +150,8 @@ One-page system overview (all four workflows, agents, memory, optional LLM): [do
               ─grade_request─▶ Verifier [─read_request─▶ Reader (LLM) ─claim─▶ Verifier] grades:
               matched → next · missing/partial → targeted follow-up ≤2; an answer that still gives
               no checkable figure or item is recorded "unverified", a partial one stays partial
-              · wrong/outdated/ambiguous/wrong item → confirm once → record
+              · wrong/outdated/ambiguous/wrong item → record (a "do you confirm?" turn is optional:
+                settings.confirm_answers, off by default because it was repetitive)
               · low transcript confidence → "please repeat", no judgement
               · time budget spent → stop; the rest is "Not asked (time budget)"
               ─▶ record ─▶ Planner picks the next question (or skips one, with a reason) ─▶ … ─▶ English report
@@ -391,6 +392,7 @@ graph TD;
 	confirm("Interviewer · confirm"):::interviewer
 	repeat("Interviewer · repeat"):::interviewer
 	clarify("Interviewer · clarify"):::interviewer
+	probe("Prober · probe"):::prober
 	time_up("Controller · time_up"):::controller
 	record("Interviewer · record"):::interviewer
 	__end__([<p>__end__</p>]):::last
@@ -401,8 +403,9 @@ graph TD;
 	confirm --> ask;
 	followup --> ask;
 	grade -. &nbsp;candidate asks instead of answering&nbsp; .-> clarify;
-	grade -. &nbsp;wrong / outdated / ambiguous / wrong item&nbsp; .-> confirm;
+	grade -. &nbsp;wrong / outdated / ambiguous / wrong item (if confirm_answers)&nbsp; .-> confirm;
 	grade -. &nbsp;missing / partial&nbsp; .-> followup;
+	grade -. &nbsp;behavioural, checklist points unmentioned (Tree-of-Thoughts search)&nbsp; .-> probe;
 	grade -. &nbsp;matched / recorded / after confirm&nbsp; .-> record;
 	grade -. &nbsp;low transcript confidence&nbsp; .-> repeat;
 	grade -. &nbsp;time budget spent&nbsp; .-> time_up;
@@ -410,6 +413,7 @@ graph TD;
 	plan -. &nbsp;next question chosen (with reason)&nbsp; .-> ask;
 	plan -. &nbsp;pinned fact changed&nbsp; .-> stale;
 	plan -. &nbsp;time budget spent&nbsp; .-> stop;
+	probe --> ask;
 	record --> plan;
 	repeat --> ask;
 	stale --> plan;
@@ -422,6 +426,7 @@ graph TD;
 	classDef controller fill:#f3f4f6,stroke:#6b7280
 	classDef interviewer fill:#fce7f3,stroke:#be185d
 	classDef planner fill:#cffafe,stroke:#0e7490
+	classDef prober fill:#fae8ff,stroke:#a21caf
 	classDef verifier fill:#dcfce7,stroke:#15803d
 ```
 
@@ -431,6 +436,7 @@ Nodes by owner (controller = the workflow's routing code, not an agent):
 - **Verifier**: `stale`, `grade`
 - **Interviewer**: `stop`, `ask`, `followup`, `confirm`, `repeat`, `clarify`, `record`
 - **Candidate**: `answer`
+- **Prober**: `probe`
 - **Controller**: `time_up`
 <!-- diagrams:end -->
 
@@ -465,8 +471,17 @@ python -m hia.cli prepare --posting senior_housing_field_officer
 python -m hia.cli interview --posting senior_housing_field_officer --interactive
 ```
 
-**File types:** `.txt`, `.md`, `.pdf` and Word `.docx`, in a folder (`--repo`) or through
-the web app's upload box. PDF and Word files are converted to text first:
+**File types:** `.txt`, `.md` and Word `.docx`, in a folder (`--repo`) or through the web
+app's upload box.
+
+> **PDF is switched off for now.** Many Hindi PDFs (for example commission advertisements)
+> are typed in legacy fonts such as Kruti Dev, whose text comes out as Latin letters
+> (`vkWuykbu vkosnu` for `ऑनलाइन आवेदन`), so the agents cannot read them. A PDF in a folder,
+> an upload or a web link is reported with that reason instead. The PDF code is kept:
+> set `PDF_ENABLED = True` in `hia/tools/sources.py` to turn it back on (the notes below
+> about PDFs then apply again).
+
+Word (and, when enabled, PDF) files are converted to text first:
 
 - page numbers are kept, so every fact still cites its page;
 - a PDF breaks lines where the layout did, so lines are rejoined into sentences (a figure
@@ -646,10 +661,15 @@ Current results (offline rules, 34 fictional labelled answers; regenerate with
 
 | Measure | Full system | One-way ablation |
 |---|---|---|
-| Interview outcome matches the final label | **32/34 (94%)** | 18/34 (53%) |
+| Interview outcome matches the final label | **28/34 (82%)** | 18/34 (53%) |
 | First-turn grade matches the first-turn label | 31/33 (94%) | 24/33 (73%) |
 | Fact bank matches the 8 gold facts (file order / reverse order) | 8/8 · 8/8 | 6/8 · 7/8 |
-| Bus messages for the 34 interview cases (all parties, counted on the bus) | 342 | 170 |
+| Candidate turns for the 34 cases | 49 | 34 |
+
+**The confirmation question is off by default.** It asked "do you confirm?" after every wrong,
+outdated or unsure answer, which was repetitive and took time. Switched on (`confirm_answers`), the
+full system scores **32/34 (94%) with 60 turns** instead of 28/34 with 49: the 4 extra cases are
+candidates who corrected a slip when asked (c07, c11, c16, c18). Without it, their first answer stands.
 
 The first-turn row compares the grading itself (some final labels need a turn the
 one-way variant does not have); the final row adds what the follow-ups,
@@ -683,6 +703,24 @@ missing step on its own (a checked reference fact, the superseded history, the e
 turns) and re-runs the case; a step is named only if it alone fixes the case, so a
 case can have several causes, or need several steps at once. The set is small and I
 labelled it myself, so treat the numbers as preliminary.
+
+### Matching job duties to topics
+
+Preparing a job starts by deciding which policy topic each duty needs ("Verify the minimum age of
+applicants" → `eligibility_age`). The Curator first looks for glossary keywords in the duty, in
+English or Hindi, preferring the most specific term. If none match and an LLM is set, it asks the
+LLM to pick one of the **existing** topics or "none". The schema lists only glossary topics, so it
+cannot invent one, and a wrong pick still has to pass retrieval and the Critic. Each LLM decision
+appears in the trace as a `map` message, and answers are cached per run.
+
+```bash
+python -m hia.cli duties          # keywords only vs keywords + LLM, on data/eval/duty_topics.json
+```
+
+On 28 hand-labelled duties worded the way real job ads word them (6 with no fitting topic),
+keywords alone found the topic for 3 of 22 duties; with Claude, 22 of 22, with no wrong topic
+picked and all 6 "no topic" duties left unmapped (`samples/duty_matching.md`). The labels were
+written by us, so treat it as a check, not a benchmark.
 
 ### Question-quality audit
 
@@ -731,6 +769,68 @@ Read these numbers with their limits:
 The 8 remaining errors are listed in the report as concrete targets, for example
 "पच्चीस वर्ग मीटर" (an unknown unit), "बारह महीने यानी एक साल" (12 months = 1 year) and
 "दो किस्तों में" (an instalment count). "सौ दिन" (a bare hundred) was one, and is fixed.
+
+### Choosing the question language
+
+Before the interview, the candidate chooses how questions are shown: **हिंदी** only, **हिंदी + English**
+(default) or **English** only (web app: a choice above "Start interview"; terminal: asked at the start, or
+`--language hi|hi+en|en`). It changes only what is shown: answers can be in any form and grading is the
+same. The report records the choice ("Questions shown in: English only"), so an interviewer knows whether
+the candidate needed English. A question with no English version (Part 2 offline) is shown in Hindi with
+a note rather than left blank. Code: `hia/display.py`.
+
+### Romanised Hindi answers
+
+Candidates often type Hindi in English letters. Before grading, `hia/tools/romanised.py` rewrites
+the words that carry a figure or change its meaning into Devanagari, and leaves everything else as
+typed: "dhai lakh rupaye" → "ढाई lakh रुपये", "shayad 30 din" → "शायद 30 दिन" (a hedge), "pata nahi"
+(don't know), "dhai lakh nahi, do lakh" (a retraction), "parivar patra hai" (eligible). Words that are
+also English or everyday Hindi ("do", "saath" = with) are converted only before a unit or number.
+The report keeps the candidate's own text and notes how it was read.
+
+| Check | Result |
+|---|---|
+| 714 romanised answers in the myScheme set, with / without the converter | 714/714 · 0/714 |
+| 24 hand-written spellings (typos, mixed English), first try | 20/24 → 28/29 after fixes (`tests/test_romanised.py`) |
+
+Without the converter, correct answers were graded "missing" and hedges like "shayad 3000 rupaye"
+were graded **correct**. The 714 answers use the converter's own spellings, so the hand-written set is
+the fairer test. Known gap: weeks are not converted to days ("do hafte").
+
+### Larger real test set: myScheme (342 real schemes)
+
+The two sets above are small (34 and 119 answers). `hia/myscheme.py` builds a larger one from
+**myscheme.gov.in**, using the Hugging Face dataset
+[`pramanikkunal65/GovtScheme_AI`](https://huggingface.co/datasets/pramanikkunal65/GovtScheme_AI)
+(MIT; a scrape of 4,644 central and state schemes, English text):
+
+```bash
+python -m hia.cli import-myscheme --per-topic 100        # downloads the CSV once → data/benchmark/myscheme_v1.json
+python -m hia.cli benchmark --data data/benchmark/myscheme_v1.json --research   # → samples/benchmark_myscheme.md
+```
+
+- **Facts:** a scheme sentence that states exactly one figure for pension, one-time assistance,
+  income limit or minimum age. Ranges, "up to", several amounts and answer-naming titles are skipped.
+- **Answers:** for each fact, labelled Hindi answers made by rule: digits, lakh form, Hindi number
+  words, a wrong figure, a hedge and "don't know". No LLM, no cost.
+- **Two checks:** the Verifier grades every answer, and the research workflow runs on each sentence.
+
+| Measure (357 facts, 1,887 answers, offline) | First run (unseen) | After fixes |
+|---|---|---|
+| Answers graded correctly | 1882/1902 (99%) | 1887/1887 |
+| Research: correct figure published | 0/360 (all declined) | **265/357 (74%)** · 3 wrong topic · 89 declined |
+
+The first run found real problems, fixed since: a parser crash on "One time grant…", "तीन सौ
+पचहत्तर" read as two figures, offline research knowing only Hindi topic phrases, and questions
+whose scheme title gave the answer away.
+
+Read these numbers with their limits:
+- The gold values come from patterns, not from a person. A random sample of 50 is written to
+  `data/benchmark/myscheme_v1_review_sample.csv` for a human check.
+- Template answers are much tidier than real candidates' speech, so the grading score is an
+  upper bound, not real-world accuracy.
+- There are no outdated answers (myScheme has only current rules), and the text is a scrape
+  that may be out of date.
 
 ### Interview for a real job: Gram Rozgar Sevak (MGNREGA)
 
@@ -845,7 +945,7 @@ passage, and an answer is graded against the cited fact.
   | `max_draft_revisions` | 1 | Curator redrafts per topic after the Critic rejects every draft |
   | `beam_width` | 2 | drafts kept after the Critic ranks them |
   | `max_followups` | 2 | Interviewer follow-ups per question (missing / partial answers) |
-  | — | 1 | confirmation per question (wrong / outdated / ambiguous / wrong item) |
+  | `confirm_answers` | off | one "do you confirm?" turn after a wrong / outdated / ambiguous answer (off: recorded at once) |
   | `max_repeats` | 1 | "please repeat" requests per question on a low-confidence transcript |
   | `max_clarifications` | 2 | "I don't understand" turns per question answered by a rephrasing (not graded) |
   | `interview_time_budget_s` | 1200 | Part 1 of a session: 20 minutes of job policy questions; the rest is listed as not asked |
@@ -855,7 +955,44 @@ passage, and an answer is graded against the cited fact.
   LangGraph's step limit for each workflow is computed from these caps and the
   input size, so raising a cap or adding duties never aborts a run.
 - Low-confidence transcripts are never graded. Behavioural answers are recorded, never scored
-  (a non-answer is re-asked once).
+  (a non-answer is re-asked once). A behavioural question can carry a **checklist** of 3-4 points
+  (`hia/checklist.py`; format in `data/repository/README.md`). The report then says "covered 3 of 4
+  points", with a ✅ or ⬜ per point and the words that showed each one. A point linked to a rule is
+  pinned to the current fact when the questions are prepared and checked with the same number reading
+  as factual answers; the others use key phrases. It is a guide for the human interviewer: no verdict,
+  no pass/fail, and a point not mentioned is not counted as an error.
+- **Follow-up for behavioural answers.** When a real behavioural answer leaves checklist points
+  unmentioned, one more question is asked. **By default it is the fixed open question** "आप और कौन-कौन से
+  कदम उठाएँगे?" ("What other steps would you take?"), because it recovered as many points or more than the
+  search in every evaluation run (below). Setting `probe_strategy = "tree"` (or `PROBE_STRATEGY=tree` in
+  `.env`, or the *Behavioural follow-up* choice in the web app) uses the **Tree-of-Thoughts search**
+  instead (`hia/agents/prober.py`), kept to demonstrate and compare. Level 1 picks *what* to probe: each unmentioned point, or "dig into" a vague step the
+  candidate promised (a phrase that must really be in their answer). Level 2 writes 3 wordings (LLM, or
+  templates offline) and rejects any that give the answer away, repeat the question, are yes/no, or are
+  not short spoken Hindi. The survivors are ranked. If every wording of an option fails, the search goes
+  back and tries the next option; if all fail, the fixed follow-up is asked. At most 4 LLM calls. Every
+  option, rejected wording and backtrack is posted on the bus (🌳 in the web app's feed) and summarised in
+  the report; points first mentioned after the follow-up are marked *(after the follow-up)*. Settings:
+  `probe_followups` (on), `probe_strategy` (`fixed` | `tree`, default `fixed`), `probe_breadth` = 3,
+  `probe_beam` = 2.
+
+  `python -m hia.cli probe-eval` compares it with the fixed follow-up ("what other steps would you
+  take?") and a one-shot version (top option, first wording, no checks) on 13 fictional cases. Points
+  recovered, of 23 the candidates knew but had not said:
+
+  | Candidates played by | Prober wordings | Fixed | One-shot | Tree of Thoughts | Results |
+  |---|---|---|---|---|---|
+  | fixed rules | offline templates | **9** | 6 (2 give-aways) | 6 | [`probe_eval.md`](samples/probe_eval.md) |
+  | Claude | offline templates | **23** | 21 (2 give-aways) | **23** | [`probe_eval_llm_candidates.md`](samples/probe_eval_llm_candidates.md) |
+  | Claude | Claude | **22** | 18 (1 give-away) | 19 | [`probe_eval_claude_llm_candidates.md`](samples/probe_eval_claude_llm_candidates.md) |
+
+  **The tree did not recover more points than the generic question in any run.** Claude-played candidates
+  tell an open "what else?" everything they know, while a targeted follow-up narrows the reply to one
+  topic. The tree did beat one-shot (it never gave an answer away), and with Claude its questions build on
+  the candidate's own words ("आपने रसीद देखने की बात कही…"). The cost was 3 LLM calls per follow-up. One
+  run per setting, 13 fictional cases, and LLM candidates are not real people, so small differences may be
+  noise. The Claude runs also showed the checklist's key phrases ticking 2 points the candidate did not
+  know ("नियम", "डुप्लीकेट" used in passing); those are not credited.
 - Live interviews (`--interactive`): an empty line is treated as *no answer*
   (sent with confidence 0, so the Interviewer asks the candidate to repeat; nothing
   is put in their mouth). Ctrl-D or Ctrl-C ends the session: the findings so far
@@ -869,8 +1006,8 @@ passage, and an answer is graded against the cited fact.
 - The report never shows a prompted answer as plain "correct": the Summary has a
   *First answer* and a *Final* column, and each question says how the verdict was
   reached ("first answer partly correct → follow-up (it described the missing item) →
-  correct"). A confirmation request is only sent when the answer was doubted, and a
-  list follow-up describes the missing document, so both count as prompting.
+  correct"). A list follow-up describes the missing document, so it counts as prompting
+  (as does the optional confirmation request, when switched on).
 - The system assesses factual knowledge only (not accent, manner or personality)
   and makes no hiring decision.
 

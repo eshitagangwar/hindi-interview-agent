@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from .. import checklist
 from ..llm.base import validated
 from ..models import Fact, Question
 from ..tools.numbers import normalise, parse_numbers
@@ -39,11 +40,42 @@ class CuratorAgent:
 
     # ---- planning ------------------------------------------------------------
     def duty_topic(self, duty_text: str) -> str | None:
+        return self.match_duty(duty_text)[0]
+
+    def match_duty(self, duty_text: str) -> tuple[str | None, str]:
+        """(topic, how): which glossary topic a duty needs, and how that was decided.
+
+        1. keywords: an English or Hindi glossary term appears in the duty (offline, exact);
+        2. llm: no keyword matched, so the LLM picks one of the EXISTING topics or "none"
+           (it cannot invent a topic; a wrong pick still has to pass retrieval and the Critic).
+        Answers are cached per run, so a duty is never sent twice."""
         lowered = duty_text.lower()
-        for spec in self.ctx.glossary.topics:
-            if any(term in lowered for term in spec["en"]):
-                return spec["topic"]
-        return None
+        hits = [(len(term), spec["topic"]) for spec in self.ctx.glossary.topics
+                for term in spec["en"] + spec.get("hi", []) if term.lower() in lowered]
+        if hits:  # the most specific (longest) term wins: "जॉब कार्ड जारी" over "दिन के भीतर"
+            return max(hits, key=lambda h: h[0])[1], "keywords"
+        cache = self.ctx.extras.setdefault("duty_topics", {})
+        if duty_text not in cache:
+            cache[duty_text] = self._llm_topic(duty_text)
+        return cache[duty_text]
+
+    def _llm_topic(self, duty_text: str) -> tuple[str | None, str]:
+        topics = self.ctx.glossary.topics
+        if not self.ctx.llm.enabled or not duty_text.strip():
+            return None, "no keyword match"
+        names = [t["topic"] for t in topics]
+        listing = "\n".join(f"- {t['topic']}: {t['label_en']} ({t.get('unit', '')})" for t in topics)
+        schema = prompts.duty_topic_schema(names)
+        out = validated(self.ctx.llm.complete_json(prompts.DUTY_TOPIC_SYSTEM,
+                                                   f"Topics:\n{listing}\n\nJob duty: {duty_text}", schema),
+                        schema)  # checked here too, as every agent does (the provider may skip the base class)
+        if not out or out["topic"] not in names:
+            self.ctx.bus.send(self.name, "controller", "map", f"duty not mapped: {duty_text}",
+                              duty=duty_text, topic=None, decided_by="llm")
+            return None, "llm: none"
+        self.ctx.bus.send(self.name, "controller", "map", f"duty → {out['topic']} (LLM): {duty_text} — "
+                          f"{out['reason']}", duty=duty_text, topic=out["topic"], decided_by="llm")
+        return out["topic"], "llm"
 
     def plan_agenda(self, posting: dict, all_postings: list[dict]) -> list[dict]:
         """Rank this posting's duties by how often their topic recurs across postings."""
@@ -58,6 +90,7 @@ class CuratorAgent:
                 continue
             seen.add(key)
             agenda.append({"duty": duty["text_en"], "topic": topic,
+                           "matched_by": self.match_duty(duty["text_en"])[1],
                            "frequency": freq.get(topic, 1) if topic else 1, "order": order})
         agenda.sort(key=lambda a: (-a["frequency"], a["order"]))
         return agenda
@@ -219,10 +252,14 @@ class CuratorAgent:
             if d["text_hi"].strip()
         ]
 
-    @staticmethod
-    def behavioral(posting: dict) -> list[Question]:
+    def behavioral(self, posting: dict) -> list[Question]:
+        """Behavioural questions as written in the posting; each checklist point that names a rule is pinned
+        to the current fact's figure now, so the interview checks against the same version as everything else."""
+        bank = self.ctx.bank_for(self.name)
         return [
             Question(qid=b["qid"], kind="behavioral", topic=b["qid"], text_hi=b["text_hi"],
-                     text_en=b["text_en"], answer_type="free", strategy="behavioral")
+                     text_en=b["text_en"], answer_type="free", strategy="behavioral",
+                     checklist=checklist.pin(b.get("checklist", []), bank, posting.get("scheme", ""),
+                                             posting.get("jurisdiction")))
             for b in posting.get("behavioral", [])
         ]

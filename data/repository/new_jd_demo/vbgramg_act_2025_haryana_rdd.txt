@@ -1,0 +1,22 @@
+---
+type: circular
+circular_id: VBGRAMG-HR-RDD-2026
+scheme: vbgramg
+jurisdiction: India   # the 125-day guarantee is in the central Act; the page is Haryana's summary of it
+effective_date: 2026-07-01   # go-live date of the Act (MGNREGA repealed the same day); the page itself is dated 13 April 2026
+publication_date: 2026-04-13
+title_en: VB-G RAM G Act, 2025 — scheme page, Rural Development Department, Government of Haryana (REAL, excerpt)
+source_url: https://haryanarural.gov.in/vbgramg/
+---
+[page 1]
+The Parliament has passed the historic Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission (Gramin): VB-G RAM G Act, 2025. This Act is aligned with the national vision of Viksit Bharat@2047 and replaces the existing Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA).
+[page 1]
+125 Days of Guaranteed Employment: Through this bill, every rural household whose adult members are willing to do unskilled manual labor will be provided with 125 days of guaranteed employment in each financial year.
+[page 1]
+For this, state governments will have to make an advance announcement of the period of up to 60 days in the financial year. Laborers will continue to receive 125 days of guaranteed employment during the remaining 305 days, benefiting both farmers and laborers.
+[page 1]
+Provision for unemployment allowance.
+[page 1]
+Implementation, Transparency and Monitoring: Transparency and accountability will be ensured through biometric authentication, spatial technology-based planning, mobile and dashboard-based monitoring, a weekly public disclosure system, and a robust social audit mechanism.
+[page 1]
+Wages: Under the scheme, minimum wages of Rs. 409/- per manday notified by the Ministry of Rural Development, Govt of India w.e.f. 30th June, 2026.

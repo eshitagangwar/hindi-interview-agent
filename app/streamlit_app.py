@@ -36,6 +36,7 @@ from hia.llm import PROVIDERS, get_llm  # noqa: E402
 from hia.tools.corpus import load_json, load_passages, load_postings  # noqa: E402
 from hia.tools.sources import LocalRepository  # noqa: E402
 from hia import discovery  # noqa: E402
+from hia import display  # noqa: E402
 
 st.set_page_config(page_title="Hindi Interview Agents", page_icon="🗣️", layout="wide")
 
@@ -43,9 +44,10 @@ st.set_page_config(page_title="Hindi Interview Agents", page_icon="🗣️", lay
 SERIES = {"light": ("#2a78d6", "#eb6834"), "dark": ("#3987e5", "#d95926")}
 AGENT_ICON = {"librarian": "📚", "researcher": "🔎", "verifier": "🔬", "critic": "🧐", "curator": "🗂️",
               "planner": "🧭", "interviewer": "🎤", "reader": "👂", "candidate": "🙋", "controller": "⚙️",
-              "factbank": "🗄️", "question_set": "📋", "report": "📝", "llm": "🤖"}
+              "factbank": "🗄️", "question_set": "📋", "report": "📝", "llm": "🤖", "prober": "🌳"}
 KIND_STYLE = {"reject": "🔴", "drop": "🔴", "denied": "🔴", "approve": "🟢", "publish": "🟢", "commit": "🟢",
-              "skip": "⚪", "next": "🧭", "grade": "⚖️", "claim": "👂", "escalate": "🟠"}
+              "skip": "⚪", "next": "🧭", "grade": "⚖️", "claim": "👂", "escalate": "🟠",
+              "probe_option": "🌿", "probe_prune": "✂️", "probe_backtrack": "↩️", "probe_choice": "🌳"}
 
 
 # ---- shared helpers --------------------------------------------------------------------
@@ -62,8 +64,28 @@ def make_ctx() -> RunContext:
     return RunContext.create(settings, llm, MessageBus(), store_dir=Path(st.session_state.store))
 
 
+SCHEMES = load_json(DATA_DIR / "glossary.json")["schemes"]
+REAL_SCHEMES = {k for k, v in SCHEMES.items() if v.get("provenance") == "real"}
+
+
+def real_only() -> bool:
+    """Demo switch (sidebar, on by default): show only schemes backed by real public documents."""
+    return st.session_state.get("real_only", True)
+
+
+def shown(scheme: str | None) -> bool:
+    return not real_only() or scheme in REAL_SCHEMES
+
+
+def keep_valid(key: str, options: list[str]) -> None:
+    """A selectbox remembers its last choice; drop it when that job is no longer listed (just ingested,
+    or hidden by the Real schemes only switch), so the box falls back to the first job shown."""
+    if st.session_state.get(key) not in options:
+        st.session_state.pop(key, None)
+
+
 def all_postings(store: Path) -> list[dict]:
-    return load_postings([DATA_DIR / "postings", corpus_dirs(store)[1]])
+    return [p for p in load_postings([DATA_DIR / "postings", corpus_dirs(store)[1]]) if shown(p.get("scheme"))]
 
 
 def _per_line(text: str, mark: str) -> str:
@@ -71,6 +93,15 @@ def _per_line(text: str, mark: str) -> str:
     and a single newline would otherwise run the options (क) (ख) (ग) (घ) together on one line."""
     return "\n\n".join("  \n".join(f"{mark}{ln.strip()}{mark}" for ln in p.splitlines() if ln.strip())
                        for p in text.split("\n\n") if p.strip())
+
+
+def question_md(text_hi: str, text_en: str, language: str) -> str:
+    """The question as the candidate chose to see it: Hindi bold, English italic (or English alone)."""
+    out = []
+    for kind, text in display.parts(text_hi, text_en, language):
+        out.append(bold(text) if kind == "hi" or (kind == "en" and language == "en") else
+                   italic(text))
+    return "  \n".join(out)
 
 
 def bold(text: str) -> str:
@@ -128,8 +159,16 @@ def summary_block(ctx: RunContext) -> None:
 # ---- sidebar ---------------------------------------------------------------------------
 with st.sidebar:
     st.title("🗣️ Hindi Interview Agents")
-    st.caption("Multi-agent capstone demo · main demo data is **fictional**; the MGNREGA job and the benchmark "
-               "use **real** public documents (see `data/DISCLAIMER.md`)")
+    st.session_state.setdefault("real_only", True)
+    st.toggle("Real schemes only", key="real_only",
+              help="On (default): only schemes backed by real public documents (MGNREGA, VB-G RAM G). "
+                   "Off: also the built-in development data used by the tests and the evaluation.")
+    if real_only():
+        st.caption("Multi-agent capstone demo · real public documents: MGNREGA guidelines and the VB-G RAM G "
+                   "Act, 2025 (see `data/DISCLAIMER.md`)")
+    else:
+        st.caption("Multi-agent capstone demo · main demo data is **fictional**; the MGNREGA job and the "
+                   "benchmark use **real** public documents (see `data/DISCLAIMER.md`)")
     st.session_state.setdefault("store", str(STORE_DIR))
     st.session_state.setdefault("provider", get_settings().llm_provider)
     st.text_input("Store folder (long-term memory)", key="store")
@@ -156,9 +195,11 @@ with tab_interview:
         st.info("No question sets yet. In **Pipeline**, run *Research* and *Prepare* first.")
     elif live is None:
         st.subheader("Start an interview")
-        pid = st.selectbox("Job", [p["posting_id"] for p in ready],
+        keep_valid("job_pid", [p["posting_id"] for p in ready])
+        pid = st.selectbox("Job", [p["posting_id"] for p in ready], key="job_pid",
                            format_func=lambda i: next(p["title_en"] for p in ready if p["posting_id"] == i))
-        st.caption("You are the candidate. Answer in Hindi (or English figures such as `2.5 lakh`). "
+        st.caption("You are the candidate. Answer in Hindi — Devanagari or typed in English letters "
+                   "(`dhai lakh rupaye`, `pandrah din`, `pata nahi`) — or with figures such as `2.5 lakh`. "
                    "Press Enter on an empty box to see the 'please repeat' path.")
         qs = load_json(store / f"questions_{pid}.json")["questions"]
         if not any(q.get("role") for q in qs):
@@ -174,8 +215,20 @@ with tab_interview:
         p2_min = c3.number_input("Part 2 minutes", 2, 30, defaults.awareness_time_budget_s // 60, step=1,
                                  disabled=p2_n == 0)
         st.caption(f"Up to **{p1_min + (p2_min if p2_n else 0)} minutes** in total.")
+        language = st.radio(f"{display.ASK[0]}  \n{display.ASK[1]}", list(display.LANGUAGES),
+                            index=list(display.LANGUAGES).index(display.DEFAULT), horizontal=True,
+                            format_func=display.LANGUAGES.get, key="interview_language",
+                            help="Only changes what is shown. Answer in any form; grading is the same, and the "
+                                 "report records the choice.")
+        probe = st.radio("Behavioural follow-up", ["fixed", "tree"], horizontal=True, key="probe_strategy",
+                         format_func={"fixed": "Fixed open question (default)", "tree": "Tree-of-Thoughts search"}.get,
+                         help="When a behavioural answer leaves checklist points unmentioned, one follow-up is asked. "
+                              "The fixed question recovered as many points or more in every evaluation run "
+                              "(samples/probe_eval*.md); the search is kept to demonstrate and compare.")
         if st.button("Start interview", type="primary"):
             ctx = make_ctx()
+            ctx.settings.interview_language = language
+            ctx.settings.probe_strategy = probe
             ctx.settings.interview_time_budget_s = int(p1_min * 60)
             ctx.settings.awareness_questions = int(p2_n)
             ctx.settings.awareness_time_budget_s = int(p2_min * 60)
@@ -199,18 +252,19 @@ with tab_interview:
                     st.markdown(entry["text"])
             turn = live.current
             if turn is not None:
+                lang = live.ctx.settings.interview_language
                 with st.chat_message("assistant", avatar="🎤"):
-                    st.markdown(f"{bold(turn.text_hi)}  \n{italic(turn.text_en)}")
+                    st.markdown(question_md(turn.text_hi, turn.text_en, lang))
                     if show_grading:  # the mode ("followup", "confirm") would hint at the verdict
                         st.caption(f"{turn.qid} · {turn.mode}")
                 answer = st.chat_input("उत्तर / your answer")
                 if answer is not None:
                     chat.append({"role": "assistant", "avatar": "🎤",
-                                 "text": f"{bold(turn.text_hi)}  \n{italic(turn.text_en)}"})
+                                 "text": question_md(turn.text_hi, turn.text_en, lang)})
                     chat.append({"role": "user", "avatar": "🙋", "text": answer or "*(no answer)*"})
                     before = len(live.ctx.bus.messages)
                     live.answer(answer)
-                    grades = [m for m in live.ctx.bus.messages[before:] if m.kind in ("grade", "next", "skip")]
+                    grades = [m for m in live.ctx.bus.messages[before:] if m.kind in ("grade", "next", "skip", "probe_choice")]
                     if grades:
                         chat.append({"role": "assistant", "avatar": "⚖️", "grading": True,
                                      "text": "\n".join(f"- {party(m.sender)}: {m.summary}" for m in grades)})
@@ -231,7 +285,8 @@ with tab_interview:
                 st.rerun()
         with right:
             st.subheader("Agents talking")
-            st.caption("Every hand-off between agents, newest first. 🧭 = Planner's choice, ⚖️ = Verifier's grade.")
+            st.caption("Every hand-off between agents, newest first. 🧭 = Planner's choice, ⚖️ = Verifier's grade, "
+                       "🌳 = Prober's follow-up search (🌿 option, ✂️ rejected wording, ↩️ going back).")
             if show_grading or live.finished:
                 show_feed(live.ctx.bus.messages)
             else:  # the feed carries the Verifier's grades, so it waits for the end like the report
@@ -346,22 +401,26 @@ with tab_pipeline:
             uploads.mkdir(parents=True, exist_ok=True)
             for f in st.session_state.get("ingest_files") or []:
                 name = Path(f.name).name  # never trust a client path
-                if re.fullmatch(r"[\w\-. ()]+\.(txt|md|pdf|docx|doc)", name, flags=re.I):
+                if re.fullmatch(r"[\w\-. ()]+\.(txt|md|docx|doc)", name, flags=re.I):
                     (uploads / name).write_bytes(f.getvalue())
                     saved.append(name)
             if saved:
                 st.session_state.ingest_source = my_uploads
                 st.session_state.ingest_saved = saved
 
-        st.session_state.setdefault("ingest_source", "Sample repository (fictional, data/repository)")
-        source = st.radio("Repository", ["Sample repository (fictional, data/repository)",
-                                          "Real MGNREGA job + guidelines (data/repository/real)", my_uploads],
-                          horizontal=False, key="ingest_source")
-        st.file_uploader("Add documents (.txt, .md, .pdf, .docx)",
-                         type=["txt", "md", "pdf", "docx", "doc"], accept_multiple_files=True,
+        new_jd = "New job demo: Gram Rozgar Sahayak 2026 + VB-G RAM G Act (data/repository/new_jd_demo)"
+        real = "Real MGNREGA job + guidelines (data/repository/real)"
+        sample = "Sample repository (fictional, data/repository)"
+        sources = [new_jd, real, my_uploads] if real_only() else [sample, real, new_jd, my_uploads]
+        if st.session_state.get("ingest_source") not in sources:
+            st.session_state.ingest_source = sources[0]
+        source = st.radio("Repository", sources, horizontal=False, key="ingest_source")
+        st.file_uploader("Add documents (.txt, .md, .docx)",
+                         type=["txt", "md", "docx", "doc"], accept_multiple_files=True,
                          key="ingest_files", on_change=save_uploads,
-                         help="PDF and Word files are converted to text. Scanned (image-only) PDFs and "
-                              "old .doc files cannot be read yet; you will see why.")
+                         help="Word files are converted to text. PDF files are switched off for now (Hindi "
+                              "PDFs often use old fonts that cannot be read); save a PDF as Word or text "
+                              "first. Old .doc files cannot be read either; you will see why.")
         if st.session_state.get("ingest_saved"):
             names = st.session_state.ingest_saved
             st.success(f"{len(names)} file(s) saved to My uploads: {', '.join(names)}. "
@@ -376,8 +435,8 @@ with tab_pipeline:
                          "Claude web search (needs the Claude provider; each search is a paid call) for the "
                          "duties the fact bank cannot cover yet. Nothing is fetched until you approve it below.")
         if st.button("Run ingest", type="primary"):
-            repo = (DATA_DIR / "repository" if source.startswith("Sample") else
-                    DATA_DIR / "repository" / "real" if source.startswith("Real") else uploads)
+            repo = {sample: DATA_DIR / "repository", real: DATA_DIR / "repository" / "real",
+                    new_jd: DATA_DIR / "repository" / "new_jd_demo"}.get(source, uploads)
             ctx = make_ctx()
             local = LocalRepository(repo)
             docs = local.documents() if repo.exists() else []
@@ -452,17 +511,19 @@ with tab_pipeline:
         st.caption("🔎 Researcher proposes facts → 🔬 Verifier checks them against the passage → fact bank.")
         if st.button("Run research"):
             ctx = make_ctx()
-            state = run_research(ctx, load_passages([DATA_DIR / "circulars", corpus_dirs(store)[0]]))
-            current = [f for f in ctx.bank.all() if f.status == "current"]
+            passages = [p for p in load_passages([DATA_DIR / "circulars", corpus_dirs(store)[0]]) if shown(p.scheme)]
+            state = run_research(ctx, passages)
+            current = [f for f in ctx.bank.all() if f.status == "current" and shown(f.scheme)]
             st.session_state.pipeline = ("Research", ctx, f"{len(current)} current facts, "
                                          f"{len(state['rejected'])} rejected, {len(ctx.bank.open_reviews())} for review")
     with r2:
         st.subheader("Workflow 2 · Prepare a job")
         st.caption("🗂️ Curator drafts cited questions → 🧐 Critic scores them → best committed (+ scenario probe).")
         postings = all_postings(store)
+        keep_valid("prep_pid", [p["posting_id"] for p in postings])
         pid = st.selectbox("Job posting", [p["posting_id"] for p in postings], key="prep_pid",
                            format_func=lambda i: next(p["title_en"] for p in postings if p["posting_id"] == i))
-        if st.button("Run prepare"):
+        if st.button("Run prepare", disabled=not postings):
             ctx = make_ctx()
             if not ctx.bank.all():
                 st.warning("The fact bank is empty: run research first.")
@@ -480,7 +541,7 @@ with tab_pipeline:
 # ---- Memory ----------------------------------------------------------------------------
 with tab_memory:
     ctx = make_ctx()
-    facts = ctx.bank.all()
+    facts = [f for f in ctx.bank.all() if shown(f.scheme)]
     st.subheader(f"Fact bank · {len(facts)} facts")
     if facts:
         st.dataframe(pd.DataFrame([{"scheme": f.scheme, "topic": f.topic, "value": f.display_value(),
@@ -489,13 +550,16 @@ with tab_memory:
                      hide_index=True, width="stretch")
     else:
         st.caption("Empty: run research in the Pipeline tab.")
-    reviews = ctx.bank.open_reviews()
+    reviews = [r for r in ctx.bank.open_reviews() if shown(r["key"][0])]
     st.subheader(f"Review queue · {len(reviews)} open")
     if reviews:
         st.json(reviews, expanded=False)
     st.subheader("Question sets")
+    listed = {p["posting_id"] for p in all_postings(store)}
     for path in sorted(store.glob("questions_*.json")):
         data = load_json(path)
+        if data["posting_id"] not in listed:
+            continue
         with st.expander(f"{data['posting_id']} · {len(data['questions'])} questions"):
             st.dataframe(pd.DataFrame([{"qid": q["qid"], "role": q.get("role", "main"), "level": q.get("level", ""),
                                         "question (English)": q["text_en"], "pinned value":
@@ -503,6 +567,12 @@ with tab_memory:
                          hide_index=True, width="stretch")
             if data.get("uncovered"):
                 st.caption("Uncovered duties: " + "; ".join(u["duty"] for u in data["uncovered"]))
+            for q in data["questions"]:
+                if q.get("checklist"):
+                    st.markdown(f"**{q['qid']} checklist** (points a good answer usually mentions; shown in the "
+                                "report as covered / not mentioned, never scored):\n"
+                                + "\n".join(f"- {c['point']}" + (" · *linked to a rule*" if c.get("fact_id") else "")
+                                             for c in q["checklist"]))
 
 
 # ---- Eval & diagrams -------------------------------------------------------------------
@@ -531,9 +601,14 @@ def mermaid(code: str, height: int = 520) -> None:
 
 with tab_eval:
     st.subheader("Does the multi-agent design help? Full system vs one-way ablation")
-    st.caption("Fictional development set (data/eval/), labelled by the author with an AI assistant; offline rules. One-way = same agents, but every hand-off "
-               "happens once: no Verifier checks, no supersession, no follow-ups.")
-    if st.button("Run evaluation") or "eval" in st.session_state:
+    if real_only():
+        st.caption("This evaluation runs on the built-in development set, not on real schemes. Turn off "
+                   "**Real schemes only** in the sidebar to run it.")
+    else:
+        st.caption("Fictional development set (data/eval/), labelled by the author with an AI assistant; offline "
+                   "rules. One-way = same agents, but every hand-off happens once: no Verifier checks, no "
+                   "supersession, no follow-ups.")
+    if not real_only() and (st.button("Run evaluation") or "eval" in st.session_state):
         r = st.session_state.setdefault("eval", eval_results())
         rows = [("Interview outcome", r["interview"]["full"], r["interview"]["one-way"]),
                 ("First-answer grade", r["grader"], r["grader_one_way"]),
@@ -577,6 +652,7 @@ with tab_eval:
         st.info("No question sets yet. Run *Research* and *Prepare* in the Pipeline tab first.")
     else:
         qc1, qc2 = st.columns([3, 2])
+        keep_valid("q_pid", [p["posting_id"] for p in q_ready])
         q_pid = qc1.selectbox("Question set", [p["posting_id"] for p in q_ready], key="q_pid",
                               format_func=lambda i: next(p["title_en"] for p in q_ready if p["posting_id"] == i))
         use_judge = qc2.checkbox("Independent LLM judge", value=False,

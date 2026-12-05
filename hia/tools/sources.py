@@ -1,6 +1,7 @@
 """Document sources the Librarian can pull from.
 
-* LocalRepository — a folder of .txt / .md / .pdf / .docx files (default: data/repository/).
+* LocalRepository — a folder of .txt / .md / .docx files (default: data/repository/).
+  PDF reading is switched off for now (PDF_ENABLED); a PDF is reported with the reason.
   PDF and Word files are converted to text first (pdf_to_text, docx_to_text):
   "[page N]" markers are kept, bullets become "- " lines so job duties are still
   found. A scanned PDF has no text layer and is reported, not guessed (OCR is a
@@ -61,7 +62,12 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
     return {}, text  # no closing ---: treat everything as body
 
 
-SUPPORTED = (".txt", ".md", ".pdf", ".docx")
+# PDF reading is switched off for now: Hindi PDFs often use legacy fonts (Kruti Dev) whose text
+# comes out as Latin letters ("vkWuykbu" for "ऑनलाइन"), which the agents cannot read. The code
+# (pdf_to_text) stays; set this to True to turn PDFs back on.
+PDF_ENABLED = False
+PDF_OFF = "PDF files are switched off for now — save it as Word (.docx) or text (.txt) and add it again"
+SUPPORTED = (".txt", ".md", ".pdf", ".docx") if PDF_ENABLED else (".txt", ".md", ".docx")
 LOCAL_MAX_BYTES = 25 * 1024 * 1024   # per local or uploaded file (guidelines books can be large)
 _BULLET = re.compile(r"^\s*[•●▪◦‣∙·■□➢➤►\uf0b7\uf0a7\uf076]\s*")
 
@@ -119,8 +125,10 @@ def docx_to_text(data: bytes) -> str:
 def read_document(path: Path) -> tuple[str, str]:
     """(text, format) for a supported file. Raises ValueError with a reason a person can act on."""
     suffix = path.suffix.lower()
+    if suffix == ".pdf" and not PDF_ENABLED:
+        raise ValueError(PDF_OFF)
     if suffix == ".doc":
-        raise ValueError("old Word format (.doc) is not supported — save it as .docx or PDF")
+        raise ValueError("old Word format (.doc) is not supported — save it as .docx" + (" or PDF" if PDF_ENABLED else ""))
     if suffix not in SUPPORTED:
         raise ValueError(f"unsupported file type {suffix or '(none)'}")
     if path.stat().st_size > LOCAL_MAX_BYTES:
@@ -144,7 +152,7 @@ def read_document(path: Path) -> tuple[str, str]:
 
 
 class LocalRepository:
-    """A folder of documents (the 'repository' to research): .txt, .md, .pdf, .docx.
+    """A folder of documents (the 'repository' to research): .txt, .md, .docx (and .pdf when PDF_ENABLED).
 
     Files that cannot be read are listed in `problems` as (file name, reason)
     instead of stopping the run."""
@@ -156,7 +164,7 @@ class LocalRepository:
     def documents(self) -> list[RawDocument]:
         docs, self.problems = [], []
         for path in sorted(p for p in self.folder.iterdir()
-                           if p.is_file() and p.suffix.lower() in (*SUPPORTED, ".doc")):
+                           if p.is_file() and p.suffix.lower() in (*SUPPORTED, ".doc", ".pdf")):
             if path.name.lower() in ("readme.md", "readme.txt"):
                 continue
             try:
@@ -311,6 +319,9 @@ class WebSource:
                 self.problems.append({"url": url, "problem": f"{type(exc).__name__}: {exc}"})
                 continue
             is_pdf = ctype == "application/pdf" or data[:5] == b"%PDF-"
+            if is_pdf and not PDF_ENABLED:
+                self.problems.append({"url": url, "problem": "this link is a PDF; PDF files are switched off for now"})
+                continue
             try:
                 body = pdf_to_text(data) if is_pdf else html_to_text(data.decode("utf-8", errors="replace"))
             except Exception as exc:

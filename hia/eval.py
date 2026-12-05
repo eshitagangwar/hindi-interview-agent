@@ -263,13 +263,14 @@ def interview_outcome(v: Variant, case: dict) -> dict:
 # What each missing coordination step is called in the write-up.
 CAUSE_REFERENCE = "wrong reference fact (no Verifier at research time)"
 CAUSE_HISTORY = "outdated answer called wrong (no supersession history)"
-CAUSE_TURNS = "needed a second turn (no follow-up / confirm / repeat)"
+CAUSE_TURNS = "needed a second turn (no follow-up / repeat)"
+CAUSE_CONFIRM = "needed the confirmation question (optional, off by default in both variants)"
 CAUSE_SEVERAL = "needs more than one of the missing steps at once"
 CAUSE_GRADER = "grader error (same in both variants)"
 
 
 def one_way_causes(case: dict, got: str, full_got: str, full: Variant, one_way: Variant,
-                   loop_ctx: RunContext) -> list[str]:
+                   loop_ctx: RunContext, confirm_got: str | None = None) -> list[str]:
     """Which missing coordination steps, each restored *on its own*, fix a one-way error.
 
     The one-way variant lacks three things: a checked reference fact, the
@@ -292,7 +293,8 @@ def one_way_causes(case: dict, got: str, full_got: str, full: Variant, one_way: 
     if loop_fact is not None and run_loop(loop_ctx, case, loop_fact)["verdict"] == want:
         causes.append(CAUSE_TURNS)
     if not causes:
-        causes.append(CAUSE_SEVERAL if full_got == want else CAUSE_GRADER)
+        causes.append(CAUSE_SEVERAL if full_got == want else
+                      CAUSE_CONFIRM if confirm_got == want else CAUSE_GRADER)
     return causes
 
 
@@ -390,9 +392,12 @@ def _run(llm: LLMClient, cases: list[dict], gold: list[dict], passages: list[Pas
             row["grade_full"] = first_grade(full, case)
             row["grade_one_way"] = first_grade(one_way, case)
         row["full"] = interview_outcome(full, case)
+        full.ctx.settings.confirm_answers = True   # the optional "do you confirm?" turn, for comparison
+        row["full_confirm"] = interview_outcome(full, case)
+        full.ctx.settings.confirm_answers = False
         row["one_way"] = interview_outcome(one_way, case)
         row["one_way_causes"] = one_way_causes(case, row["one_way"]["verdict"], row["full"]["verdict"],
-                                               full, one_way, loop_ctx)
+                                               full, one_way, loop_ctx, row["full_confirm"]["verdict"])
         rows.append(row)
 
     graded = [r for r in rows if r["grade_label"]]
@@ -403,8 +408,12 @@ def _run(llm: LLMClient, cases: list[dict], gold: list[dict], passages: list[Pas
         "grader_one_way": score([(r["grade_label"], r["grade_one_way"]) for r in graded]),
         "interview": {
             "full": score([(r["final_label"], r["full"]["verdict"]) for r in rows]),
+            "full_confirm": score([(r["final_label"], r["full_confirm"]["verdict"]) for r in rows]),
             "one-way": score([(r["final_label"], r["one_way"]["verdict"]) for r in rows]),
         },
+        "turns": {"full": sum(r["full"]["turns"] for r in rows),
+                  "full_confirm": sum(r["full_confirm"]["turns"] for r in rows),
+                  "one-way": sum(r["one_way"]["turns"] for r in rows)},
         "research": research,
         "prepare": {"full": audit_questions(full.ctx, full), "one-way": audit_questions(full.ctx, one_way),
                     "prune": full.prune},
@@ -473,7 +482,10 @@ def render_markdown(r: dict) -> str:
         out.append(f"| Fact bank matches the gold facts ({order}) | {_pct(res['full']['correct'], res['full']['n'])} "
                    f"| {_pct(res['one-way']['correct'], res['one-way']['n'])} |")
     pf, po = r["prepare"]["full"], r["prepare"]["one-way"]
+    fc, t = r["interview"].get("full_confirm"), r.get("turns", {})
     out += [
+        f"| Candidate turns for the {len(rows)} cases (questions answered) | {t.get('full', '—')} "
+        f"| {t.get('one-way', '—')} |",
         f"| Bus messages for the {len(rows)} interview cases (all parties, counted on the bus) "
         f"| {r['messages']['full']} | {r['messages']['one-way']} |",
         "",
@@ -481,6 +493,13 @@ def render_markdown(r: dict) -> str:
         "label is what a careful examiner records after the whole exchange. Some final labels need a turn the "
         "one-way variant does not have (a follow-up, a confirmation or a repeat), so the first-turn row is the "
         "fairer comparison of the grading itself, and the final row shows what the extra turns add.",
+        "",
+        "**Confirmation question (optional, off by default).** The full system no longer asks \u201cdo you "
+        "confirm?\u201d after a wrong, outdated or unsure answer: it was repetitive and cost time. With it switched "
+        f"on (`confirm_answers`), the interview outcome is {_pct(fc['correct'], fc['n']) if fc else '—'} with "
+        f"{t.get('full_confirm', '—')} candidate turns, against {_pct(full['correct'], full['n'])} with "
+        f"{t.get('full', '—')} turns without it. The difference is candidates who corrected a slip when asked "
+        "to confirm; without the question, their first answer is recorded.",
         "",
         "The messages row is the cost of the extra coordination: the full system sends "
         f"{r['messages']['full'] / max(1, r['messages']['one-way']):.1f}× as many messages. Both columns are "

@@ -6,16 +6,69 @@
   "scheme": "vriddha_pension",
   "jurisdiction": "Kalpanik Pradesh",
   "duties": [
-    {"text_en": "Verify the minimum age of applicants"},
-    {"text_en": "Check required documents for the pension"},
-    {"text_en": "Explain the monthly pension amount to beneficiaries"},
-    {"text_en": "Verify household income where required"}
+    {
+      "text_en": "Verify the minimum age of applicants"
+    },
+    {
+      "text_en": "Check required documents for the pension"
+    },
+    {
+      "text_en": "Explain the monthly pension amount to beneficiaries"
+    },
+    {
+      "text_en": "Verify household income where required"
+    }
   ],
   "behavioral": [
     {
       "qid": "B1",
       "text_hi": "अगर कोई बुज़ुर्ग आवेदक अपना आयु प्रमाण पत्र खो चुका है, तो आप उसकी मदद कैसे करेंगे?",
-      "text_en": "If an elderly applicant has lost their age certificate, how would you help them?"
+      "text_en": "If an elderly applicant has lost their age certificate, how would you help them?",
+      "checklist": [
+        {
+          "point": "Accepts another proof of age (Aadhaar, voter ID, school or birth certificate)",
+          "keywords": [
+            "आधार",
+            "वोटर",
+            "मतदाता",
+            "स्कूल",
+            "जन्म प्रमाण",
+            "aadhaar",
+            "voter",
+            "school",
+            "birth certificate"
+          ]
+        },
+        {
+          "point": "Helps get a duplicate certificate",
+          "keywords": [
+            "डुप्लीकेट",
+            "दोबारा",
+            "duplicate",
+            "dobara",
+            "बनवा",
+            "banwa"
+          ]
+        },
+        {
+          "point": "Checks the applicant is at least {value} years old",
+          "topic": "eligibility_age",
+          "keywords": [
+            "न्यूनतम आयु",
+            "minimum age"
+          ]
+        },
+        {
+          "point": "Suggests a government doctor's age certificate if no document exists",
+          "keywords": [
+            "डॉक्टर",
+            "चिकित्सा",
+            "मेडिकल",
+            "doctor",
+            "medical"
+          ]
+        }
+      ]
     }
   ]
 }

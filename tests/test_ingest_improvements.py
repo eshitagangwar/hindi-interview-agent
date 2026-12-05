@@ -15,7 +15,7 @@ from hia.config import Settings
 from hia.graphs.ingest import corpus_dirs, run_ingest
 from hia.llm import OfflineLLM
 from hia.tools import doc_meta
-from hia.tools.sources import LocalRepository, RawDocument
+from hia.tools.sources import PDF_ENABLED, LocalRepository, RawDocument
 
 FIX = Path(__file__).parent / "fixtures" / "documents"
 TAGGED = """---
@@ -90,6 +90,7 @@ def ingest(ctx, folder: Path):
     return state, reads
 
 
+@pytest.mark.skipif(not PDF_ENABLED, reason="PDF reading is switched off (PDF_ENABLED = False)")
 def test_same_circular_as_pdf_and_word_is_catalogued_once(ctx, tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -107,12 +108,15 @@ def test_same_circular_as_pdf_and_word_is_catalogued_once(ctx, tmp_path):
 def test_rerun_skips_known_files_without_reading_them(ctx, tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
-    for name in ("amendment_tagged.pdf", "amendment_tagged.docx"):
+    names = ("amendment_tagged.pdf", "amendment_tagged.docx") if PDF_ENABLED else ("amendment_tagged.docx",)
+    for name in names:
         shutil.copy(FIX / name, repo / name)
+    (repo / "copy.txt").write_text(TAGGED, encoding="utf-8")  # the same circular as text
     ingest(ctx, repo)
     state, reads = ingest(ctx, repo)
-    assert reads == 0 and state["catalogued"] == []  # no Librarian (LLM) read for either file
-    assert all(d["reason"].startswith("unchanged") for d in state["duplicates"]) and len(state["duplicates"]) == 2
+    assert reads == 0 and state["catalogued"] == []  # no Librarian (LLM) read for any file
+    assert all(d["reason"].startswith("unchanged") for d in state["duplicates"])
+    assert len(state["duplicates"]) == len(names) + 1
 
 
 def test_deleting_a_record_lets_its_file_back_in(ctx, tmp_path):
@@ -148,3 +152,24 @@ def test_duplicate_index_is_not_read_as_a_circular(ctx, tmp_path):
     assert len(state["duplicates"]) == 1
     assert (ctx.store_dir / "corpus" / "duplicates.json").exists()
     assert [p.name for p in corpus_dirs(ctx.store_dir)[0].glob("*.json")] == ["KP-GAY-2026-01.json"]
+
+
+# ---- research: a number topic with no figure in the passage (crashed the web app) -----------------
+def test_number_topic_without_a_figure_is_rejected_not_a_crash(ctx, monkeypatch):
+    from hia.agents.researcher import ResearcherAgent
+    from hia.graphs import run_research
+    from hia.models import Passage
+
+    def no_figure(self, passage, attempt, feedback, strategy):
+        # what the Researcher returns when the LLM picks a number topic for a passage with no figure
+        return {"pid": passage.pid, "topic": "pension_amount", "topic_source": "llm", "decided_by": "claude",
+                "kind": "number", "unit": "₹ per month", "attempt": attempt, "strategy": strategy,
+                "feedback_seen": feedback, "evidence_hi": "", "value": None, "raw": "", "items": []}
+
+    monkeypatch.setattr(ResearcherAgent, "propose", no_figure)
+    passage = Passage(pid="X-1:p1", circular_id="X-1", scheme="vriddha_pension", jurisdiction="Kalpanik Pradesh",
+                      effective_date="2026-01-01", page=1, text_hi="मासिक पेंशन राशि की जानकारी दी जाएगी।",
+                      text_en="", doc_type="circular")
+    state = run_research(ctx, [passage])
+    assert not ctx.bank.all() and state["rejected"]
+    assert any("(no figure found)" in m.summary for m in ctx.bus.messages if m.kind == "propose")

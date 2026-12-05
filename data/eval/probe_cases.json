@@ -1,0 +1,659 @@
+{
+ "_comment": "FICTIONAL development set for the Prober (Tree-of-Thoughts follow-up), written by the author with an AI coding assistant. Each case: a behavioural question with its checklist, the candidate's first answer, and a SIMULATED candidate: 'knows' = points they know but did not say (said only if a follow-up targets that point with an open question); 'volunteers' = what they add to a generic 'anything else?'; 'dig_reveals' = what they add when asked to explain the vague step they promised. A point the follow-up itself names (a leak) is not credited. The simulation is a simplification: real candidates do not answer this predictably.",
+ "cases": [
+  {
+   "id": "r1",
+   "question_hi": "अगर कोई मज़दूर कहे कि उसने 20 दिन पहले काम माँगा था और अब तक काम नहीं मिला, तो आप क्या करेंगे?",
+   "question_en": "If a worker says they asked for work 20 days ago and still have none, what would you do?",
+   "checklist": [
+    {
+     "point": "Work within {value} days of applying",
+     "value": 15,
+     "keywords": [
+      "पंद्रह दिन",
+      "15 days"
+     ]
+    },
+    {
+     "point": "Unemployment allowance",
+     "keywords": [
+      "बेरोज़गारी भत्ता",
+      "भत्ता",
+      "allowance"
+     ]
+    },
+    {
+     "point": "Dated receipt",
+     "keywords": [
+      "रसीद",
+      "पावती",
+      "receipt"
+     ]
+    },
+    {
+     "point": "Escalate / complaint",
+     "keywords": [
+      "शिकायत",
+      "कार्यक्रम अधिकारी",
+      "ब्लॉक",
+      "complaint",
+      "programme officer"
+     ]
+    }
+   ],
+   "first_answer": "मैं उसकी रसीद देखूँगा और पंचायत से बात करूँगा।",
+   "knows": [
+    "Unemployment allowance",
+    "Escalate / complaint"
+   ],
+   "volunteers": [],
+   "dig_reveals": [
+    "Escalate / complaint"
+   ],
+   "note": "vague step hides the escalation"
+  },
+  {
+   "id": "r2",
+   "question_hi": "अगर कोई मज़दूर कहे कि उसने 20 दिन पहले काम माँगा था और अब तक काम नहीं मिला, तो आप क्या करेंगे?",
+   "question_en": "If a worker says they asked for work 20 days ago and still have none, what would you do?",
+   "checklist": [
+    {
+     "point": "Work within {value} days of applying",
+     "value": 15,
+     "keywords": [
+      "पंद्रह दिन",
+      "15 days"
+     ]
+    },
+    {
+     "point": "Unemployment allowance",
+     "keywords": [
+      "बेरोज़गारी भत्ता",
+      "भत्ता",
+      "allowance"
+     ]
+    },
+    {
+     "point": "Dated receipt",
+     "keywords": [
+      "रसीद",
+      "पावती",
+      "receipt"
+     ]
+    },
+    {
+     "point": "Escalate / complaint",
+     "keywords": [
+      "शिकायत",
+      "कार्यक्रम अधिकारी",
+      "ब्लॉक",
+      "complaint",
+      "programme officer"
+     ]
+    }
+   ],
+   "first_answer": "मैं कार्यक्रम अधिकारी को शिकायत भेजूँगा।",
+   "knows": [
+    "Work within {value} days of applying",
+    "Unemployment allowance",
+    "Dated receipt"
+   ],
+   "volunteers": [
+    "Dated receipt"
+   ],
+   "dig_reveals": [],
+   "note": "knows the rules, only says them if asked"
+  },
+  {
+   "id": "r3",
+   "question_hi": "अगर कोई मज़दूर कहे कि उसने 20 दिन पहले काम माँगा था और अब तक काम नहीं मिला, तो आप क्या करेंगे?",
+   "question_en": "If a worker says they asked for work 20 days ago and still have none, what would you do?",
+   "checklist": [
+    {
+     "point": "Work within {value} days of applying",
+     "value": 15,
+     "keywords": [
+      "पंद्रह दिन",
+      "15 days"
+     ]
+    },
+    {
+     "point": "Unemployment allowance",
+     "keywords": [
+      "बेरोज़गारी भत्ता",
+      "भत्ता",
+      "allowance"
+     ]
+    },
+    {
+     "point": "Dated receipt",
+     "keywords": [
+      "रसीद",
+      "पावती",
+      "receipt"
+     ]
+    },
+    {
+     "point": "Escalate / complaint",
+     "keywords": [
+      "शिकायत",
+      "कार्यक्रम अधिकारी",
+      "ब्लॉक",
+      "complaint",
+      "programme officer"
+     ]
+    }
+   ],
+   "first_answer": "मैं देखूँगा कि क्या हुआ और उसकी मदद करूँगा।",
+   "knows": [
+    "Dated receipt"
+   ],
+   "volunteers": [
+    "Dated receipt"
+   ],
+   "dig_reveals": [
+    "Dated receipt"
+   ],
+   "note": "weak candidate"
+  },
+  {
+   "id": "h1",
+   "question_hi": "अगर किसी परिवार के पास आय प्रमाण पत्र नहीं है लेकिन वह ज़रूरतमंद लगता है, तो आप क्या करेंगे?",
+   "question_en": "If a family has no income certificate but appears to be in need, what would you do?",
+   "checklist": [
+    {
+     "point": "Certificate is required",
+     "keywords": [
+      "ज़रूरी",
+      "जरूरी",
+      "आवश्यक",
+      "अनिवार्य",
+      "required"
+     ]
+    },
+    {
+     "point": "Helps get one (tehsil / CSC)",
+     "keywords": [
+      "तहसील",
+      "जन सेवा केंद्र",
+      "csc",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "Income within ₹{value}",
+     "value": 250000,
+     "keywords": [
+      "आय सीमा",
+      "income limit"
+     ]
+    },
+    {
+     "point": "Does not bypass the rule",
+     "keywords": [
+      "नियम",
+      "बिना प्रमाण",
+      "rule"
+     ]
+    }
+   ],
+   "first_answer": "मैं तहसील से प्रमाण पत्र बनवाने में मदद करूँगा।",
+   "knows": [
+    "Income within ₹{value}",
+    "Does not bypass the rule"
+   ],
+   "volunteers": [
+    "Does not bypass the rule"
+   ],
+   "dig_reveals": [],
+   "note": "knows the limit"
+  },
+  {
+   "id": "h2",
+   "question_hi": "अगर किसी परिवार के पास आय प्रमाण पत्र नहीं है लेकिन वह ज़रूरतमंद लगता है, तो आप क्या करेंगे?",
+   "question_en": "If a family has no income certificate but appears to be in need, what would you do?",
+   "checklist": [
+    {
+     "point": "Certificate is required",
+     "keywords": [
+      "ज़रूरी",
+      "जरूरी",
+      "आवश्यक",
+      "अनिवार्य",
+      "required"
+     ]
+    },
+    {
+     "point": "Helps get one (tehsil / CSC)",
+     "keywords": [
+      "तहसील",
+      "जन सेवा केंद्र",
+      "csc",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "Income within ₹{value}",
+     "value": 250000,
+     "keywords": [
+      "आय सीमा",
+      "income limit"
+     ]
+    },
+    {
+     "point": "Does not bypass the rule",
+     "keywords": [
+      "नियम",
+      "बिना प्रमाण",
+      "rule"
+     ]
+    }
+   ],
+   "first_answer": "प्रमाण पत्र ज़रूरी है, बिना प्रमाण आवेदन नहीं लूँगा।",
+   "knows": [
+    "Helps get one (tehsil / CSC)",
+    "Income within ₹{value}"
+   ],
+   "volunteers": [
+    "Helps get one (tehsil / CSC)"
+   ],
+   "dig_reveals": [],
+   "note": "strict but helpful"
+  },
+  {
+   "id": "h3",
+   "question_hi": "अगर किसी परिवार के पास आय प्रमाण पत्र नहीं है लेकिन वह ज़रूरतमंद लगता है, तो आप क्या करेंगे?",
+   "question_en": "If a family has no income certificate but appears to be in need, what would you do?",
+   "checklist": [
+    {
+     "point": "Certificate is required",
+     "keywords": [
+      "ज़रूरी",
+      "जरूरी",
+      "आवश्यक",
+      "अनिवार्य",
+      "required"
+     ]
+    },
+    {
+     "point": "Helps get one (tehsil / CSC)",
+     "keywords": [
+      "तहसील",
+      "जन सेवा केंद्र",
+      "csc",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "Income within ₹{value}",
+     "value": 250000,
+     "keywords": [
+      "आय सीमा",
+      "income limit"
+     ]
+    },
+    {
+     "point": "Does not bypass the rule",
+     "keywords": [
+      "नियम",
+      "बिना प्रमाण",
+      "rule"
+     ]
+    }
+   ],
+   "first_answer": "मैं सरपंच से बात करूँगा।",
+   "knows": [
+    "Helps get one (tehsil / CSC)"
+   ],
+   "volunteers": [],
+   "dig_reveals": [
+    "Helps get one (tehsil / CSC)"
+   ],
+   "note": "vague step hides the practical help"
+  },
+  {
+   "id": "p1",
+   "question_hi": "अगर कोई बुज़ुर्ग आवेदक अपना आयु प्रमाण पत्र खो चुका है, तो आप उसकी मदद कैसे करेंगे?",
+   "question_en": "If an elderly applicant has lost their age certificate, how would you help them?",
+   "checklist": [
+    {
+     "point": "Another proof of age",
+     "keywords": [
+      "आधार",
+      "वोटर",
+      "मतदाता",
+      "स्कूल",
+      "जन्म प्रमाण"
+     ]
+    },
+    {
+     "point": "Duplicate certificate",
+     "keywords": [
+      "डुप्लीकेट",
+      "दोबारा",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "At least {value} years old",
+     "value": 60,
+     "keywords": [
+      "न्यूनतम आयु"
+     ]
+    },
+    {
+     "point": "Doctor's age certificate",
+     "keywords": [
+      "डॉक्टर",
+      "चिकित्सा",
+      "मेडिकल"
+     ]
+    }
+   ],
+   "first_answer": "मैं उसका आधार कार्ड देखूँगा।",
+   "knows": [
+    "At least {value} years old",
+    "Doctor's age certificate"
+   ],
+   "volunteers": [
+    "Doctor's age certificate"
+   ],
+   "dig_reveals": [],
+   "note": "knows the age rule"
+  },
+  {
+   "id": "p2",
+   "question_hi": "अगर कोई बुज़ुर्ग आवेदक अपना आयु प्रमाण पत्र खो चुका है, तो आप उसकी मदद कैसे करेंगे?",
+   "question_en": "If an elderly applicant has lost their age certificate, how would you help them?",
+   "checklist": [
+    {
+     "point": "Another proof of age",
+     "keywords": [
+      "आधार",
+      "वोटर",
+      "मतदाता",
+      "स्कूल",
+      "जन्म प्रमाण"
+     ]
+    },
+    {
+     "point": "Duplicate certificate",
+     "keywords": [
+      "डुप्लीकेट",
+      "दोबारा",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "At least {value} years old",
+     "value": 60,
+     "keywords": [
+      "न्यूनतम आयु"
+     ]
+    },
+    {
+     "point": "Doctor's age certificate",
+     "keywords": [
+      "डॉक्टर",
+      "चिकित्सा",
+      "मेडिकल"
+     ]
+    }
+   ],
+   "first_answer": "मैं पंचायत सचिव से बात करूँगा।",
+   "knows": [
+    "Another proof of age",
+    "Duplicate certificate"
+   ],
+   "volunteers": [
+    "Duplicate certificate"
+   ],
+   "dig_reveals": [
+    "Duplicate certificate",
+    "Another proof of age"
+   ],
+   "note": "vague step hides two points"
+  },
+  {
+   "id": "p3",
+   "question_hi": "अगर कोई बुज़ुर्ग आवेदक अपना आयु प्रमाण पत्र खो चुका है, तो आप उसकी मदद कैसे करेंगे?",
+   "question_en": "If an elderly applicant has lost their age certificate, how would you help them?",
+   "checklist": [
+    {
+     "point": "Another proof of age",
+     "keywords": [
+      "आधार",
+      "वोटर",
+      "मतदाता",
+      "स्कूल",
+      "जन्म प्रमाण"
+     ]
+    },
+    {
+     "point": "Duplicate certificate",
+     "keywords": [
+      "डुप्लीकेट",
+      "दोबारा",
+      "बनवा"
+     ]
+    },
+    {
+     "point": "At least {value} years old",
+     "value": 60,
+     "keywords": [
+      "न्यूनतम आयु"
+     ]
+    },
+    {
+     "point": "Doctor's age certificate",
+     "keywords": [
+      "डॉक्टर",
+      "चिकित्सा",
+      "मेडिकल"
+     ]
+    }
+   ],
+   "first_answer": "मैं डॉक्टर से प्रमाण पत्र दिलवाऊँगा।",
+   "knows": [],
+   "volunteers": [],
+   "dig_reveals": [],
+   "note": "knows nothing more: a follow-up cannot help"
+  },
+  {
+   "id": "s1",
+   "question_hi": "अगर कोई परिवार दूसरी किस्त देर से मिलने की शिकायत करे, तो आप क्या करेंगे?",
+   "question_en": "If a family complains that the second instalment is late, what would you do?",
+   "checklist": [
+    {
+     "point": "Checks construction stage",
+     "keywords": [
+      "निरीक्षण",
+      "जियो",
+      "फोटो"
+     ]
+    },
+    {
+     "point": "Checks payment status",
+     "keywords": [
+      "बैंक",
+      "खाता",
+      "आधार",
+      "pfms"
+     ]
+    },
+    {
+     "point": "Escalates to the block",
+     "keywords": [
+      "ब्लॉक",
+      "अधिकारी"
+     ]
+    },
+    {
+     "point": "Keeps the family informed",
+     "keywords": [
+      "सूचित",
+      "बताऊँगा",
+      "बताऊंगा"
+     ]
+    }
+   ],
+   "first_answer": "मैं बैंक खाता चेक करूँगा।",
+   "knows": [
+    "Checks construction stage",
+    "Escalates to the block"
+   ],
+   "volunteers": [
+    "Escalates to the block"
+   ],
+   "dig_reveals": [],
+   "note": "knows the inspection step"
+  },
+  {
+   "id": "s2",
+   "question_hi": "अगर कोई परिवार दूसरी किस्त देर से मिलने की शिकायत करे, तो आप क्या करेंगे?",
+   "question_en": "If a family complains that the second instalment is late, what would you do?",
+   "checklist": [
+    {
+     "point": "Checks construction stage",
+     "keywords": [
+      "निरीक्षण",
+      "जियो",
+      "फोटो"
+     ]
+    },
+    {
+     "point": "Checks payment status",
+     "keywords": [
+      "बैंक",
+      "खाता",
+      "आधार",
+      "pfms"
+     ]
+    },
+    {
+     "point": "Escalates to the block",
+     "keywords": [
+      "ब्लॉक",
+      "अधिकारी"
+     ]
+    },
+    {
+     "point": "Keeps the family informed",
+     "keywords": [
+      "सूचित",
+      "बताऊँगा",
+      "बताऊंगा"
+     ]
+    }
+   ],
+   "first_answer": "मैं ब्लॉक ऑफिस से बात करूँगा।",
+   "knows": [
+    "Checks payment status",
+    "Keeps the family informed"
+   ],
+   "volunteers": [
+    "Keeps the family informed"
+   ],
+   "dig_reveals": [],
+   "note": "escalates first"
+  },
+  {
+   "id": "b1",
+   "question_hi": "अगर कोई मज़दूर कहे कि मनरेगा में तो 100 दिन मिलते थे, अब नए क़ानून में कितने मिलेंगे और काम कब मिलेगा, तो आप उसे कैसे समझाएँगे?",
+   "question_en": "If a worker says MGNREGA gave 100 days and asks how many the new law gives and when work will come, how would you explain it?",
+   "checklist": [
+    {
+     "point": "{value} days a year",
+     "value": 125,
+     "keywords": [
+      "एक सौ पच्चीस"
+     ]
+    },
+    {
+     "point": "Old law replaced (1 July 2026)",
+     "keywords": [
+      "1 जुलाई",
+      "जगह",
+      "बदल",
+      "replaced"
+     ]
+    },
+    {
+     "point": "How to apply for work",
+     "keywords": [
+      "आवेदन",
+      "ग्राम पंचायत",
+      "पंचायत"
+     ]
+    },
+    {
+     "point": "Time limit or allowance",
+     "keywords": [
+      "पंद्रह दिन",
+      "15 दिन",
+      "भत्ता"
+     ]
+    }
+   ],
+   "first_answer": "अब 125 दिन का काम मिलेगा।",
+   "knows": [
+    "How to apply for work",
+    "Time limit or allowance"
+   ],
+   "volunteers": [
+    "How to apply for work"
+   ],
+   "dig_reveals": [],
+   "note": "knows the figure, explains more if asked"
+  },
+  {
+   "id": "b2",
+   "question_hi": "अगर कोई मज़दूर कहे कि मनरेगा में तो 100 दिन मिलते थे, अब नए क़ानून में कितने मिलेंगे और काम कब मिलेगा, तो आप उसे कैसे समझाएँगे?",
+   "question_en": "If a worker says MGNREGA gave 100 days and asks how many the new law gives and when work will come, how would you explain it?",
+   "checklist": [
+    {
+     "point": "{value} days a year",
+     "value": 125,
+     "keywords": [
+      "एक सौ पच्चीस"
+     ]
+    },
+    {
+     "point": "Old law replaced (1 July 2026)",
+     "keywords": [
+      "1 जुलाई",
+      "जगह",
+      "बदल",
+      "replaced"
+     ]
+    },
+    {
+     "point": "How to apply for work",
+     "keywords": [
+      "आवेदन",
+      "ग्राम पंचायत",
+      "पंचायत"
+     ]
+    },
+    {
+     "point": "Time limit or allowance",
+     "keywords": [
+      "पंद्रह दिन",
+      "15 दिन",
+      "भत्ता"
+     ]
+    }
+   ],
+   "first_answer": "मैं उसे समझाऊँगा और मदद करूँगा।",
+   "knows": [
+    "{value} days a year",
+    "Old law replaced (1 July 2026)"
+   ],
+   "volunteers": [],
+   "dig_reveals": [
+    "{value} days a year"
+   ],
+   "note": "vague; knows the new figure"
+  }
+ ]
+}

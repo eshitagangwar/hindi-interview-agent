@@ -18,7 +18,8 @@ from hia.tools.corpus import load_passages, load_postings
 
 @pytest.fixture(scope="module")
 def demo(tmp_path_factory):
-    ctx = RunContext.create(Settings(), OfflineLLM(), MessageBus(), store_dir=tmp_path_factory.mktemp("store"))
+    ctx = RunContext.create(Settings(confirm_answers=True), OfflineLLM(), MessageBus(),  # demo of every turn kind
+                            store_dir=tmp_path_factory.mktemp("store"))
     postings = load_postings(DATA_DIR / "postings")
     housing = next(p for p in postings if p["posting_id"] == "housing_field_officer")
     run_research(ctx, load_passages(DATA_DIR / "circulars"))

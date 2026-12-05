@@ -85,6 +85,9 @@ class Question:
     role: str = "main"            # "main" | "probe"
     probe_of: str | None = None   # for a probe: the qid of its main question
     level: str = ""               # "recall" (asks for the fact) | "scenario" (applies it) | "" (behavioural)
+    # Behavioural only: points a good answer usually touches, checked as mentioned / not (hia/checklist.py).
+    # Never a score. Rule-linked points carry the pinned fact's figure.
+    checklist: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -122,6 +125,10 @@ class Finding:
     trail: list[list[str]] = field(default_factory=list)  # [mode, verdict] per turn, e.g. ["followup", "matched"]
     asked_because: str = ""   # the Planner's reason for asking this question next
     claims: list[dict] = field(default_factory=list)  # per turn: what the Reader (LLM) understood, if it ran
+    # Behavioural only: [{"point", "covered", "evidence", "how", "prompted"}] (hia/checklist.py). Not a score.
+    checklist: list[dict] = field(default_factory=list)
+    # Behavioural only: the deeper follow-up the Prober chose ({"text_hi", "target", "decided_by", ...}), if any.
+    probe: dict = field(default_factory=dict)
 
 
 @dataclass

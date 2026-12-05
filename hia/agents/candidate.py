@@ -48,15 +48,24 @@ class InteractiveCandidate:
     name = "candidate"
     candidate_id = "live"
 
-    def __init__(self, read: Callable[[str], str] = input) -> None:
+    def __init__(self, read: Callable[[str], str] = input, language: str = "hi+en") -> None:
         self._read = read  # tests inject a fake reader
+        self.language = language  # what to show: "hi", "hi+en" or "en" (hia/display.py)
+        self.prompt_en: str | None = None  # set by the interview to the English of the current prompt
 
     def respond(self, q: Question, mode: str, prompt_hi: str) -> tuple[str, float]:
-        print(f"\n  प्रश्न / Q: {prompt_hi}")
-        if q.text_en and not q.text_en.startswith("("):  # the English version, when there is one
-            print("  EN: " + q.text_en.replace("\n", "\n      "))
+        from ..display import parts
+        english = self.prompt_en if self.prompt_en is not None else q.text_en
+        self.prompt_en = None
+        print()
+        for i, (kind, text) in enumerate(parts(prompt_hi, english, self.language)):
+            if kind == "note":
+                print(f"  {text}")
+                continue
+            head = ("प्रश्न / Q" if kind == "hi" else "Q") if i == 0 else "EN"
+            print(f"  {head}: " + text.replace("\n", "\n      "))
         try:
-            answer = self._read("  उत्तर / A: ").strip()
+            answer = self._read({"hi": "  उत्तर: ", "en": "  A: "}.get(self.language, "  उत्तर / A: ")).strip()
         except (EOFError, KeyboardInterrupt) as exc:
             raise CandidateLeft("candidate ended the session") from exc
         return (answer, 1.0) if answer else ("", 0.0)

@@ -18,9 +18,13 @@ from hia.graphs import run_research
 from hia.graphs.ingest import corpus_dirs, run_ingest
 from hia.llm import OfflineLLM
 from hia.tools.corpus import load_passages
-from hia.tools.sources import LocalRepository, RawDocument, docx_to_text, pdf_to_text, read_document
+from hia.tools.sources import (PDF_ENABLED, PDF_OFF, LocalRepository, RawDocument, WebSource, docx_to_text,
+                               pdf_to_text, read_document)
 
 FIX = Path(__file__).parent / "fixtures" / "documents"
+# PDF reading is switched off for now (sources.PDF_ENABLED); PDF-only checks come back when it is on.
+needs_pdf = pytest.mark.skipif(not PDF_ENABLED, reason="PDF reading is switched off (PDF_ENABLED = False)")
+FORMATS = ("amendment_tagged.pdf", "amendment_tagged.docx") if PDF_ENABLED else ("amendment_tagged.docx",)
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 
 
@@ -43,6 +47,7 @@ def ctx(tmp_path) -> RunContext:
 
 
 # ---- reading -------------------------------------------------------------------------------
+@needs_pdf
 def test_pdf_hindi_text_is_clean():
     text = pdf_to_text((FIX / "amendment_tagged.pdf").read_bytes())
     assert text.startswith("[page 1]")
@@ -52,7 +57,7 @@ def test_pdf_hindi_text_is_clean():
 
 
 def test_front_matter_in_pdf_and_word_is_read(tmp_path):
-    for name in ("amendment_tagged.pdf", "amendment_tagged.docx"):
+    for name in FORMATS:
         shutil.copy(FIX / name, tmp_path / name)
     repo = LocalRepository(tmp_path)
     docs = {d.doc_id: d for d in repo.documents()}
@@ -85,8 +90,8 @@ def test_unreadable_files_are_reported_not_guessed(tmp_path):
     repo = LocalRepository(tmp_path)
     assert [d.doc_id for d in repo.documents()] == ["ok"]
     reasons = dict(repo.problems)
-    assert "scanned PDF" in reasons["scanned.pdf"]
-    assert "save it as .docx or PDF" in reasons["old.doc"]
+    assert ("scanned PDF" if PDF_ENABLED else PDF_OFF) in reasons["scanned.pdf"]
+    assert "save it as .docx" in reasons["old.doc"]
     assert "could not read" in reasons["broken.docx"]
 
 
@@ -97,6 +102,7 @@ def test_read_document_rejects_unknown_types(tmp_path):
 
 
 # ---- the Librarian on converted text ----------------------------------------------------------
+@needs_pdf
 def test_pdf_layout_lines_are_rejoined_into_sentences():
     body = ("[page 1]\nपात्र परिवार को मकान निर्माण हेतु\n₹1,50,000 की सहायता राशि दी जाएगी। यह संशोधन\n"
             "1 अप्रैल 2026 से लागू होगा। | This applies from 1 April 2026.\nRs. 2.5 lakh is the limit. No. 5 applies.")
@@ -113,6 +119,7 @@ def test_word_paragraphs_are_not_merged(ctx):
     assert any(s.endswith("मासिक पेंशन राशि ₹1,500 कर दी गई है।") for s in out)
 
 
+@needs_pdf
 def test_pdf_posting_without_bullet_characters_still_has_duties(ctx):
     text = pdf_to_text((FIX / "pension_posting_untagged.pdf").read_bytes())
     doc = RawDocument("p", "p.pdf", {"_format": "pdf"}, text)
@@ -139,7 +146,7 @@ def test_long_converted_document_keeps_only_on_topic_passages(ctx):
 
 
 # ---- end to end: ingest → research ------------------------------------------------------------
-@pytest.mark.parametrize("name", ["amendment_tagged.pdf", "amendment_tagged.docx"])
+@pytest.mark.parametrize("name", list(FORMATS))
 def test_pdf_and_word_circulars_reach_the_fact_bank(ctx, tmp_path, name):
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -153,3 +160,19 @@ def test_pdf_and_word_circulars_reach_the_fact_bank(ctx, tmp_path, name):
     current = ctx.bank.current("gramin_awas", "assistance_amount")
     assert current.circular_id == "KP-GAY-2026-01" and current.value == 150000
     assert [f.value for f in ctx.bank.history("gramin_awas", "assistance_amount")] == [120000]
+
+
+
+# ---- PDF switched off -------------------------------------------------------------------------
+@pytest.mark.skipif(PDF_ENABLED, reason="only while PDF reading is switched off")
+def test_pdf_is_reported_not_read_while_switched_off(tmp_path):
+    shutil.copy(FIX / "amendment_tagged.pdf", tmp_path / "jd.pdf")
+    shutil.copy(FIX / "amendment_tagged.docx", tmp_path / "jd.docx")
+    repo = LocalRepository(tmp_path)
+    assert [d.doc_id for d in repo.documents()] == ["jd"] and repo.documents()[0].meta["_format"] == "docx"
+    assert repo.problems == [("jd.pdf", PDF_OFF)]
+    with pytest.raises(ValueError, match="switched off"):
+        read_document(tmp_path / "jd.pdf")
+    web = WebSource(["https://nrega.nic.in/c.pdf"],
+                    fetch=lambda url: ((FIX / "amendment_tagged.pdf").read_bytes(), "application/pdf"))
+    assert web.documents() == [] and "PDF files are switched off" in web.problems[0]["problem"]

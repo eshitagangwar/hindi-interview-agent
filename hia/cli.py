@@ -24,6 +24,7 @@ Add --store DIR to use another long-term memory folder (default: store/).
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 import tempfile
@@ -117,7 +118,7 @@ def cmd_ingest(ctx: RunContext, args: argparse.Namespace) -> None:
     for name, reason in repo.problems:
         print(f"  not read: {name} — {reason}")
     if not docs:
-        raise SystemExit(f"no readable documents (.txt, .md, .pdf, .docx) in {args.repo}")
+        raise SystemExit(f"no readable documents (.txt, .md, .docx; PDF is switched off for now) in {args.repo}")
     curated = {load_json(p)["circular_id"] for p in (DATA_DIR / "circulars").glob("*.json")}
     state = run_ingest(ctx, docs, curated)
     jobs = [c["path"] for c in state["catalogued"] if c["kind"] == "posting"]
@@ -221,8 +222,19 @@ def cmd_prepare(ctx: RunContext, args: argparse.Namespace) -> None:
 def cmd_interview(ctx: RunContext, args: argparse.Namespace) -> None:
     posting, _ = _posting(args.posting, ctx.store_dir)
     questions, not_asked = load_question_set(ctx, posting["posting_id"])
-    candidate = InteractiveCandidate() if args.interactive else ScriptedCandidate(Path(args.candidate))
     s = ctx.settings
+    if args.interactive:
+        from .display import ASK, CHOICES, LANGUAGES, choose
+        if getattr(args, "language", None):
+            s.interview_language = args.language
+        elif sys.stdin.isatty():
+            print(f"{ASK[0]}\n{ASK[1]}")
+            for key, code in CHOICES.items():
+                print(f"  {key}. {LANGUAGES[code]}")
+            s.interview_language = choose(input("  (1 / 2 / 3, Enter = 2): "))
+        print(f"Questions shown in: {LANGUAGES[s.interview_language]}")
+    candidate = (InteractiveCandidate(language=s.interview_language) if args.interactive
+                 else ScriptedCandidate(Path(args.candidate)))
     if getattr(args, "minutes", None):
         s.interview_time_budget_s = int(args.minutes * 60)
     if getattr(args, "awareness", None) is not None:
@@ -355,6 +367,20 @@ def cmd_awareness(args: argparse.Namespace) -> None:
     print(f"Score: {rnd.score:g}/{len(questions)} → {path}")
 
 
+def cmd_duties(ctx: RunContext, args: argparse.Namespace) -> None:
+    """How well job duties are matched to glossary topics: keywords only vs keywords + LLM."""
+    from .quality import duty_matching, render_duty_matching
+    result = duty_matching(ctx)
+    out = Path(args.out) if args.out else ctx.store_dir / "reports" / "duty_matching.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_duty_matching(result), encoding="utf-8")
+    for col, label in (("keywords", "keywords only"), ("full", f"keywords + {result['llm']}")):
+        t = result[col]
+        print(f"{label:>22}: {t['correct']}/{t['total']} correct, {t['covered']}/{t['with_topic']} duties with a "
+              f"topic found, {t['stretched']} wrong topic(s) picked")
+    print(f"→ {out}")
+
+
 def cmd_quality(ctx: RunContext, args: argparse.Namespace) -> None:
     """Evidence that a question set is good: rules, simulated candidates, optional judge, human sheet."""
     from . import quality
@@ -401,7 +427,7 @@ def main(argv: list[str] | None = None) -> None:
 
     ing = sub.add_parser("ingest", help="workflow 0: catalogue a document repository (circulars and job postings)")
     ing.add_argument("--repo", default=str(DATA_DIR / "repository"),
-                     help="folder of documents: .txt, .md, .pdf, .docx")
+                     help="folder of documents: .txt, .md, .docx (PDF is switched off for now)")
     ing.add_argument("--url", nargs="*", default=None,
                      help="fetch these https URLs (official .gov.in / .nic.in domains only) before ingesting")
     ing.add_argument("--url-file", default=None, help="file with one URL per line (# comments allowed)")
@@ -438,6 +464,8 @@ def main(argv: list[str] | None = None) -> None:
         sp.add_argument("--posting", required=(name == "interview"))
         sp.add_argument("--candidate", default=str(DATA_DIR / "candidates" / "candidate_a_housing.json"))
         sp.add_argument("--interactive", action="store_true", help="type answers yourself")
+        sp.add_argument("--language", choices=["hi", "hi+en", "en"], default=None,
+                        help="questions shown in Hindi, Hindi + English, or English (default: ask the candidate)")
         sp.add_argument("--minutes", type=float, default=None,
                         help="Part 1 (job policy questions) time budget in minutes (default 20)")
         sp.add_argument("--awareness", type=int, default=None,
@@ -457,10 +485,25 @@ def main(argv: list[str] | None = None) -> None:
 
     bm = sub.add_parser("benchmark", help="grade labelled answers against REAL policy facts "
                                           "(data/benchmark/real_policy_v1.json)")
-    bm.add_argument("--out", default=str(SAMPLES_DIR / "benchmark_real.md"))
+    bm.add_argument("--out", default=None, help="report path (default: samples/benchmark_real.md, or "
+                                                 "samples/benchmark_<name>.md for --data)")
+    bm.add_argument("--data", default=None, help="benchmark file (default: data/benchmark/real_policy_v1.json)")
+    bm.add_argument("--research", action="store_true",
+                    help="also run the research workflow on each fact's sentence (myScheme file)")
+    ms = sub.add_parser("import-myscheme", help="build a larger real test set from myScheme scheme pages "
+                                                "(Hugging Face pramanikkunal65/GovtScheme_AI, downloaded once)")
+    ms.add_argument("--per-topic", type=int, default=100, help="items per topic at most (default 100)")
+    ms.add_argument("--seed", type=int, default=7)
+    ms.add_argument("--csv", default=None, help="use a local copy of myscheme_cleaned.csv")
+    ms.add_argument("--out", default=None, help="default: data/benchmark/myscheme_v1.json")
     e = sub.add_parser("eval", help="score the system on the labelled answers in data/eval/ and compare it "
                                     "with a one-way (no verification, no follow-up) ablation")
     e.add_argument("--out", default=str(SAMPLES_DIR / "eval_results.md"), help="where to write the results")
+    pe = sub.add_parser("probe-eval", help="compare the Tree-of-Thoughts behavioural follow-up (Prober) with a fixed "
+                                           "and a one-shot follow-up on simulated candidates (data/eval/probe_cases.json)")
+    pe.add_argument("--out", default=None, help="default: samples/probe_eval[_<llm>][_llm_candidates].md")
+    pe.add_argument("--candidate", choices=["rules", "llm"], default="rules",
+                    help="who plays the candidates: the fixed rules in the case file, or the LLM (uses API calls)")
 
     aw = sub.add_parser("awareness", help="optional general-awareness practice round in Hindi (MILU questions; "
                                           "practice only, never enters the fact bank)")
@@ -476,6 +519,9 @@ def main(argv: list[str] | None = None) -> None:
     aw.add_argument("--list-subjects", action="store_true", help="list subjects and question counts, then exit")
     aw.add_argument("--out", default=None, help="folder for the summary (default: <store>/reports)")
 
+    du = sub.add_parser("duties", help="measure duty → topic matching on hand-labelled duties "
+                                       "(keywords only vs keywords + LLM)")
+    du.add_argument("--out", default=None, help="report path (default: <store>/reports/duty_matching.md)")
     qa = sub.add_parser("quality", help="audit a prepared question set: job link, source, no give-away, "
                                         "simulated candidates, optional independent LLM judge, human rating sheet")
     qa.add_argument("--posting", required=True)
@@ -489,11 +535,43 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "awareness":
         cmd_awareness(args)
         return
+    if args.command == "import-myscheme":
+        from . import myscheme
+        path = Path(args.csv) if args.csv else myscheme.download(_store_dir(args))
+        data = myscheme.build(myscheme.load_rows(path), per_topic=args.per_topic, seed=args.seed)
+        out = myscheme.write(data, Path(args.out) if args.out else myscheme.OUT)
+        review = out.with_name(out.stem + "_review_sample.csv")
+        import csv as _csv
+        with open(review, "w", encoding="utf-8", newline="") as f:
+            rows = myscheme.sample_for_review(data)
+            w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        print(f"myScheme: {len(data['facts'])} facts from {len(data['sources'])} schemes, "
+              f"{sum(len(i['sample_answers']) for i in data['benchmark'])} labelled answers "
+              f"(pool per topic: {data['pool']}) → {out}\n"
+              f"Check the gold values by hand: {review}\n"
+              f"Next: python -m hia.cli benchmark --data {out} --research")
+        return
     if args.command == "benchmark":
-        from .benchmark import render, run_benchmark
+        from .benchmark import BENCH, render, run_benchmark
         settings = get_settings(args.llm)
-        result = run_benchmark(llm=get_llm(settings.llm_provider))
-        Path(args.out).write_text(render(result), encoding="utf-8")
+        data_path = Path(args.data) if args.data else BENCH
+        out_path = Path(args.out) if args.out else (
+            SAMPLES_DIR / "benchmark_real.md" if data_path == BENCH else
+            SAMPLES_DIR / f"benchmark_{data_path.stem.removesuffix('_v1')}.md")
+        args.out = str(out_path)
+        result = run_benchmark(data_path, llm=get_llm(settings.llm_provider))
+        text = render(result)
+        if args.research:
+            from . import myscheme
+            res = myscheme.research_check(json.loads(data_path.read_text(encoding="utf-8")))
+            text += myscheme.render_research(res)
+            good = sum(x["outcome"] == "correct" for x in res["rows"])
+            bad = sum(x["outcome"] in ("wrong value", "wrong topic") for x in res["rows"])
+            print(f"Research on the sentences: {good}/{len(res['rows'])} correct, {bad} wrong, "
+                  f"{len(res['rows']) - good - bad} declined")
+        out_path.write_text(text, encoding="utf-8")
         rows = result["rows"]
         ok = sum(r["full"] == r["want"] for r in rows)
         ok2 = sum(r["no_history"] == r["want"] for r in rows)
@@ -503,6 +581,24 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "eval":
         cmd_eval(args)  # builds its own temporary stores
         return
+    if args.command == "probe-eval":
+        from .probe_eval import render, run_probe_eval
+        llm = get_llm(get_settings(args.llm).llm_provider)
+        cand = None
+        if args.candidate == "llm":
+            cand = llm if llm.enabled else get_llm("claude")
+            if not cand.enabled:
+                raise SystemExit("--candidate llm needs a working LLM (e.g. ANTHROPIC_API_KEY in .env)")
+        r = run_probe_eval(llm, candidate_llm=cand)
+        if args.out is None:
+            args.out = str(SAMPLES_DIR / ("probe_eval" + ("" if llm.name == "offline" else f"_{llm.name}")
+                                          + ("_llm_candidates" if cand else "") + ".md"))
+        Path(args.out).write_text(render(r), encoding="utf-8")
+        t = r["totals"]
+        print(f"LLM provider: {llm.name} · points recovered of {r['available']}: "
+              + " · ".join(f"{v} {t[v]['recovered']}" for v in t)
+              + f" · gave away: " + " · ".join(f"{v} {t[v]['gave_away']}" for v in t) + f" → {args.out}")
+        return
     if args.command == "diagrams":
         from .diagrams import write  # needs no store or LLM
         for path in write(Path(args.out), None if args.no_readme else PROJECT_ROOT / "README.md"):
@@ -511,7 +607,7 @@ def main(argv: list[str] | None = None) -> None:
     store_dir = _store_dir(args)
     ctx = _context(args, store_dir)
     {"ingest": cmd_ingest, "research": cmd_research, "prepare": cmd_prepare, "review": cmd_review,
-     "interview": cmd_interview, "demo": cmd_demo, "quality": cmd_quality,
+     "interview": cmd_interview, "demo": cmd_demo, "quality": cmd_quality, "duties": cmd_duties,
      "discover": cmd_discover}[args.command](ctx, args)
     if ctx.bus.messages:
         s = ctx.settings

@@ -70,7 +70,7 @@ Scope: this benchmark tests **only the Verifier** (the real facts are handed to 
 - `B31` wage_payment_days (3 answers): no single current figure (a list, condition or free-text rule)
 - `B35` required_documents (4 answers): no single current figure (a list, condition or free-text rule)
 
-## Caveats from the research agent
+## Caveats
 
 - Access: pmayg.nic.in and rural.nic.in did not resolve from the research host. nrega.dord.gov.in and pmayg.dord.gov.in returned HTTP 401, and nsap.nic.in timed out. Most documents were therefore downloaded from Internet Archive (Wayback Machine) snapshots of the official URLs; each source's 'note' gives the snapshot used. The 'url' field holds the original official URL. Only pib.gov.in was fetched live.
 - S7 (Hindi OM, 2011) and S8 (OM, 2012) are scanned images. Their quotes were transcribed visually from the page images, so check them character by character before treating them as exact strings.

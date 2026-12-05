@@ -33,7 +33,8 @@ def bank_dir(tmp_path_factory) -> Path:
 
 @pytest.fixture()
 def ctx(bank_dir) -> RunContext:
-    return RunContext.create(Settings(), OfflineLLM(), MessageBus(), store_dir=bank_dir)
+    # These routes include the optional confirmation turn (off by default; see test_default_* below).
+    return RunContext.create(Settings(confirm_answers=True), OfflineLLM(), MessageBus(), store_dir=bank_dir)
 
 
 class Script:
@@ -302,3 +303,22 @@ def test_time_budget_mid_question(ctx):
                            not_asked_time=state["not_asked"])
     assert "Not asked (time budget)" in report and "Q-required_documents" in report
     assert "fictional" in report  # the data disclaimer is always present
+
+
+# ---- the default: no confirmation question -------------------------------------------------------
+@pytest.mark.parametrize("answer, verdict", [("तीन लाख", "wrong"), ("दो लाख", "outdated"),
+                                             ("शायद ढाई लाख", "ambiguous")])
+def test_default_records_a_doubted_answer_without_asking_to_confirm(bank_dir, answer, verdict):
+    ctx = RunContext.create(Settings(), OfflineLLM(), MessageBus(), store_dir=bank_dir)
+    assert ctx.settings.confirm_answers is False
+    cand = Script(answer, "हाँ, पक्का")
+    _, [f] = interview(ctx, income(ctx), cand)
+    assert cand.modes == ["question"] and f.verdict == verdict and f.confirms == 0
+
+
+def test_default_still_follows_up_a_missing_answer(bank_dir):
+    """Follow-ups collect new information, so they stay; only the confirmation is off."""
+    ctx = RunContext.create(Settings(), OfflineLLM(), MessageBus(), store_dir=bank_dir)
+    cand = Script("जल्दी", "ढाई लाख")
+    _, [f] = interview(ctx, income(ctx), cand)
+    assert cand.modes == ["question", "followup"] and f.verdict == "matched"
